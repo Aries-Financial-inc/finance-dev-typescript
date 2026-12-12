@@ -3,8 +3,8 @@
  * @generated-id: 7bf531b021cd
  */
 
-import { companyGetExecutive } from "../funcs/company-get-executive.js";
-import { companyGetFinancialMetrics } from "../funcs/company-get-financial-metrics.js";
+import { companyGetExecutives } from "../funcs/company-get-executives.js";
+import { companyGetMetrics } from "../funcs/company-get-metrics.js";
 import { companyGetPeers } from "../funcs/company-get-peers.js";
 import { companyGetProfile } from "../funcs/company-get-profile.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -21,11 +21,11 @@ export class Company extends ClientSDK {
    *
    * Returns 404 Not Found with error code `NOT_FOUND` when no executive data is available for the specified symbol.
    */
-  async getExecutive(
+  async getExecutives(
     request: operations.GetCompanyExecutivesRequest,
     options?: RequestOptions,
   ): Promise<models.CompanyExecutiveResponse> {
-    return unwrapAsync(companyGetExecutive(
+    return unwrapAsync(companyGetExecutives(
       this,
       request,
       options,
@@ -40,11 +40,11 @@ export class Company extends ClientSDK {
    *
    * Returns 404 Not Found with error code `NOT_FOUND` when no metrics are available for the specified criteria.
    */
-  async getFinancialMetrics(
+  async getMetrics(
     request: operations.GetCompanyMetricsRequest,
     options?: RequestOptions,
   ): Promise<models.BasicFinancials> {
-    return unwrapAsync(companyGetFinancialMetrics(
+    return unwrapAsync(companyGetMetrics(
       this,
       request,
       options,

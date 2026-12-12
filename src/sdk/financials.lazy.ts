@@ -9,7 +9,26 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
-import { CashFlowStatements } from "./cash-flow-statements.lazy.js";
+
+let financialsGetCashFlowStatements$module:
+  | Promise<typeof import("../funcs/financials-get-cash-flow-statements.js")>
+  | undefined;
+const financialsGetCashFlowStatements =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/financials-get-cash-flow-statements.js").financialsGetCashFlowStatements
+    >
+  ) =>
+    new APIPromise(
+      (financialsGetCashFlowStatements$module ??= import(
+        "../funcs/financials-get-cash-flow-statements.js"
+      ).catch((error: unknown) => {
+        financialsGetCashFlowStatements$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.financialsGetCashFlowStatements(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/financials-get-cash-flow-statements.js").financialsGetCashFlowStatements;
 
 let financialsGetIncomeStatements$module:
   | Promise<typeof import("../funcs/financials-get-income-statements.js")>
@@ -144,9 +163,23 @@ const financialsGetStatements =
     )) as typeof import("../funcs/financials-get-statements.js").financialsGetStatements;
 
 export class Financials extends ClientSDK {
-  private _cashFlowStatements?: CashFlowStatements;
-  get cashFlowStatements(): CashFlowStatements {
-    return (this._cashFlowStatements ??= new CashFlowStatements(this._options));
+  /**
+   * Get Cash Flow Statements
+   *
+   * @remarks
+   * Retrieve SEC cash flow statement rows per filing period. Filter by CIK, tickers, filing or period dates, fiscal year/quarter, timeframe, and pagination. Same query shape as income statements.
+   */
+  async getCashFlowStatements(
+    request?: operations.GetCashFlowStatementsRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<operations.GetCashFlowStatementsResponse, { url: string }>
+  > {
+    return unwrapResultIterator(financialsGetCashFlowStatements(
+      this,
+      request,
+      options,
+    ));
   }
 
   /**

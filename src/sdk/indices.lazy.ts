@@ -46,22 +46,22 @@ const indicesGetBars =
       )).then((module) => module.indicesGetBars(...args).$inspect()),
     )) as typeof import("../funcs/indices-get-bars.js").indicesGetBars;
 
-let indicesGetByGroup$module:
-  | Promise<typeof import("../funcs/indices-get-by-group.js")>
+let indicesListByGroup$module:
+  | Promise<typeof import("../funcs/indices-list-by-group.js")>
   | undefined;
-const indicesGetByGroup =
+const indicesListByGroup =
   ((
     ...args: Parameters<
-      typeof import("../funcs/indices-get-by-group.js").indicesGetByGroup
+      typeof import("../funcs/indices-list-by-group.js").indicesListByGroup
     >
   ) =>
     new APIPromise(
-      (indicesGetByGroup$module ??= import("../funcs/indices-get-by-group.js")
+      (indicesListByGroup$module ??= import("../funcs/indices-list-by-group.js")
         .catch((error: unknown) => {
-          indicesGetByGroup$module = undefined;
+          indicesListByGroup$module = undefined;
           throw error;
-        })).then((module) => module.indicesGetByGroup(...args).$inspect()),
-    )) as typeof import("../funcs/indices-get-by-group.js").indicesGetByGroup;
+        })).then((module) => module.indicesListByGroup(...args).$inspect()),
+    )) as typeof import("../funcs/indices-list-by-group.js").indicesListByGroup;
 
 let indicesGetChartBars$module:
   | Promise<typeof import("../funcs/indices-get-chart-bars.js")>
@@ -191,11 +191,11 @@ export class Indices extends ClientSDK {
    * @remarks
    * Retrieve all market indices belonging to a specific group category. Returns detailed information about indices within groups like Technology, Healthcare, International, or Custom portfolios.
    */
-  async getByGroup(
+  async listByGroup(
     request: operations.ListIndicesByGroupRequest,
     options?: RequestOptions,
   ): Promise<models.IndicesByGroupResponse> {
-    return unwrapAsync(indicesGetByGroup(
+    return unwrapAsync(indicesListByGroup(
       this,
       request,
       options,

@@ -90,25 +90,25 @@ const corporateActionsGetTenderOffers =
       ),
     )) as typeof import("../funcs/corporate-actions-get-tender-offers.js").corporateActionsGetTenderOffers;
 
-let corporateActionsGetStockSplit$module:
-  | Promise<typeof import("../funcs/corporate-actions-get-stock-split.js")>
+let corporateActionsGetSplits$module:
+  | Promise<typeof import("../funcs/corporate-actions-get-splits.js")>
   | undefined;
-const corporateActionsGetStockSplit =
+const corporateActionsGetSplits =
   ((
     ...args: Parameters<
-      typeof import("../funcs/corporate-actions-get-stock-split.js").corporateActionsGetStockSplit
+      typeof import("../funcs/corporate-actions-get-splits.js").corporateActionsGetSplits
     >
   ) =>
     new APIPromise(
-      (corporateActionsGetStockSplit$module ??= import(
-        "../funcs/corporate-actions-get-stock-split.js"
+      (corporateActionsGetSplits$module ??= import(
+        "../funcs/corporate-actions-get-splits.js"
       ).catch((error: unknown) => {
-        corporateActionsGetStockSplit$module = undefined;
+        corporateActionsGetSplits$module = undefined;
         throw error;
       })).then((module) =>
-        module.corporateActionsGetStockSplit(...args).$inspect()
+        module.corporateActionsGetSplits(...args).$inspect()
       ),
-    )) as typeof import("../funcs/corporate-actions-get-stock-split.js").corporateActionsGetStockSplit;
+    )) as typeof import("../funcs/corporate-actions-get-splits.js").corporateActionsGetSplits;
 
 export class CorporateActions extends ClientSDK {
   /**
@@ -185,11 +185,11 @@ export class CorporateActions extends ClientSDK {
    * @remarks
    * Retrieve historical stock split events including split ratios, execution dates, and pre/post-split price adjustments.
    */
-  async getStockSplit(
+  async getSplits(
     request?: operations.GetStockSplitsRequest | undefined,
     options?: RequestOptions,
   ): Promise<PageIterator<operations.GetStockSplitsResponse, { url: string }>> {
-    return unwrapResultIterator(corporateActionsGetStockSplit(
+    return unwrapResultIterator(corporateActionsGetSplits(
       this,
       request,
       options,

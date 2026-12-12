@@ -8,7 +8,9 @@
 * [searchEtbSymbols](#searchetbsymbols) - Search Easy-to-Borrow Symbols
 * [getHolidays](#getholidays) - Get Market Holidays
 * [getStatus](#getstatus) - Get Market Status
+* [getEquityDetails](#getequitydetails) - Get equity details
 * [getOptionDetails](#getoptiondetails) - Get option details
+* [search](#search) - Search Symbols
 
 ## getEtbList
 
@@ -1098,6 +1100,95 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
+## getEquityDetails
+
+Batch equity details from an internal cache with an automatic fallback when cached quotes are unavailable. Response includes `data` with per-symbol fields (camelCase: `bidPrice`, `openPrice`, `totalVolume`, etc.); see `EquityDetailsDTO` and `GetEquityDetailsResponse`. At least one symbol is required.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getEquityDetails" method="get" path="/v1/marketdata/equities/details" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.market.getEquityDetails({
+    symbols: "AAPL,MSFT",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { marketGetEquityDetails } from "@ariesdotcom/finance-dev/funcs/market-get-equity-details.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await marketGetEquityDetails(financeDev, {
+    symbols: "AAPL,MSFT",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("marketGetEquityDetails failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetEquityDetailsRequest](../../models/operations/get-equity-details-request.md)                                                                                    | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.GetEquityDetailsResponse](../../models/get-equity-details-response.md)\>**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.AuthenticationErrorEnvelope | 400                                | application/json                   |
+| errors.ErrorResponse               | 400                                | application/json                   |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.ErrorResponse               | 403                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 403                                | application/json                   |
+| errors.ErrorResponse               | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
+| errors.ErrorResponse               | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
+
 ## getOptionDetails
 
 Batch option contract details for one or more OSI option symbols. Response includes `data` with per-symbol pricing fields (`lastPrice`, `bidPrice`, `askPrice`, `midPrice`, `closePrice`) and an `errors` array for symbols that cannot be returned. At least one symbol is required.
@@ -1170,6 +1261,205 @@ run();
 ### Response
 
 **Promise\<[models.GetOptionDetailsResponse](../../models/get-option-details-response.md)\>**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.AuthenticationErrorEnvelope | 400                                | application/json                   |
+| errors.ErrorResponse               | 400                                | application/json                   |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.ErrorResponse               | 403                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 403                                | application/json                   |
+| errors.ErrorResponse               | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
+| errors.ErrorResponse               | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
+
+## search
+
+Search for trading symbols including stocks, indices, options, and futures. **Prefixes:** '.' searches options (e.g. '.AAPL'); '/' searches futures (e.g. '/ES'). Without a prefix, searches stocks and indices together, merges matches, ranks them, and returns at most `limit` results. The '!' character is **not** a special prefix—only '.' and '/' are. Default limit is 20 if omitted (max 100).
+
+### Example Usage: futures
+
+<!-- UsageSnippet language="typescript" operationID="searchMarketSymbols" method="get" path="/v1/marketdata/search" example="futures" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.market.search({
+    query: "/ES",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { marketSearch } from "@ariesdotcom/finance-dev/funcs/market-search.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await marketSearch(financeDev, {
+    query: "/ES",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("marketSearch failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: option
+
+<!-- UsageSnippet language="typescript" operationID="searchMarketSymbols" method="get" path="/v1/marketdata/search" example="option" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.market.search({
+    query: ".AAPL",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { marketSearch } from "@ariesdotcom/finance-dev/funcs/market-search.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await marketSearch(financeDev, {
+    query: ".AAPL",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("marketSearch failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: stock
+
+<!-- UsageSnippet language="typescript" operationID="searchMarketSymbols" method="get" path="/v1/marketdata/search" example="stock" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.market.search({
+    query: "AAPL",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { marketSearch } from "@ariesdotcom/finance-dev/funcs/market-search.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await marketSearch(financeDev, {
+    query: "AAPL",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("marketSearch failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.SearchMarketSymbolsRequest](../../models/operations/search-market-symbols-request.md)                                                                              | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.SearchSymbolResponseItem[]](../../models/.md)\>**
 
 ### Errors
 

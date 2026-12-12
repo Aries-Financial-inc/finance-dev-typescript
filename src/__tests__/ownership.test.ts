@@ -22,7 +22,7 @@ test("Ownership Get Institutional Ownership Default", async () => {
     },
   });
 
-  const result = await financeDev.ownership.getInstitutional({
+  const result = await financeDev.ownership.get({
     cusip: "023135106",
     from: new Date("2024-01-01"),
     to: new Date("2024-12-31"),
@@ -59,7 +59,7 @@ test("Ownership Get Institutional Portfolio Default", async () => {
     },
   });
 
-  const result = await financeDev.ownership.getPortfolio({
+  const result = await financeDev.ownership.getInstitutionalPortfolio({
     cik: "0001067983",
     from: new Date("2024-01-01"),
     to: new Date("2024-12-31"),
@@ -124,7 +124,7 @@ test("Ownership Get Fund Ownership Default", async () => {
     },
   });
 
-  const result = await financeDev.ownership.getFundData({
+  const result = await financeDev.ownership.getFund({
     symbol: "<value>",
   });
   expect(result).toBeDefined();

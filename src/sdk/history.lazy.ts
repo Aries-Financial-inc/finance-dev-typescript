@@ -4,6 +4,7 @@
  */
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
+import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
@@ -26,6 +27,26 @@ const predictionsHistoryGet =
       })).then((module) => module.predictionsHistoryGet(...args).$inspect()),
     )) as typeof import("../funcs/predictions-history-get.js").predictionsHistoryGet;
 
+let predictionsHistoryBatchGet$module:
+  | Promise<typeof import("../funcs/predictions-history-batch-get.js")>
+  | undefined;
+const predictionsHistoryBatchGet =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/predictions-history-batch-get.js").predictionsHistoryBatchGet
+    >
+  ) =>
+    new APIPromise(
+      (predictionsHistoryBatchGet$module ??= import(
+        "../funcs/predictions-history-batch-get.js"
+      ).catch((error: unknown) => {
+        predictionsHistoryBatchGet$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.predictionsHistoryBatchGet(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/predictions-history-batch-get.js").predictionsHistoryBatchGet;
+
 export class History extends ClientSDK {
   /**
    * Get historical ticks for a single symbol
@@ -38,6 +59,23 @@ export class History extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetHistoryResponse> {
     return unwrapAsync(predictionsHistoryGet(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Batch historical ticks for up to 5 symbols
+   *
+   * @remarks
+   * Returns historical ticks for multiple symbols in one request. Each query may carry its own optional `from`/`to`/`limit`. Maximum 5 queries per call.
+   */
+  async batchGet(
+    request: models.PredMdBatchHistoryRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetHistoryBatchResponse> {
+    return unwrapAsync(predictionsHistoryBatchGet(
       this,
       request,
       options,

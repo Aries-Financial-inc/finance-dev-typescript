@@ -29,6 +29,26 @@ const predictionsMarketsGetBaseEvent =
       ),
     )) as typeof import("../funcs/predictions-markets-get-base-event.js").predictionsMarketsGetBaseEvent;
 
+let predictionsMarketsListCategories$module:
+  | Promise<typeof import("../funcs/predictions-markets-list-categories.js")>
+  | undefined;
+const predictionsMarketsListCategories =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/predictions-markets-list-categories.js").predictionsMarketsListCategories
+    >
+  ) =>
+    new APIPromise(
+      (predictionsMarketsListCategories$module ??= import(
+        "../funcs/predictions-markets-list-categories.js"
+      ).catch((error: unknown) => {
+        predictionsMarketsListCategories$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.predictionsMarketsListCategories(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/predictions-markets-list-categories.js").predictionsMarketsListCategories;
+
 let predictionsMarketsGetElectionMap$module:
   | Promise<typeof import("../funcs/predictions-markets-get-election-map.js")>
   | undefined;
@@ -100,6 +120,21 @@ export class Markets extends ClientSDK {
     return unwrapAsync(predictionsMarketsGetBaseEvent(
       this,
       request,
+      options,
+    ));
+  }
+
+  /**
+   * List prediction market categories
+   *
+   * @remarks
+   * The category tree of every category with at least one ACTIVE contract, so each one finds something when passed to search as category. Each level is ordered by name. Read from the search index, which trails the catalogue by seconds.
+   */
+  async listCategories(
+    options?: RequestOptions,
+  ): Promise<operations.ListCategoriesResponse> {
+    return unwrapAsync(predictionsMarketsListCategories(
+      this,
       options,
     ));
   }

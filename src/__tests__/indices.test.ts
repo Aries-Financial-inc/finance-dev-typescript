@@ -80,7 +80,7 @@ test("Indices List Indices By Group Success", async () => {
     },
   });
 
-  const result = await financeDev.indices.getByGroup({
+  const result = await financeDev.indices.listByGroup({
     indexGroup: "IND_CBOM",
   });
   expect(result).toBeDefined();

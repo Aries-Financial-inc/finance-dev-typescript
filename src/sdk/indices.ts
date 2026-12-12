@@ -5,10 +5,10 @@
 
 import { indicesGetBar } from "../funcs/indices-get-bar.js";
 import { indicesGetBars } from "../funcs/indices-get-bars.js";
-import { indicesGetByGroup } from "../funcs/indices-get-by-group.js";
 import { indicesGetChartBars } from "../funcs/indices-get-chart-bars.js";
 import { indicesGetGroups } from "../funcs/indices-get-groups.js";
 import { indicesGetRealtimeValues } from "../funcs/indices-get-realtime-values.js";
+import { indicesListByGroup } from "../funcs/indices-list-by-group.js";
 import { indicesList } from "../funcs/indices-list.js";
 import { indicesSearch } from "../funcs/indices-search.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -58,11 +58,11 @@ export class Indices extends ClientSDK {
    * @remarks
    * Retrieve all market indices belonging to a specific group category. Returns detailed information about indices within groups like Technology, Healthcare, International, or Custom portfolios.
    */
-  async getByGroup(
+  async listByGroup(
     request: operations.ListIndicesByGroupRequest,
     options?: RequestOptions,
   ): Promise<models.IndicesByGroupResponse> {
-    return unwrapAsync(indicesGetByGroup(
+    return unwrapAsync(indicesListByGroup(
       this,
       request,
       options,

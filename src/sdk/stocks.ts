@@ -4,11 +4,11 @@
  */
 
 import { stocksGetAggregates } from "../funcs/stocks-get-aggregates.js";
-import { stocksGetDailySummary } from "../funcs/stocks-get-daily-summary.js";
 import { stocksGetLastQuote } from "../funcs/stocks-get-last-quote.js";
 import { stocksGetLastTrade } from "../funcs/stocks-get-last-trade.js";
+import { stocksGetMarketSummary } from "../funcs/stocks-get-market-summary.js";
 import { stocksGetOpenClose } from "../funcs/stocks-get-open-close.js";
-import { stocksGetPrevDay } from "../funcs/stocks-get-prev-day.js";
+import { stocksGetPreviousDay } from "../funcs/stocks-get-previous-day.js";
 import { stocksGetQuotes } from "../funcs/stocks-get-quotes.js";
 import { stocksGetSnapshot } from "../funcs/stocks-get-snapshot.js";
 import { stocksGetTrades } from "../funcs/stocks-get-trades.js";
@@ -45,11 +45,11 @@ export class Stocks extends ClientSDK {
    * @remarks
    * Get the daily open, high, low, and close (OHLC) for the entire market on a specific date.
    */
-  async getDailySummary(
+  async getMarketSummary(
     request: operations.GetDailyMarketSummaryRequest,
     options?: RequestOptions,
   ): Promise<models.DailyMarketSummaryResponse> {
-    return unwrapAsync(stocksGetDailySummary(
+    return unwrapAsync(stocksGetMarketSummary(
       this,
       request,
       options,
@@ -113,11 +113,11 @@ export class Stocks extends ClientSDK {
    * @remarks
    * Get the previous day's OHLCV (Open, High, Low, Close, Volume) data for a stock.
    */
-  async getPrevDay(
+  async getPreviousDay(
     request: operations.GetStockPreviousDayRequest,
     options?: RequestOptions,
   ): Promise<models.StockPreviousDayResponse> {
-    return unwrapAsync(stocksGetPrevDay(
+    return unwrapAsync(stocksGetPreviousDay(
       this,
       request,
       options,

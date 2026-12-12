@@ -4,13 +4,13 @@
 
 ### Available Operations
 
-* [getInstitutional](#getinstitutional) - Get Institutional Ownership
-* [getPortfolio](#getportfolio) - Get Institutional Portfolio
+* [get](#get) - Get Institutional Ownership
+* [getInstitutionalPortfolio](#getinstitutionalportfolio) - Get Institutional Portfolio
 * [getData](#getdata) - Get Company Ownership Data
-* [getFundData](#getfunddata) - Get Fund Ownership Data
+* [getFund](#getfund) - Get Fund Ownership Data
 * [getInsiderTransactions](#getinsidertransactions) - Get Insider Transactions
 
-## getInstitutional
+## get
 
 Retrieve institutional ownership data showing the percentage of shares held by institutional investors and changes over time.
 
@@ -28,7 +28,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.ownership.getInstitutional({
+  const result = await financeDev.ownership.get({
     cusip: "023135106",
     from: new Date("2024-01-01"),
     to: new Date("2024-12-31"),
@@ -47,7 +47,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ownershipGetInstitutional } from "@ariesdotcom/finance-dev/funcs/ownership-get-institutional.js";
+import { ownershipGet } from "@ariesdotcom/finance-dev/funcs/ownership-get.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -59,7 +59,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ownershipGetInstitutional(financeDev, {
+  const res = await ownershipGet(financeDev, {
     cusip: "023135106",
     from: new Date("2024-01-01"),
     to: new Date("2024-12-31"),
@@ -69,7 +69,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ownershipGetInstitutional failed:", res.error);
+    console.log("ownershipGet failed:", res.error);
   }
 }
 
@@ -105,7 +105,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getPortfolio
+## getInstitutionalPortfolio
 
 Retrieve portfolio holdings for institutional investors including hedge funds, mutual funds, and pension funds based on SEC Form 13F filings.
 
@@ -123,7 +123,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.ownership.getPortfolio({
+  const result = await financeDev.ownership.getInstitutionalPortfolio({
     cik: "0001067983",
     from: new Date("2024-01-01"),
     to: new Date("2024-12-31"),
@@ -141,7 +141,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ownershipGetPortfolio } from "@ariesdotcom/finance-dev/funcs/ownership-get-portfolio.js";
+import { ownershipGetInstitutionalPortfolio } from "@ariesdotcom/finance-dev/funcs/ownership-get-institutional-portfolio.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -153,7 +153,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ownershipGetPortfolio(financeDev, {
+  const res = await ownershipGetInstitutionalPortfolio(financeDev, {
     cik: "0001067983",
     from: new Date("2024-01-01"),
     to: new Date("2024-12-31"),
@@ -162,7 +162,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ownershipGetPortfolio failed:", res.error);
+    console.log("ownershipGetInstitutionalPortfolio failed:", res.error);
   }
 }
 
@@ -287,7 +287,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getFundData
+## getFund
 
 Retrieve mutual fund and ETF ownership data showing which funds hold positions in a specific security and their holding amounts.
 
@@ -305,7 +305,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.ownership.getFundData({
+  const result = await financeDev.ownership.getFund({
     symbol: "<value>",
   });
 
@@ -321,7 +321,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ownershipGetFundData } from "@ariesdotcom/finance-dev/funcs/ownership-get-fund-data.js";
+import { ownershipGetFund } from "@ariesdotcom/finance-dev/funcs/ownership-get-fund.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -333,14 +333,14 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ownershipGetFundData(financeDev, {
+  const res = await ownershipGetFund(financeDev, {
     symbol: "<value>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ownershipGetFundData failed:", res.error);
+    console.log("ownershipGetFund failed:", res.error);
   }
 }
 

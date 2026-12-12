@@ -5,18 +5,13 @@
 
 import { accountsGetBalance } from "../funcs/accounts-get-balance.js";
 import { accountsGetPositions } from "../funcs/accounts-get-positions.js";
+import { accountsGet } from "../funcs/accounts-get.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
-import { AccountsOrders } from "./accounts-orders.js";
 
 export class Accounts extends ClientSDK {
-  private _orders?: AccountsOrders;
-  get orders(): AccountsOrders {
-    return (this._orders ??= new AccountsOrders(this._options));
-  }
-
   /**
    * Get Account Positions
    *
@@ -47,6 +42,21 @@ export class Accounts extends ClientSDK {
     return unwrapAsync(accountsGetBalance(
       this,
       request,
+      options,
+    ));
+  }
+
+  /**
+   * Get User Accounts
+   *
+   * @remarks
+   * Retrieve all trading accounts for the currently authenticated user. Returns a list of accounts with trading account ID, broker account ID, status, simulation flag, and account type and class. Users may have multiple accounts (for example a live account and a simulation account). Requires bearer token authentication.
+   */
+  async get(
+    options?: RequestOptions,
+  ): Promise<models.GetAccountsResponse> {
+    return unwrapAsync(accountsGet(
+      this,
       options,
     ));
   }

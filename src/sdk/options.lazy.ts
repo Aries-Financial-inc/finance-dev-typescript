@@ -45,23 +45,23 @@ const optionsGetLastTrade =
       })).then((module) => module.optionsGetLastTrade(...args).$inspect()),
     )) as typeof import("../funcs/options-get-last-trade.js").optionsGetLastTrade;
 
-let optionsGetOpenCloseData$module:
-  | Promise<typeof import("../funcs/options-get-open-close-data.js")>
+let optionsGetOpenClose$module:
+  | Promise<typeof import("../funcs/options-get-open-close.js")>
   | undefined;
-const optionsGetOpenCloseData =
+const optionsGetOpenClose =
   ((
     ...args: Parameters<
-      typeof import("../funcs/options-get-open-close-data.js").optionsGetOpenCloseData
+      typeof import("../funcs/options-get-open-close.js").optionsGetOpenClose
     >
   ) =>
     new APIPromise(
-      (optionsGetOpenCloseData$module ??= import(
-        "../funcs/options-get-open-close-data.js"
+      (optionsGetOpenClose$module ??= import(
+        "../funcs/options-get-open-close.js"
       ).catch((error: unknown) => {
-        optionsGetOpenCloseData$module = undefined;
+        optionsGetOpenClose$module = undefined;
         throw error;
-      })).then((module) => module.optionsGetOpenCloseData(...args).$inspect()),
-    )) as typeof import("../funcs/options-get-open-close-data.js").optionsGetOpenCloseData;
+      })).then((module) => module.optionsGetOpenClose(...args).$inspect()),
+    )) as typeof import("../funcs/options-get-open-close.js").optionsGetOpenClose;
 
 let optionsGetPreviousDay$module:
   | Promise<typeof import("../funcs/options-get-previous-day.js")>
@@ -116,22 +116,25 @@ const optionsGetChainSnapshot =
       })).then((module) => module.optionsGetChainSnapshot(...args).$inspect()),
     )) as typeof import("../funcs/options-get-chain-snapshot.js").optionsGetChainSnapshot;
 
-let optionsGetSnapshot$module:
-  | Promise<typeof import("../funcs/options-get-snapshot.js")>
+let optionsGetContractSnapshot$module:
+  | Promise<typeof import("../funcs/options-get-contract-snapshot.js")>
   | undefined;
-const optionsGetSnapshot =
+const optionsGetContractSnapshot =
   ((
     ...args: Parameters<
-      typeof import("../funcs/options-get-snapshot.js").optionsGetSnapshot
+      typeof import("../funcs/options-get-contract-snapshot.js").optionsGetContractSnapshot
     >
   ) =>
     new APIPromise(
-      (optionsGetSnapshot$module ??= import("../funcs/options-get-snapshot.js")
-        .catch((error: unknown) => {
-          optionsGetSnapshot$module = undefined;
-          throw error;
-        })).then((module) => module.optionsGetSnapshot(...args).$inspect()),
-    )) as typeof import("../funcs/options-get-snapshot.js").optionsGetSnapshot;
+      (optionsGetContractSnapshot$module ??= import(
+        "../funcs/options-get-contract-snapshot.js"
+      ).catch((error: unknown) => {
+        optionsGetContractSnapshot$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.optionsGetContractSnapshot(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/options-get-contract-snapshot.js").optionsGetContractSnapshot;
 
 let optionsGetTrades$module:
   | Promise<typeof import("../funcs/options-get-trades.js")>
@@ -170,41 +173,41 @@ const optionsGetUnusualActivity =
       ),
     )) as typeof import("../funcs/options-get-unusual-activity.js").optionsGetUnusualActivity;
 
-let optionsGetContracts$module:
-  | Promise<typeof import("../funcs/options-get-contracts.js")>
+let optionsListContracts$module:
+  | Promise<typeof import("../funcs/options-list-contracts.js")>
   | undefined;
-const optionsGetContracts =
+const optionsListContracts =
   ((
     ...args: Parameters<
-      typeof import("../funcs/options-get-contracts.js").optionsGetContracts
+      typeof import("../funcs/options-list-contracts.js").optionsListContracts
     >
   ) =>
     new APIPromise(
-      (optionsGetContracts$module ??= import(
-        "../funcs/options-get-contracts.js"
+      (optionsListContracts$module ??= import(
+        "../funcs/options-list-contracts.js"
       ).catch((error: unknown) => {
-        optionsGetContracts$module = undefined;
+        optionsListContracts$module = undefined;
         throw error;
-      })).then((module) => module.optionsGetContracts(...args).$inspect()),
-    )) as typeof import("../funcs/options-get-contracts.js").optionsGetContracts;
+      })).then((module) => module.optionsListContracts(...args).$inspect()),
+    )) as typeof import("../funcs/options-list-contracts.js").optionsListContracts;
 
-let optionsGetExpiryDates$module:
-  | Promise<typeof import("../funcs/options-get-expiry-dates.js")>
+let optionsListExpiryDates$module:
+  | Promise<typeof import("../funcs/options-list-expiry-dates.js")>
   | undefined;
-const optionsGetExpiryDates =
+const optionsListExpiryDates =
   ((
     ...args: Parameters<
-      typeof import("../funcs/options-get-expiry-dates.js").optionsGetExpiryDates
+      typeof import("../funcs/options-list-expiry-dates.js").optionsListExpiryDates
     >
   ) =>
     new APIPromise(
-      (optionsGetExpiryDates$module ??= import(
-        "../funcs/options-get-expiry-dates.js"
+      (optionsListExpiryDates$module ??= import(
+        "../funcs/options-list-expiry-dates.js"
       ).catch((error: unknown) => {
-        optionsGetExpiryDates$module = undefined;
+        optionsListExpiryDates$module = undefined;
         throw error;
-      })).then((module) => module.optionsGetExpiryDates(...args).$inspect()),
-    )) as typeof import("../funcs/options-get-expiry-dates.js").optionsGetExpiryDates;
+      })).then((module) => module.optionsListExpiryDates(...args).$inspect()),
+    )) as typeof import("../funcs/options-list-expiry-dates.js").optionsListExpiryDates;
 
 export class Options extends ClientSDK {
   /**
@@ -249,11 +252,11 @@ export class Options extends ClientSDK {
    * @remarks
    * Retrieve option contract opening and closing prices with intraday trading ranges for specific option contracts.
    */
-  async getOpenCloseData(
+  async getOpenClose(
     request: operations.GetOptionOpenCloseRequest,
     options?: RequestOptions,
   ): Promise<models.OptionOpenCloseResponse> {
-    return unwrapAsync(optionsGetOpenCloseData(
+    return unwrapAsync(optionsGetOpenClose(
       this,
       request,
       options,
@@ -321,11 +324,11 @@ export class Options extends ClientSDK {
    * @remarks
    * Returns a point-in-time snapshot for a single option contract: details, day bar, last quote, last trade, Greeks, implied volatility, and underlying context when available. This endpoint does not paginate. Responses may be cached for approximately five minutes. Uses the upstream contract snapshot data source.
    */
-  async getSnapshot(
+  async getContractSnapshot(
     request: operations.GetOptionContractSnapshotRequest,
     options?: RequestOptions,
   ): Promise<models.OptionContractSnapshotResponse> {
-    return unwrapAsync(optionsGetSnapshot(
+    return unwrapAsync(optionsGetContractSnapshot(
       this,
       request,
       options,
@@ -374,11 +377,11 @@ export class Options extends ClientSDK {
    * @remarks
    * Retrieve all option contract symbols (OCC symbols) for a specific underlying ticker and expiration date. Returns the complete list of available call and put contracts with their strike prices.
    */
-  async getContracts(
+  async listContracts(
     request: operations.ListOptionContractsRequest,
     options?: RequestOptions,
   ): Promise<models.OptionContractsResponse> {
-    return unwrapAsync(optionsGetContracts(
+    return unwrapAsync(optionsListContracts(
       this,
       request,
       options,
@@ -391,11 +394,11 @@ export class Options extends ClientSDK {
    * @remarks
    * Retrieve all available expiration dates for options contracts of a specific underlying symbol. Returns a list of dates when options for the specified ticker expire.
    */
-  async getExpiryDates(
+  async listExpiryDates(
     request: operations.ListOptionExpiryDatesRequest,
     options?: RequestOptions,
   ): Promise<models.OptionExpiryDatesResponse> {
-    return unwrapAsync(optionsGetExpiryDates(
+    return unwrapAsync(optionsListExpiryDates(
       this,
       request,
       options,

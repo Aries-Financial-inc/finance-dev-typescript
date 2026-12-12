@@ -28,23 +28,23 @@ const stocksGetAggregates =
       })).then((module) => module.stocksGetAggregates(...args).$inspect()),
     )) as typeof import("../funcs/stocks-get-aggregates.js").stocksGetAggregates;
 
-let stocksGetDailySummary$module:
-  | Promise<typeof import("../funcs/stocks-get-daily-summary.js")>
+let stocksGetMarketSummary$module:
+  | Promise<typeof import("../funcs/stocks-get-market-summary.js")>
   | undefined;
-const stocksGetDailySummary =
+const stocksGetMarketSummary =
   ((
     ...args: Parameters<
-      typeof import("../funcs/stocks-get-daily-summary.js").stocksGetDailySummary
+      typeof import("../funcs/stocks-get-market-summary.js").stocksGetMarketSummary
     >
   ) =>
     new APIPromise(
-      (stocksGetDailySummary$module ??= import(
-        "../funcs/stocks-get-daily-summary.js"
+      (stocksGetMarketSummary$module ??= import(
+        "../funcs/stocks-get-market-summary.js"
       ).catch((error: unknown) => {
-        stocksGetDailySummary$module = undefined;
+        stocksGetMarketSummary$module = undefined;
         throw error;
-      })).then((module) => module.stocksGetDailySummary(...args).$inspect()),
-    )) as typeof import("../funcs/stocks-get-daily-summary.js").stocksGetDailySummary;
+      })).then((module) => module.stocksGetMarketSummary(...args).$inspect()),
+    )) as typeof import("../funcs/stocks-get-market-summary.js").stocksGetMarketSummary;
 
 let stocksGetLastQuote$module:
   | Promise<typeof import("../funcs/stocks-get-last-quote.js")>
@@ -97,22 +97,23 @@ const stocksGetOpenClose =
         })).then((module) => module.stocksGetOpenClose(...args).$inspect()),
     )) as typeof import("../funcs/stocks-get-open-close.js").stocksGetOpenClose;
 
-let stocksGetPrevDay$module:
-  | Promise<typeof import("../funcs/stocks-get-prev-day.js")>
+let stocksGetPreviousDay$module:
+  | Promise<typeof import("../funcs/stocks-get-previous-day.js")>
   | undefined;
-const stocksGetPrevDay =
+const stocksGetPreviousDay =
   ((
     ...args: Parameters<
-      typeof import("../funcs/stocks-get-prev-day.js").stocksGetPrevDay
+      typeof import("../funcs/stocks-get-previous-day.js").stocksGetPreviousDay
     >
   ) =>
     new APIPromise(
-      (stocksGetPrevDay$module ??= import("../funcs/stocks-get-prev-day.js")
-        .catch((error: unknown) => {
-          stocksGetPrevDay$module = undefined;
-          throw error;
-        })).then((module) => module.stocksGetPrevDay(...args).$inspect()),
-    )) as typeof import("../funcs/stocks-get-prev-day.js").stocksGetPrevDay;
+      (stocksGetPreviousDay$module ??= import(
+        "../funcs/stocks-get-previous-day.js"
+      ).catch((error: unknown) => {
+        stocksGetPreviousDay$module = undefined;
+        throw error;
+      })).then((module) => module.stocksGetPreviousDay(...args).$inspect()),
+    )) as typeof import("../funcs/stocks-get-previous-day.js").stocksGetPreviousDay;
 
 let stocksGetQuotes$module:
   | Promise<typeof import("../funcs/stocks-get-quotes.js")>
@@ -211,11 +212,11 @@ export class Stocks extends ClientSDK {
    * @remarks
    * Get the daily open, high, low, and close (OHLC) for the entire market on a specific date.
    */
-  async getDailySummary(
+  async getMarketSummary(
     request: operations.GetDailyMarketSummaryRequest,
     options?: RequestOptions,
   ): Promise<models.DailyMarketSummaryResponse> {
-    return unwrapAsync(stocksGetDailySummary(
+    return unwrapAsync(stocksGetMarketSummary(
       this,
       request,
       options,
@@ -279,11 +280,11 @@ export class Stocks extends ClientSDK {
    * @remarks
    * Get the previous day's OHLCV (Open, High, Low, Close, Volume) data for a stock.
    */
-  async getPrevDay(
+  async getPreviousDay(
     request: operations.GetStockPreviousDayRequest,
     options?: RequestOptions,
   ): Promise<models.StockPreviousDayResponse> {
-    return unwrapAsync(stocksGetPrevDay(
+    return unwrapAsync(stocksGetPreviousDay(
       this,
       request,
       options,

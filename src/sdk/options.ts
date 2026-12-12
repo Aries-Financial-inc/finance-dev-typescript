@@ -5,15 +5,15 @@
 
 import { optionsGetActivity } from "../funcs/options-get-activity.js";
 import { optionsGetChainSnapshot } from "../funcs/options-get-chain-snapshot.js";
-import { optionsGetContracts } from "../funcs/options-get-contracts.js";
-import { optionsGetExpiryDates } from "../funcs/options-get-expiry-dates.js";
+import { optionsGetContractSnapshot } from "../funcs/options-get-contract-snapshot.js";
 import { optionsGetLastTrade } from "../funcs/options-get-last-trade.js";
-import { optionsGetOpenCloseData } from "../funcs/options-get-open-close-data.js";
+import { optionsGetOpenClose } from "../funcs/options-get-open-close.js";
 import { optionsGetPreviousDay } from "../funcs/options-get-previous-day.js";
 import { optionsGetQuotes } from "../funcs/options-get-quotes.js";
-import { optionsGetSnapshot } from "../funcs/options-get-snapshot.js";
 import { optionsGetTrades } from "../funcs/options-get-trades.js";
 import { optionsGetUnusualActivity } from "../funcs/options-get-unusual-activity.js";
+import { optionsListContracts } from "../funcs/options-list-contracts.js";
+import { optionsListExpiryDates } from "../funcs/options-list-expiry-dates.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -63,11 +63,11 @@ export class Options extends ClientSDK {
    * @remarks
    * Retrieve option contract opening and closing prices with intraday trading ranges for specific option contracts.
    */
-  async getOpenCloseData(
+  async getOpenClose(
     request: operations.GetOptionOpenCloseRequest,
     options?: RequestOptions,
   ): Promise<models.OptionOpenCloseResponse> {
-    return unwrapAsync(optionsGetOpenCloseData(
+    return unwrapAsync(optionsGetOpenClose(
       this,
       request,
       options,
@@ -135,11 +135,11 @@ export class Options extends ClientSDK {
    * @remarks
    * Returns a point-in-time snapshot for a single option contract: details, day bar, last quote, last trade, Greeks, implied volatility, and underlying context when available. This endpoint does not paginate. Responses may be cached for approximately five minutes. Uses the upstream contract snapshot data source.
    */
-  async getSnapshot(
+  async getContractSnapshot(
     request: operations.GetOptionContractSnapshotRequest,
     options?: RequestOptions,
   ): Promise<models.OptionContractSnapshotResponse> {
-    return unwrapAsync(optionsGetSnapshot(
+    return unwrapAsync(optionsGetContractSnapshot(
       this,
       request,
       options,
@@ -188,11 +188,11 @@ export class Options extends ClientSDK {
    * @remarks
    * Retrieve all option contract symbols (OCC symbols) for a specific underlying ticker and expiration date. Returns the complete list of available call and put contracts with their strike prices.
    */
-  async getContracts(
+  async listContracts(
     request: operations.ListOptionContractsRequest,
     options?: RequestOptions,
   ): Promise<models.OptionContractsResponse> {
-    return unwrapAsync(optionsGetContracts(
+    return unwrapAsync(optionsListContracts(
       this,
       request,
       options,
@@ -205,11 +205,11 @@ export class Options extends ClientSDK {
    * @remarks
    * Retrieve all available expiration dates for options contracts of a specific underlying symbol. Returns a list of dates when options for the specified ticker expire.
    */
-  async getExpiryDates(
+  async listExpiryDates(
     request: operations.ListOptionExpiryDatesRequest,
     options?: RequestOptions,
   ): Promise<models.OptionExpiryDatesResponse> {
-    return unwrapAsync(optionsGetExpiryDates(
+    return unwrapAsync(optionsListExpiryDates(
       this,
       request,
       options,

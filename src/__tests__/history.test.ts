@@ -8,6 +8,33 @@ import { FinanceDev } from "../index.js";
 import { Decimal } from "../types/index.js";
 import { createTestHTTPClient } from "./test-client.js";
 
+test("History Get History Batch", async () => {
+  const testHttpClient = createTestHTTPClient("getHistoryBatch");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+  });
+
+  const result = await financeDev.predictions.history.batchGet({
+    queries: [
+      {
+        from: new Date("2026-04-01T00:00:00Z"),
+        limit: 500,
+        symbol: "HORC_1126_Republican",
+        to: new Date("2026-04-20T00:00:00Z"),
+      },
+    ],
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    data: {
+      results: [],
+    },
+    success: true,
+  });
+});
+
 test("History Get History", async () => {
   const testHttpClient = createTestHTTPClient("getHistory");
 

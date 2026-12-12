@@ -10,21 +10,21 @@ import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
-let ordersCreate$module:
-  | Promise<typeof import("../funcs/orders-create.js")>
+let ordersPlace$module:
+  | Promise<typeof import("../funcs/orders-place.js")>
   | undefined;
-const ordersCreate =
+const ordersPlace =
   ((
-    ...args: Parameters<typeof import("../funcs/orders-create.js").ordersCreate>
+    ...args: Parameters<typeof import("../funcs/orders-place.js").ordersPlace>
   ) =>
     new APIPromise(
-      (ordersCreate$module ??= import("../funcs/orders-create.js").catch(
+      (ordersPlace$module ??= import("../funcs/orders-place.js").catch(
         (error: unknown) => {
-          ordersCreate$module = undefined;
+          ordersPlace$module = undefined;
           throw error;
         },
-      )).then((module) => module.ordersCreate(...args).$inspect()),
-    )) as typeof import("../funcs/orders-create.js").ordersCreate;
+      )).then((module) => module.ordersPlace(...args).$inspect()),
+    )) as typeof import("../funcs/orders-place.js").ordersPlace;
 
 let ordersCancel$module:
   | Promise<typeof import("../funcs/orders-cancel.js")>
@@ -78,22 +78,39 @@ const ordersReplace =
       )).then((module) => module.ordersReplace(...args).$inspect()),
     )) as typeof import("../funcs/orders-replace.js").ordersReplace;
 
-let ordersGetHistory$module:
-  | Promise<typeof import("../funcs/orders-get-history.js")>
+let ordersListActive$module:
+  | Promise<typeof import("../funcs/orders-list-active.js")>
   | undefined;
-const ordersGetHistory =
+const ordersListActive =
   ((
     ...args: Parameters<
-      typeof import("../funcs/orders-get-history.js").ordersGetHistory
+      typeof import("../funcs/orders-list-active.js").ordersListActive
     >
   ) =>
     new APIPromise(
-      (ordersGetHistory$module ??= import("../funcs/orders-get-history.js")
+      (ordersListActive$module ??= import("../funcs/orders-list-active.js")
         .catch((error: unknown) => {
-          ordersGetHistory$module = undefined;
+          ordersListActive$module = undefined;
           throw error;
-        })).then((module) => module.ordersGetHistory(...args).$inspect()),
-    )) as typeof import("../funcs/orders-get-history.js").ordersGetHistory;
+        })).then((module) => module.ordersListActive(...args).$inspect()),
+    )) as typeof import("../funcs/orders-list-active.js").ordersListActive;
+
+let ordersListHistory$module:
+  | Promise<typeof import("../funcs/orders-list-history.js")>
+  | undefined;
+const ordersListHistory =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/orders-list-history.js").ordersListHistory
+    >
+  ) =>
+    new APIPromise(
+      (ordersListHistory$module ??= import("../funcs/orders-list-history.js")
+        .catch((error: unknown) => {
+          ordersListHistory$module = undefined;
+          throw error;
+        })).then((module) => module.ordersListHistory(...args).$inspect()),
+    )) as typeof import("../funcs/orders-list-history.js").ordersListHistory;
 
 let ordersPlaceAdvancedOrder$module:
   | Promise<typeof import("../funcs/orders-place-advanced-order.js")>
@@ -133,11 +150,11 @@ export class Orders extends ClientSDK {
    * - `STOP_LIMIT` validates both
    * - Decimal inputs support up to 5 digits after the decimal point.
    */
-  async create(
+  async place(
     request: models.PlaceOrdRequestUnion,
     options?: RequestOptions,
   ): Promise<models.OrdResponse> {
-    return unwrapAsync(ordersCreate(
+    return unwrapAsync(ordersPlace(
       this,
       request,
       options,
@@ -208,6 +225,27 @@ export class Orders extends ClientSDK {
   }
 
   /**
+   * List active orders (v2)
+   *
+   * @remarks
+   * Returns active orders (open orders plus today's terminal activity) from the orders v2 cache only. There is no database fallback.
+   *
+   * Pagination uses an opaque int64 cursor: omit cursor or send 0 for the first page, then send nextCursor while it is present. The final page omits nextCursor. Each order uses the same domain shape as WebSocket account updates.
+   */
+  async listActive(
+    request: operations.ListActiveOrdersRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<operations.ListActiveOrdersResponse, { cursor: number }>
+  > {
+    return unwrapResultIterator(ordersListActive(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List order history (v2)
    *
    * @remarks
@@ -219,13 +257,13 @@ export class Orders extends ClientSDK {
    *
    * **Pagination:** Same opaque `int64` cursor contract as active orders when reading from DB — `cursor=0` first, then `nextCursor` while it is present. The final page omits `nextCursor`.
    */
-  async getHistory(
+  async listHistory(
     request: operations.ListOrderHistoryRequest,
     options?: RequestOptions,
   ): Promise<
     PageIterator<operations.ListOrderHistoryResponse, { cursor: number }>
   > {
-    return unwrapResultIterator(ordersGetHistory(
+    return unwrapResultIterator(ordersListHistory(
       this,
       request,
       options,

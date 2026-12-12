@@ -29,25 +29,25 @@ const technicalAnalysisGetIndicator =
       ),
     )) as typeof import("../funcs/technical-analysis-get-indicator.js").technicalAnalysisGetIndicator;
 
-let technicalAnalysisGetPattern$module:
-  | Promise<typeof import("../funcs/technical-analysis-get-pattern.js")>
+let technicalAnalysisGetPatterns$module:
+  | Promise<typeof import("../funcs/technical-analysis-get-patterns.js")>
   | undefined;
-const technicalAnalysisGetPattern =
+const technicalAnalysisGetPatterns =
   ((
     ...args: Parameters<
-      typeof import("../funcs/technical-analysis-get-pattern.js").technicalAnalysisGetPattern
+      typeof import("../funcs/technical-analysis-get-patterns.js").technicalAnalysisGetPatterns
     >
   ) =>
     new APIPromise(
-      (technicalAnalysisGetPattern$module ??= import(
-        "../funcs/technical-analysis-get-pattern.js"
+      (technicalAnalysisGetPatterns$module ??= import(
+        "../funcs/technical-analysis-get-patterns.js"
       ).catch((error: unknown) => {
-        technicalAnalysisGetPattern$module = undefined;
+        technicalAnalysisGetPatterns$module = undefined;
         throw error;
       })).then((module) =>
-        module.technicalAnalysisGetPattern(...args).$inspect()
+        module.technicalAnalysisGetPatterns(...args).$inspect()
       ),
-    )) as typeof import("../funcs/technical-analysis-get-pattern.js").technicalAnalysisGetPattern;
+    )) as typeof import("../funcs/technical-analysis-get-patterns.js").technicalAnalysisGetPatterns;
 
 let technicalAnalysisGetSupportResistance$module:
   | Promise<
@@ -71,27 +71,27 @@ const technicalAnalysisGetSupportResistance =
       ),
     )) as typeof import("../funcs/technical-analysis-get-support-resistance.js").technicalAnalysisGetSupportResistance;
 
-let technicalAnalysisGetTechnicalIndicator$module:
+let technicalAnalysisGetAggregateIndicators$module:
   | Promise<
-    typeof import("../funcs/technical-analysis-get-technical-indicator.js")
+    typeof import("../funcs/technical-analysis-get-aggregate-indicators.js")
   >
   | undefined;
-const technicalAnalysisGetTechnicalIndicator =
+const technicalAnalysisGetAggregateIndicators =
   ((
     ...args: Parameters<
-      typeof import("../funcs/technical-analysis-get-technical-indicator.js").technicalAnalysisGetTechnicalIndicator
+      typeof import("../funcs/technical-analysis-get-aggregate-indicators.js").technicalAnalysisGetAggregateIndicators
     >
   ) =>
     new APIPromise(
-      (technicalAnalysisGetTechnicalIndicator$module ??= import(
-        "../funcs/technical-analysis-get-technical-indicator.js"
+      (technicalAnalysisGetAggregateIndicators$module ??= import(
+        "../funcs/technical-analysis-get-aggregate-indicators.js"
       ).catch((error: unknown) => {
-        technicalAnalysisGetTechnicalIndicator$module = undefined;
+        technicalAnalysisGetAggregateIndicators$module = undefined;
         throw error;
       })).then((module) =>
-        module.technicalAnalysisGetTechnicalIndicator(...args).$inspect()
+        module.technicalAnalysisGetAggregateIndicators(...args).$inspect()
       ),
-    )) as typeof import("../funcs/technical-analysis-get-technical-indicator.js").technicalAnalysisGetTechnicalIndicator;
+    )) as typeof import("../funcs/technical-analysis-get-aggregate-indicators.js").technicalAnalysisGetAggregateIndicators;
 
 export class TechnicalAnalysis extends ClientSDK {
   /**
@@ -119,11 +119,11 @@ export class TechnicalAnalysis extends ClientSDK {
    * @remarks
    * Retrieve identified technical chart patterns including head and shoulders, double tops/bottoms, triangles, and other price formation signals.
    */
-  async getPattern(
+  async getPatterns(
     request: operations.GetTechnicalPatternsRequest,
     options?: RequestOptions,
   ): Promise<models.TechnicalPatternsResponse> {
-    return unwrapAsync(technicalAnalysisGetPattern(
+    return unwrapAsync(technicalAnalysisGetPatterns(
       this,
       request,
       options,
@@ -153,11 +153,11 @@ export class TechnicalAnalysis extends ClientSDK {
    * @remarks
    * Retrieve aggregate technical indicator signals combining moving averages, oscillators, and momentum indicators for overall buy/sell recommendations.
    */
-  async getTechnicalIndicator(
+  async getAggregateIndicators(
     request: operations.GetAggregateTechnicalIndicatorsRequest,
     options?: RequestOptions,
   ): Promise<models.AggregateTechnicalIndicatorsResponse> {
-    return unwrapAsync(technicalAnalysisGetTechnicalIndicator(
+    return unwrapAsync(technicalAnalysisGetAggregateIndicators(
       this,
       request,
       options,

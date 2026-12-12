@@ -5,35 +5,30 @@
 
 import { ClientSDK } from "../lib/sdks.js";
 import { Accounts } from "./accounts.js";
+import { AlternativeData } from "./alternative-data.js";
 import { Analytics } from "./analytics.js";
 import { Calendar } from "./calendar.js";
 import { Chart } from "./chart.js";
 import { Company } from "./company.js";
 import { CorporateActions } from "./corporate-actions.js";
 import { Economy } from "./economy.js";
+import { Estimates } from "./estimates.js";
 import { Etf } from "./etf.js";
-import { Etfs } from "./etfs.js";
 import { Filings } from "./filings.js";
 import { Financials } from "./financials.js";
 import { Indices } from "./indices.js";
 import { Logos } from "./logos.js";
-import { MarketData } from "./market-data.js";
 import { Market } from "./market.js";
 import { News } from "./news.js";
 import { Options } from "./options.js";
 import { Orders } from "./orders.js";
 import { Ownership } from "./ownership.js";
-import { PredictionMarketCategories } from "./prediction-market-categories.js";
-import { PredictionOrders } from "./prediction-orders.js";
 import { Predictions } from "./predictions.js";
 import { Signals } from "./signals.js";
-import { StockAlternative } from "./stock-alternative.js";
-import { StockAlternatives } from "./stock-alternatives.js";
-import { StockEstimates } from "./stock-estimates.js";
 import { Stocks } from "./stocks.js";
 import { TechnicalAnalysis } from "./technical-analysis.js";
 import { Users } from "./users.js";
-import { Watchlists } from "./watchlists.js";
+import { Watchlist } from "./watchlist.js";
 
 export class FinanceDev extends ClientSDK {
   private _accounts?: Accounts;
@@ -61,9 +56,9 @@ export class FinanceDev extends ClientSDK {
     return (this._company ??= new Company(this._options));
   }
 
-  private _watchlists?: Watchlists;
-  get watchlists(): Watchlists {
-    return (this._watchlists ??= new Watchlists(this._options));
+  private _watchlist?: Watchlist;
+  get watchlist(): Watchlist {
+    return (this._watchlist ??= new Watchlist(this._options));
   }
 
   private _corporateActions?: CorporateActions;
@@ -79,11 +74,6 @@ export class FinanceDev extends ClientSDK {
   private _market?: Market;
   get market(): Market {
     return (this._market ??= new Market(this._options));
-  }
-
-  private _etfs?: Etfs;
-  get etfs(): Etfs {
-    return (this._etfs ??= new Etfs(this._options));
   }
 
   private _etf?: Etf;
@@ -121,11 +111,6 @@ export class FinanceDev extends ClientSDK {
     return (this._logos ??= new Logos(this._options));
   }
 
-  private _marketData?: MarketData;
-  get marketData(): MarketData {
-    return (this._marketData ??= new MarketData(this._options));
-  }
-
   private _news?: News;
   get news(): News {
     return (this._news ??= new News(this._options));
@@ -146,36 +131,19 @@ export class FinanceDev extends ClientSDK {
     return (this._predictions ??= new Predictions(this._options));
   }
 
-  private _predictionMarketCategories?: PredictionMarketCategories;
-  get predictionMarketCategories(): PredictionMarketCategories {
-    return (this._predictionMarketCategories ??= new PredictionMarketCategories(
-      this._options,
-    ));
-  }
-
-  private _predictionOrders?: PredictionOrders;
-  get predictionOrders(): PredictionOrders {
-    return (this._predictionOrders ??= new PredictionOrders(this._options));
-  }
-
   private _signals?: Signals;
   get signals(): Signals {
     return (this._signals ??= new Signals(this._options));
   }
 
-  private _stockAlternative?: StockAlternative;
-  get stockAlternative(): StockAlternative {
-    return (this._stockAlternative ??= new StockAlternative(this._options));
+  private _alternativeData?: AlternativeData;
+  get alternativeData(): AlternativeData {
+    return (this._alternativeData ??= new AlternativeData(this._options));
   }
 
-  private _stockEstimates?: StockEstimates;
-  get stockEstimates(): StockEstimates {
-    return (this._stockEstimates ??= new StockEstimates(this._options));
-  }
-
-  private _stockAlternatives?: StockAlternatives;
-  get stockAlternatives(): StockAlternatives {
-    return (this._stockAlternatives ??= new StockAlternatives(this._options));
+  private _estimates?: Estimates;
+  get estimates(): Estimates {
+    return (this._estimates ??= new Estimates(this._options));
   }
 
   private _stocks?: Stocks;

@@ -4,11 +4,11 @@
 
 ### Available Operations
 
-* [list](#list) - Get Market News
+* [get](#get) - Get Market News
 * [getSentiment](#getsentiment) - Get News Sentiment
 * [getById](#getbyid) - Get News by ID
 
-## list
+## get
 
 Retrieve real-time market news articles and press releases. Returns combined results from both news and press releases, sorted by timestamp (newest first). Default returns news for SPY if no symbols are specified.
 
@@ -26,7 +26,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.news.list({
+  const result = await financeDev.news.get({
     symbols: "AAPL,GOOGL,MSFT",
     topics: "earnings,guidance",
   });
@@ -43,7 +43,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { newsList } from "@ariesdotcom/finance-dev/funcs/news-list.js";
+import { newsGet } from "@ariesdotcom/finance-dev/funcs/news-get.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -55,7 +55,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await newsList(financeDev, {
+  const res = await newsGet(financeDev, {
     symbols: "AAPL,GOOGL,MSFT",
     topics: "earnings,guidance",
   });
@@ -63,7 +63,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("newsList failed:", res.error);
+    console.log("newsGet failed:", res.error);
   }
 }
 

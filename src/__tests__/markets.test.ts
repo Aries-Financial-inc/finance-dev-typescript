@@ -126,6 +126,35 @@ test("Markets Search", async () => {
   });
 });
 
+test("Markets List Categories", async () => {
+  const testHttpClient = createTestHTTPClient("listCategories");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+  });
+
+  const result = await financeDev.predictions.markets.listCategories();
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    data: {
+      categories: [
+        {
+          children: [
+            {
+              name: "United States House",
+              path: "Elections > United States House",
+            },
+          ],
+          name: "United States House",
+          path: "Elections > United States House",
+        },
+      ],
+    },
+    success: true,
+  });
+});
+
 test("Markets Get Election Map", async () => {
   const testHttpClient = createTestHTTPClient("getElectionMap");
 

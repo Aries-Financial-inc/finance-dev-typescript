@@ -7,6 +7,64 @@ import { expect, test } from "vitest";
 import { FinanceDev } from "../index.js";
 import { createTestHTTPClient } from "./test-client.js";
 
+test("Predictions Orders List Prediction Orders", async () => {
+  const testHttpClient = createTestHTTPClient("listPredictionOrders");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.predictions.orders.list({
+    status: "open",
+    accountId: "ACCOUNT-0001",
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    data: {
+      orders: [
+        {
+          accountId: "ACCOUNT-0001",
+          avgPx: "0",
+          clientOrderRef: "7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11",
+          contract: {
+            description: "Shelley Moore Capito",
+            eventDisplayName:
+              "West Virginia Senate General Election November 3 2026",
+            eventId: "AXXWV_110326",
+            question:
+              "Will Shelley Moore Capito win the West Virginia general election for US Senate in 2026?",
+            settlementValue: "1",
+            state: "SETTLED",
+          },
+          createdAt: new Date("2026-02-03T23:48:41.308Z"),
+          cumQty: "0",
+          leavesQty: "10",
+          orderId: "0b9f3c2e-5d6a-4f1b-8e7c-9a0d1e2f3a4b",
+          orderType: "limit",
+          outcome: "YES",
+          price: "0.54",
+          quantity: "10",
+          side: "buy",
+          state: "pending_new",
+          stopPx: "0.50",
+          symbol: "HORC_1126_Republican",
+          timeInForce: "day",
+          updatedAt: new Date("2026-12-06T13:43:49.554Z"),
+          workingPrice: "0.54",
+          workingQuantity: "10",
+        },
+      ],
+    },
+    success: true,
+  });
+});
+
 test("Predictions Orders Get Prediction Order", async () => {
   const testHttpClient = createTestHTTPClient("getPredictionOrder");
 
@@ -20,7 +78,7 @@ test("Predictions Orders Get Prediction Order", async () => {
     },
   });
 
-  const result = await financeDev.predictions.orders.get({
+  const result = await financeDev.predictions.orders.getOrder({
     orderId: "3e3ab03f-d246-4072-b29f-8558498115de",
     accountId: "ACCOUNT-0001",
   });
@@ -76,6 +134,71 @@ test("Predictions Orders Get Prediction Order", async () => {
           transactTime: new Date("2025-08-27T21:08:04.489Z"),
         },
       ],
+    },
+    success: true,
+  });
+});
+
+test("Predictions Orders Place Prediction Order", async () => {
+  const testHttpClient = createTestHTTPClient("placePredictionOrder");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.predictions.orders.place({
+    idempotencyKey: "7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11",
+    body: {
+      accountId: "ACCOUNT-0001",
+      clientOrderRef: "7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11",
+      orderType: "limit",
+      outcome: "YES",
+      price: "0.54",
+      quantity: "10",
+      side: "buy",
+      stopPx: "0.50",
+      symbol: "HORC_1126_Republican",
+      timeInForce: "day",
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    data: {
+      accountId: "ACCOUNT-0001",
+      avgPx: "0",
+      clientOrderRef: "7d1c8e0a-4b8f-4e3a-9f43-2a6b1d0c9e11",
+      contract: {
+        description: "Shelley Moore Capito",
+        eventDisplayName:
+          "West Virginia Senate General Election November 3 2026",
+        eventId: "AXXWV_110326",
+        question:
+          "Will Shelley Moore Capito win the West Virginia general election for US Senate in 2026?",
+        settlementValue: "1",
+        state: "DELETED",
+      },
+      createdAt: new Date("2024-06-25T22:58:46.837Z"),
+      cumQty: "0",
+      leavesQty: "10",
+      orderId: "0b9f3c2e-5d6a-4f1b-8e7c-9a0d1e2f3a4b",
+      orderType: "limit",
+      outcome: "YES",
+      price: "0.54",
+      quantity: "10",
+      side: "buy",
+      state: "pending_new",
+      stopPx: "0.50",
+      symbol: "HORC_1126_Republican",
+      timeInForce: "day",
+      updatedAt: new Date("2026-12-13T22:29:12.787Z"),
+      workingPrice: "0.54",
+      workingQuantity: "10",
     },
     success: true,
   });

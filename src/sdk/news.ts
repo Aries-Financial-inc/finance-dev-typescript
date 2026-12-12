@@ -5,7 +5,7 @@
 
 import { newsGetById } from "../funcs/news-get-by-id.js";
 import { newsGetSentiment } from "../funcs/news-get-sentiment.js";
-import { newsList } from "../funcs/news-list.js";
+import { newsGet } from "../funcs/news-get.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -18,11 +18,11 @@ export class News extends ClientSDK {
    * @remarks
    * Retrieve real-time market news articles and press releases. Returns combined results from both news and press releases, sorted by timestamp (newest first). Default returns news for SPY if no symbols are specified.
    */
-  async list(
+  async get(
     request?: operations.GetNewsRequest | undefined,
     options?: RequestOptions,
   ): Promise<models.NewsListResponse> {
-    return unwrapAsync(newsList(
+    return unwrapAsync(newsGet(
       this,
       request,
       options,

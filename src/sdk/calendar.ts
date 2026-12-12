@@ -6,7 +6,7 @@
 import { calendarGetConferenceCalls } from "../funcs/calendar-get-conference-calls.js";
 import { calendarGetEarnings } from "../funcs/calendar-get-earnings.js";
 import { calendarGetEconomics } from "../funcs/calendar-get-economics.js";
-import { calendarGetHistoricalData } from "../funcs/calendar-get-historical-data.js";
+import { calendarGetHistorical } from "../funcs/calendar-get-historical.js";
 import { calendarGetMergersAndAcquisitions } from "../funcs/calendar-get-mergers-and-acquisitions.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
@@ -76,11 +76,11 @@ export class Calendar extends ClientSDK {
    * @remarks
    * Retrieve historical time series data for an economic indicator. Returns a direct array of data points (no wrapper). Path parameter **symbol** is the economic indicator symbol (e.g. USURTOT, UNITEDSTACONJOBCLA, UNITEDSTACONCRE). No query parameters.
    */
-  async getHistoricalData(
+  async getHistorical(
     request: operations.GetHistoricalDataRequest,
     options?: RequestOptions,
   ): Promise<Array<models.EconomicsIndicator>> {
-    return unwrapAsync(calendarGetHistoricalData(
+    return unwrapAsync(calendarGetHistorical(
       this,
       request,
       options,

@@ -133,7 +133,7 @@ test("Calendar Get Economics Calendar", async () => {
         lastUpdate: "2026-03-03T10:49:26.58",
         previous: "1833K",
         reference: "Feb/21",
-        referenceDate: "2026-02-21T00:00:00Z",
+        referenceDate: "2026-02-21T00:00:00",
         source: "U.S. Department of Labor",
         sourceUrl: "http://www.dol.gov",
         symbol: "UNITEDSTACONJOBCLA",
@@ -159,7 +159,7 @@ test("Calendar Get Historical Data", async () => {
     },
   });
 
-  const result = await financeDev.calendar.getHistoricalData({
+  const result = await financeDev.calendar.getHistorical({
     symbol: "USURTOT",
   });
   expect(result).toBeDefined();

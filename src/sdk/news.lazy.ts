@@ -9,19 +9,17 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
-let newsList$module:
-  | Promise<typeof import("../funcs/news-list.js")>
-  | undefined;
-const newsList =
-  ((...args: Parameters<typeof import("../funcs/news-list.js").newsList>) =>
+let newsGet$module: Promise<typeof import("../funcs/news-get.js")> | undefined;
+const newsGet =
+  ((...args: Parameters<typeof import("../funcs/news-get.js").newsGet>) =>
     new APIPromise(
-      (newsList$module ??= import("../funcs/news-list.js").catch(
+      (newsGet$module ??= import("../funcs/news-get.js").catch(
         (error: unknown) => {
-          newsList$module = undefined;
+          newsGet$module = undefined;
           throw error;
         },
-      )).then((module) => module.newsList(...args).$inspect()),
-    )) as typeof import("../funcs/news-list.js").newsList;
+      )).then((module) => module.newsGet(...args).$inspect()),
+    )) as typeof import("../funcs/news-get.js").newsGet;
 
 let newsGetSentiment$module:
   | Promise<typeof import("../funcs/news-get-sentiment.js")>
@@ -63,11 +61,11 @@ export class News extends ClientSDK {
    * @remarks
    * Retrieve real-time market news articles and press releases. Returns combined results from both news and press releases, sorted by timestamp (newest first). Default returns news for SPY if no symbols are specified.
    */
-  async list(
+  async get(
     request?: operations.GetNewsRequest | undefined,
     options?: RequestOptions,
   ): Promise<models.NewsListResponse> {
-    return unwrapAsync(newsList(
+    return unwrapAsync(newsGet(
       this,
       request,
       options,

@@ -20,7 +20,7 @@ test("Company Get Company Executives Default", async () => {
     },
   });
 
-  const result = await financeDev.company.getExecutive({
+  const result = await financeDev.company.getExecutives({
     symbol: "AAPL",
   });
   expect(result).toBeDefined();
@@ -52,7 +52,7 @@ test("Company Get Company Metrics Default", async () => {
     },
   });
 
-  const result = await financeDev.company.getFinancialMetrics({
+  const result = await financeDev.company.getMetrics({
     symbol: "AAPL",
     metric: "all",
   });

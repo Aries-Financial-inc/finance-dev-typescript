@@ -66,25 +66,23 @@ const calendarGetEconomics =
       })).then((module) => module.calendarGetEconomics(...args).$inspect()),
     )) as typeof import("../funcs/calendar-get-economics.js").calendarGetEconomics;
 
-let calendarGetHistoricalData$module:
-  | Promise<typeof import("../funcs/calendar-get-historical-data.js")>
+let calendarGetHistorical$module:
+  | Promise<typeof import("../funcs/calendar-get-historical.js")>
   | undefined;
-const calendarGetHistoricalData =
+const calendarGetHistorical =
   ((
     ...args: Parameters<
-      typeof import("../funcs/calendar-get-historical-data.js").calendarGetHistoricalData
+      typeof import("../funcs/calendar-get-historical.js").calendarGetHistorical
     >
   ) =>
     new APIPromise(
-      (calendarGetHistoricalData$module ??= import(
-        "../funcs/calendar-get-historical-data.js"
+      (calendarGetHistorical$module ??= import(
+        "../funcs/calendar-get-historical.js"
       ).catch((error: unknown) => {
-        calendarGetHistoricalData$module = undefined;
+        calendarGetHistorical$module = undefined;
         throw error;
-      })).then((module) =>
-        module.calendarGetHistoricalData(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/calendar-get-historical-data.js").calendarGetHistoricalData;
+      })).then((module) => module.calendarGetHistorical(...args).$inspect()),
+    )) as typeof import("../funcs/calendar-get-historical.js").calendarGetHistorical;
 
 let calendarGetMergersAndAcquisitions$module:
   | Promise<typeof import("../funcs/calendar-get-mergers-and-acquisitions.js")>
@@ -168,11 +166,11 @@ export class Calendar extends ClientSDK {
    * @remarks
    * Retrieve historical time series data for an economic indicator. Returns a direct array of data points (no wrapper). Path parameter **symbol** is the economic indicator symbol (e.g. USURTOT, UNITEDSTACONJOBCLA, UNITEDSTACONCRE). No query parameters.
    */
-  async getHistoricalData(
+  async getHistorical(
     request: operations.GetHistoricalDataRequest,
     options?: RequestOptions,
   ): Promise<Array<models.EconomicsIndicator>> {
-    return unwrapAsync(calendarGetHistoricalData(
+    return unwrapAsync(calendarGetHistorical(
       this,
       request,
       options,

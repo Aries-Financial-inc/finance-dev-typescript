@@ -4,14 +4,15 @@
 
 ### Available Operations
 
-* [create](#create) - Place an order
+* [place](#place) - Place an order
 * [cancel](#cancel) - Cancel an order
 * [preview](#preview) - Preview order
 * [replace](#replace) - Replace an order
-* [getHistory](#gethistory) - List order history (v2)
+* [listActive](#listactive) - List active orders (v2)
+* [listHistory](#listhistory) - List order history (v2)
 * [placeAdvancedOrder](#placeadvancedorder) - Place an advanced order
 
-## create
+## place
 
 Place an equity or option order. The order type is automatically determined:
 - No `legs` array = Equity order
@@ -42,7 +43,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     price: "150.00",
     qty: "10",
     side: "BUY",
@@ -64,7 +65,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -76,7 +77,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     price: "150.00",
     qty: "10",
     side: "BUY",
@@ -89,7 +90,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -109,7 +110,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     qty: "10",
     side: "BUY",
     symbol: "AAPL",
@@ -130,7 +131,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -142,7 +143,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     qty: "10",
     side: "BUY",
     symbol: "AAPL",
@@ -154,7 +155,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -174,7 +175,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     currency: "USD",
     legs: [
       {
@@ -210,7 +211,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -222,7 +223,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     currency: "USD",
     legs: [
       {
@@ -249,7 +250,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -269,7 +270,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     currency: "USD",
     legs: [
       {
@@ -305,7 +306,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -317,7 +318,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     currency: "USD",
     legs: [
       {
@@ -344,7 +345,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -364,7 +365,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     accountId: "<id>",
     currency: "USD",
     legs: [
@@ -401,7 +402,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -413,7 +414,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     accountId: "<id>",
     currency: "USD",
     legs: [
@@ -441,7 +442,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -461,7 +462,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     currency: "USD",
     legs: [
       {
@@ -497,7 +498,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -509,7 +510,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     currency: "USD",
     legs: [
       {
@@ -536,7 +537,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -556,7 +557,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     accountId: "<id>",
     currency: "USD",
     legs: [
@@ -593,7 +594,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -605,7 +606,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     accountId: "<id>",
     currency: "USD",
     legs: [
@@ -633,7 +634,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -653,7 +654,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     currency: "USD",
     legs: [
       {
@@ -689,7 +690,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -701,7 +702,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     currency: "USD",
     legs: [
       {
@@ -728,7 +729,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -748,7 +749,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     accountId: "<id>",
     currency: "USD",
     legs: [
@@ -785,7 +786,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -797,7 +798,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     accountId: "<id>",
     currency: "USD",
     legs: [
@@ -825,7 +826,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -845,7 +846,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     accountId: "<id>",
     currency: "USD",
     legs: [
@@ -882,7 +883,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -894,7 +895,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     accountId: "<id>",
     currency: "USD",
     legs: [
@@ -922,7 +923,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -942,7 +943,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     currency: "USD",
     legs: [
       {
@@ -978,7 +979,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -990,7 +991,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     currency: "USD",
     legs: [
       {
@@ -1017,7 +1018,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -1037,7 +1038,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     legs: [
       {
         maturity: new Date("2025-01-17"),
@@ -1070,7 +1071,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1082,7 +1083,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     legs: [
       {
         maturity: new Date("2025-01-17"),
@@ -1106,7 +1107,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -1126,7 +1127,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     legs: [
       {
         maturity: new Date("2025-01-17"),
@@ -1168,7 +1169,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersCreate } from "@ariesdotcom/finance-dev/funcs/orders-create.js";
+import { ordersPlace } from "@ariesdotcom/finance-dev/funcs/orders-place.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1180,7 +1181,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersCreate(financeDev, {
+  const res = await ordersPlace(financeDev, {
     legs: [
       {
         maturity: new Date("2025-01-17"),
@@ -1213,7 +1214,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ordersCreate failed:", res.error);
+    console.log("ordersPlace failed:", res.error);
   }
 }
 
@@ -4538,7 +4539,102 @@ run();
 | errors.AuthenticationErrorEnvelope | 503, 504                           | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getHistory
+## listActive
+
+Returns active orders (open orders plus today's terminal activity) from the orders v2 cache only. There is no database fallback.
+
+Pagination uses an opaque int64 cursor: omit cursor or send 0 for the first page, then send nextCursor while it is present. The final page omits nextCursor. Each order uses the same domain shape as WebSocket account updates.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listActiveOrders" method="get" path="/v2/accounts/{id}/orders" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.listActive({
+    id: "TEST-ACCOUNT-001",
+  });
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersListActive } from "@ariesdotcom/finance-dev/funcs/orders-list-active.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersListActive(financeDev, {
+    id: "TEST-ACCOUNT-001",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    for await (const page of result) {
+    console.log(page);
+  }
+  } else {
+    console.log("ordersListActive failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListActiveOrdersRequest](../../models/operations/list-active-orders-request.md)                                                                                    | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.ListActiveOrdersResponse](../../models/operations/list-active-orders-response.md)\>**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.AuthenticationErrorEnvelope | 400                                | application/json                   |
+| errors.ErrorResponse               | 400                                | application/json                   |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.ErrorResponse               | 403                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 403                                | application/json                   |
+| errors.ErrorResponse               | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
+| errors.ErrorResponse               | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
+
+## listHistory
 
 Date-range query against **PostgreSQL** only (no `source` parameter). `from` is required; `to` defaults to the current time truncated to the minute (UTC). The server caps the window at **90 days**.
 
@@ -4562,7 +4658,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.orders.getHistory({
+  const result = await financeDev.orders.listHistory({
     id: "TEST-ACCOUNT-001",
     from: new Date("2026-01-01T00:00:00Z"),
     to: new Date("2026-01-31T00:00:00Z"),
@@ -4582,7 +4678,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { ordersGetHistory } from "@ariesdotcom/finance-dev/funcs/orders-get-history.js";
+import { ordersListHistory } from "@ariesdotcom/finance-dev/funcs/orders-list-history.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -4594,7 +4690,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await ordersGetHistory(financeDev, {
+  const res = await ordersListHistory(financeDev, {
     id: "TEST-ACCOUNT-001",
     from: new Date("2026-01-01T00:00:00Z"),
     to: new Date("2026-01-31T00:00:00Z"),
@@ -4605,7 +4701,7 @@ async function run() {
     console.log(page);
   }
   } else {
-    console.log("ordersGetHistory failed:", res.error);
+    console.log("ordersListHistory failed:", res.error);
   }
 }
 

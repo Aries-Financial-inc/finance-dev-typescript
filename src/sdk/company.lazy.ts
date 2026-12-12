@@ -9,43 +9,40 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
-let companyGetExecutive$module:
-  | Promise<typeof import("../funcs/company-get-executive.js")>
+let companyGetExecutives$module:
+  | Promise<typeof import("../funcs/company-get-executives.js")>
   | undefined;
-const companyGetExecutive =
+const companyGetExecutives =
   ((
     ...args: Parameters<
-      typeof import("../funcs/company-get-executive.js").companyGetExecutive
+      typeof import("../funcs/company-get-executives.js").companyGetExecutives
     >
   ) =>
     new APIPromise(
-      (companyGetExecutive$module ??= import(
-        "../funcs/company-get-executive.js"
+      (companyGetExecutives$module ??= import(
+        "../funcs/company-get-executives.js"
       ).catch((error: unknown) => {
-        companyGetExecutive$module = undefined;
+        companyGetExecutives$module = undefined;
         throw error;
-      })).then((module) => module.companyGetExecutive(...args).$inspect()),
-    )) as typeof import("../funcs/company-get-executive.js").companyGetExecutive;
+      })).then((module) => module.companyGetExecutives(...args).$inspect()),
+    )) as typeof import("../funcs/company-get-executives.js").companyGetExecutives;
 
-let companyGetFinancialMetrics$module:
-  | Promise<typeof import("../funcs/company-get-financial-metrics.js")>
+let companyGetMetrics$module:
+  | Promise<typeof import("../funcs/company-get-metrics.js")>
   | undefined;
-const companyGetFinancialMetrics =
+const companyGetMetrics =
   ((
     ...args: Parameters<
-      typeof import("../funcs/company-get-financial-metrics.js").companyGetFinancialMetrics
+      typeof import("../funcs/company-get-metrics.js").companyGetMetrics
     >
   ) =>
     new APIPromise(
-      (companyGetFinancialMetrics$module ??= import(
-        "../funcs/company-get-financial-metrics.js"
-      ).catch((error: unknown) => {
-        companyGetFinancialMetrics$module = undefined;
-        throw error;
-      })).then((module) =>
-        module.companyGetFinancialMetrics(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/company-get-financial-metrics.js").companyGetFinancialMetrics;
+      (companyGetMetrics$module ??= import("../funcs/company-get-metrics.js")
+        .catch((error: unknown) => {
+          companyGetMetrics$module = undefined;
+          throw error;
+        })).then((module) => module.companyGetMetrics(...args).$inspect()),
+    )) as typeof import("../funcs/company-get-metrics.js").companyGetMetrics;
 
 let companyGetPeers$module:
   | Promise<typeof import("../funcs/company-get-peers.js")>
@@ -91,11 +88,11 @@ export class Company extends ClientSDK {
    *
    * Returns 404 Not Found with error code `NOT_FOUND` when no executive data is available for the specified symbol.
    */
-  async getExecutive(
+  async getExecutives(
     request: operations.GetCompanyExecutivesRequest,
     options?: RequestOptions,
   ): Promise<models.CompanyExecutiveResponse> {
-    return unwrapAsync(companyGetExecutive(
+    return unwrapAsync(companyGetExecutives(
       this,
       request,
       options,
@@ -110,11 +107,11 @@ export class Company extends ClientSDK {
    *
    * Returns 404 Not Found with error code `NOT_FOUND` when no metrics are available for the specified criteria.
    */
-  async getFinancialMetrics(
+  async getMetrics(
     request: operations.GetCompanyMetricsRequest,
     options?: RequestOptions,
   ): Promise<models.BasicFinancials> {
-    return unwrapAsync(companyGetFinancialMetrics(
+    return unwrapAsync(companyGetMetrics(
       this,
       request,
       options,

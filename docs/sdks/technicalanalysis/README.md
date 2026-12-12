@@ -5,9 +5,9 @@
 ### Available Operations
 
 * [getIndicator](#getindicator) - Get Technical Indicator Data
-* [getPattern](#getpattern) - Get Technical Patterns
+* [getPatterns](#getpatterns) - Get Technical Patterns
 * [getSupportResistance](#getsupportresistance) - Get Support & Resistance Levels
-* [getTechnicalIndicator](#gettechnicalindicator) - Get Aggregate Technical Indicators
+* [getAggregateIndicators](#getaggregateindicators) - Get Aggregate Technical Indicators
 
 ## getIndicator
 
@@ -108,7 +108,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getPattern
+## getPatterns
 
 Retrieve identified technical chart patterns including head and shoulders, double tops/bottoms, triangles, and other price formation signals.
 
@@ -126,7 +126,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.technicalAnalysis.getPattern({
+  const result = await financeDev.technicalAnalysis.getPatterns({
     symbol: "AAPL",
     resolution: "M",
   });
@@ -143,7 +143,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { technicalAnalysisGetPattern } from "@ariesdotcom/finance-dev/funcs/technical-analysis-get-pattern.js";
+import { technicalAnalysisGetPatterns } from "@ariesdotcom/finance-dev/funcs/technical-analysis-get-patterns.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -155,7 +155,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await technicalAnalysisGetPattern(financeDev, {
+  const res = await technicalAnalysisGetPatterns(financeDev, {
     symbol: "AAPL",
     resolution: "M",
   });
@@ -163,7 +163,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("technicalAnalysisGetPattern failed:", res.error);
+    console.log("technicalAnalysisGetPatterns failed:", res.error);
   }
 }
 
@@ -290,7 +290,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getTechnicalIndicator
+## getAggregateIndicators
 
 Retrieve aggregate technical indicator signals combining moving averages, oscillators, and momentum indicators for overall buy/sell recommendations.
 
@@ -308,7 +308,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.technicalAnalysis.getTechnicalIndicator({
+  const result = await financeDev.technicalAnalysis.getAggregateIndicators({
     symbol: "AAPL",
     resolution: "D",
   });
@@ -325,7 +325,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { technicalAnalysisGetTechnicalIndicator } from "@ariesdotcom/finance-dev/funcs/technical-analysis-get-technical-indicator.js";
+import { technicalAnalysisGetAggregateIndicators } from "@ariesdotcom/finance-dev/funcs/technical-analysis-get-aggregate-indicators.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -337,7 +337,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await technicalAnalysisGetTechnicalIndicator(financeDev, {
+  const res = await technicalAnalysisGetAggregateIndicators(financeDev, {
     symbol: "AAPL",
     resolution: "D",
   });
@@ -345,7 +345,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("technicalAnalysisGetTechnicalIndicator failed:", res.error);
+    console.log("technicalAnalysisGetAggregateIndicators failed:", res.error);
   }
 }
 

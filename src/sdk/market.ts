@@ -3,23 +3,19 @@
  * @generated-id: 5a70f02b153c
  */
 
+import { marketGetEquityDetails } from "../funcs/market-get-equity-details.js";
 import { marketGetEtbList } from "../funcs/market-get-etb-list.js";
 import { marketGetHolidays } from "../funcs/market-get-holidays.js";
 import { marketGetOptionDetails } from "../funcs/market-get-option-details.js";
 import { marketGetStatus } from "../funcs/market-get-status.js";
 import { marketSearchEtbSymbols } from "../funcs/market-search-etb-symbols.js";
+import { marketSearch } from "../funcs/market-search.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
-import { Equities } from "./equities.js";
 
 export class Market extends ClientSDK {
-  private _equities?: Equities;
-  get equities(): Equities {
-    return (this._equities ??= new Equities(this._options));
-  }
-
   /**
    * Get Easy-to-Borrow List
    *
@@ -87,6 +83,23 @@ export class Market extends ClientSDK {
   }
 
   /**
+   * Get equity details
+   *
+   * @remarks
+   * Batch equity details from an internal cache with an automatic fallback when cached quotes are unavailable. Response includes `data` with per-symbol fields (camelCase: `bidPrice`, `openPrice`, `totalVolume`, etc.); see `EquityDetailsDTO` and `GetEquityDetailsResponse`. At least one symbol is required.
+   */
+  async getEquityDetails(
+    request: operations.GetEquityDetailsRequest,
+    options?: RequestOptions,
+  ): Promise<models.GetEquityDetailsResponse> {
+    return unwrapAsync(marketGetEquityDetails(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Get option details
    *
    * @remarks
@@ -97,6 +110,23 @@ export class Market extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.GetOptionDetailsResponse> {
     return unwrapAsync(marketGetOptionDetails(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Symbols
+   *
+   * @remarks
+   * Search for trading symbols including stocks, indices, options, and futures. **Prefixes:** '.' searches options (e.g. '.AAPL'); '/' searches futures (e.g. '/ES'). Without a prefix, searches stocks and indices together, merges matches, ranks them, and returns at most `limit` results. The '!' character is **not** a special prefix—only '.' and '/' are. Default limit is 20 if omitted (max 100).
+   */
+  async search(
+    request: operations.SearchMarketSymbolsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<models.SearchSymbolResponseItem>> {
+    return unwrapAsync(marketSearch(
       this,
       request,
       options,

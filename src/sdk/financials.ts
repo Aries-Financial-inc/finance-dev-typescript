@@ -3,6 +3,7 @@
  * @generated-id: 41aee69dc8a7
  */
 
+import { financialsGetCashFlowStatements } from "../funcs/financials-get-cash-flow-statements.js";
 import { financialsGetIncomeStatements } from "../funcs/financials-get-income-statements.js";
 import { financialsGetRatios } from "../funcs/financials-get-ratios.js";
 import { financialsGetReported } from "../funcs/financials-get-reported.js";
@@ -15,12 +16,25 @@ import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
-import { CashFlowStatements } from "./cash-flow-statements.js";
 
 export class Financials extends ClientSDK {
-  private _cashFlowStatements?: CashFlowStatements;
-  get cashFlowStatements(): CashFlowStatements {
-    return (this._cashFlowStatements ??= new CashFlowStatements(this._options));
+  /**
+   * Get Cash Flow Statements
+   *
+   * @remarks
+   * Retrieve SEC cash flow statement rows per filing period. Filter by CIK, tickers, filing or period dates, fiscal year/quarter, timeframe, and pagination. Same query shape as income statements.
+   */
+  async getCashFlowStatements(
+    request?: operations.GetCashFlowStatementsRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<operations.GetCashFlowStatementsResponse, { url: string }>
+  > {
+    return unwrapResultIterator(financialsGetCashFlowStatements(
+      this,
+      request,
+      options,
+    ));
   }
 
   /**

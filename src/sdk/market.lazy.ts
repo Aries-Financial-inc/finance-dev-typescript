@@ -8,7 +8,6 @@ import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
-import { Equities } from "./equities.lazy.js";
 
 let marketGetEtbList$module:
   | Promise<typeof import("../funcs/market-get-etb-list.js")>
@@ -80,6 +79,24 @@ const marketGetStatus =
       )).then((module) => module.marketGetStatus(...args).$inspect()),
     )) as typeof import("../funcs/market-get-status.js").marketGetStatus;
 
+let marketGetEquityDetails$module:
+  | Promise<typeof import("../funcs/market-get-equity-details.js")>
+  | undefined;
+const marketGetEquityDetails =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/market-get-equity-details.js").marketGetEquityDetails
+    >
+  ) =>
+    new APIPromise(
+      (marketGetEquityDetails$module ??= import(
+        "../funcs/market-get-equity-details.js"
+      ).catch((error: unknown) => {
+        marketGetEquityDetails$module = undefined;
+        throw error;
+      })).then((module) => module.marketGetEquityDetails(...args).$inspect()),
+    )) as typeof import("../funcs/market-get-equity-details.js").marketGetEquityDetails;
+
 let marketGetOptionDetails$module:
   | Promise<typeof import("../funcs/market-get-option-details.js")>
   | undefined;
@@ -98,12 +115,23 @@ const marketGetOptionDetails =
       })).then((module) => module.marketGetOptionDetails(...args).$inspect()),
     )) as typeof import("../funcs/market-get-option-details.js").marketGetOptionDetails;
 
-export class Market extends ClientSDK {
-  private _equities?: Equities;
-  get equities(): Equities {
-    return (this._equities ??= new Equities(this._options));
-  }
+let marketSearch$module:
+  | Promise<typeof import("../funcs/market-search.js")>
+  | undefined;
+const marketSearch =
+  ((
+    ...args: Parameters<typeof import("../funcs/market-search.js").marketSearch>
+  ) =>
+    new APIPromise(
+      (marketSearch$module ??= import("../funcs/market-search.js").catch(
+        (error: unknown) => {
+          marketSearch$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.marketSearch(...args).$inspect()),
+    )) as typeof import("../funcs/market-search.js").marketSearch;
 
+export class Market extends ClientSDK {
   /**
    * Get Easy-to-Borrow List
    *
@@ -171,6 +199,23 @@ export class Market extends ClientSDK {
   }
 
   /**
+   * Get equity details
+   *
+   * @remarks
+   * Batch equity details from an internal cache with an automatic fallback when cached quotes are unavailable. Response includes `data` with per-symbol fields (camelCase: `bidPrice`, `openPrice`, `totalVolume`, etc.); see `EquityDetailsDTO` and `GetEquityDetailsResponse`. At least one symbol is required.
+   */
+  async getEquityDetails(
+    request: operations.GetEquityDetailsRequest,
+    options?: RequestOptions,
+  ): Promise<models.GetEquityDetailsResponse> {
+    return unwrapAsync(marketGetEquityDetails(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Get option details
    *
    * @remarks
@@ -181,6 +226,23 @@ export class Market extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.GetOptionDetailsResponse> {
     return unwrapAsync(marketGetOptionDetails(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Symbols
+   *
+   * @remarks
+   * Search for trading symbols including stocks, indices, options, and futures. **Prefixes:** '.' searches options (e.g. '.AAPL'); '/' searches futures (e.g. '/ES'). Without a prefix, searches stocks and indices together, merges matches, ranks them, and returns at most `limit` results. The '!' character is **not** a special prefix—only '.' and '/' are. Default limit is 20 if omitted (max 100).
+   */
+  async search(
+    request: operations.SearchMarketSymbolsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<models.SearchSymbolResponseItem>> {
+    return unwrapAsync(marketSearch(
       this,
       request,
       options,

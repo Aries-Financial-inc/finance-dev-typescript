@@ -9,7 +9,6 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
-import { TopMostActive } from "./top-most-active.lazy.js";
 
 let analyticsGetInsights$module:
   | Promise<typeof import("../funcs/analytics-get-insights.js")>
@@ -67,21 +66,23 @@ const analyticsGetNetInflow =
       })).then((module) => module.analyticsGetNetInflow(...args).$inspect()),
     )) as typeof import("../funcs/analytics-get-net-inflow.js").analyticsGetNetInflow;
 
-let analyticsGet$module:
-  | Promise<typeof import("../funcs/analytics-get.js")>
+let analyticsGetRatings$module:
+  | Promise<typeof import("../funcs/analytics-get-ratings.js")>
   | undefined;
-const analyticsGet =
+const analyticsGetRatings =
   ((
-    ...args: Parameters<typeof import("../funcs/analytics-get.js").analyticsGet>
+    ...args: Parameters<
+      typeof import("../funcs/analytics-get-ratings.js").analyticsGetRatings
+    >
   ) =>
     new APIPromise(
-      (analyticsGet$module ??= import("../funcs/analytics-get.js").catch(
-        (error: unknown) => {
-          analyticsGet$module = undefined;
-          throw error;
-        },
-      )).then((module) => module.analyticsGet(...args).$inspect()),
-    )) as typeof import("../funcs/analytics-get.js").analyticsGet;
+      (analyticsGetRatings$module ??= import(
+        "../funcs/analytics-get-ratings.js"
+      ).catch((error: unknown) => {
+        analyticsGetRatings$module = undefined;
+        throw error;
+      })).then((module) => module.analyticsGetRatings(...args).$inspect()),
+    )) as typeof import("../funcs/analytics-get-ratings.js").analyticsGetRatings;
 
 let analyticsGetSectorTickers$module:
   | Promise<typeof import("../funcs/analytics-get-sector-tickers.js")>
@@ -159,6 +160,24 @@ const analyticsGetTopLosers =
       })).then((module) => module.analyticsGetTopLosers(...args).$inspect()),
     )) as typeof import("../funcs/analytics-get-top-losers.js").analyticsGetTopLosers;
 
+let analyticsGetTopActive$module:
+  | Promise<typeof import("../funcs/analytics-get-top-active.js")>
+  | undefined;
+const analyticsGetTopActive =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/analytics-get-top-active.js").analyticsGetTopActive
+    >
+  ) =>
+    new APIPromise(
+      (analyticsGetTopActive$module ??= import(
+        "../funcs/analytics-get-top-active.js"
+      ).catch((error: unknown) => {
+        analyticsGetTopActive$module = undefined;
+        throw error;
+      })).then((module) => module.analyticsGetTopActive(...args).$inspect()),
+    )) as typeof import("../funcs/analytics-get-top-active.js").analyticsGetTopActive;
+
 let analyticsGetOptionsEtfsTopVolume$module:
   | Promise<typeof import("../funcs/analytics-get-options-etfs-top-volume.js")>
   | undefined;
@@ -221,30 +240,25 @@ const analyticsGetTopVolumeOptions =
       ),
     )) as typeof import("../funcs/analytics-get-top-volume-options.js").analyticsGetTopVolumeOptions;
 
-let analyticsStockScreener$module:
-  | Promise<typeof import("../funcs/analytics-stock-screener.js")>
+let analyticsScreenStocks$module:
+  | Promise<typeof import("../funcs/analytics-screen-stocks.js")>
   | undefined;
-const analyticsStockScreener =
+const analyticsScreenStocks =
   ((
     ...args: Parameters<
-      typeof import("../funcs/analytics-stock-screener.js").analyticsStockScreener
+      typeof import("../funcs/analytics-screen-stocks.js").analyticsScreenStocks
     >
   ) =>
     new APIPromise(
-      (analyticsStockScreener$module ??= import(
-        "../funcs/analytics-stock-screener.js"
+      (analyticsScreenStocks$module ??= import(
+        "../funcs/analytics-screen-stocks.js"
       ).catch((error: unknown) => {
-        analyticsStockScreener$module = undefined;
+        analyticsScreenStocks$module = undefined;
         throw error;
-      })).then((module) => module.analyticsStockScreener(...args).$inspect()),
-    )) as typeof import("../funcs/analytics-stock-screener.js").analyticsStockScreener;
+      })).then((module) => module.analyticsScreenStocks(...args).$inspect()),
+    )) as typeof import("../funcs/analytics-screen-stocks.js").analyticsScreenStocks;
 
 export class Analytics extends ClientSDK {
-  private _topMostActive?: TopMostActive;
-  get topMostActive(): TopMostActive {
-    return (this._topMostActive ??= new TopMostActive(this._options));
-  }
-
   /**
    * Get Analyst Insights
    *
@@ -300,11 +314,11 @@ export class Analytics extends ClientSDK {
    * @remarks
    * Retrieve analyst ratings for stocks. All query parameters are optional.
    */
-  async get(
+  async getRatings(
     request?: operations.GetRatingsRequest | undefined,
     options?: RequestOptions,
   ): Promise<PageIterator<operations.GetRatingsResponse, { page: number }>> {
-    return unwrapResultIterator(analyticsGet(
+    return unwrapResultIterator(analyticsGetRatings(
       this,
       request,
       options,
@@ -380,6 +394,23 @@ export class Analytics extends ClientSDK {
   }
 
   /**
+   * Get Most Active Stocks
+   *
+   * @remarks
+   * Retrieves stocks sorted by trading volume in descending order.
+   */
+  async getTopActive(
+    request?: operations.GetTopMostActiveRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<Array<models.SymbolDetails>> {
+    return unwrapAsync(analyticsGetTopActive(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Get Top ETF Options by Volume
    *
    * @remarks
@@ -436,11 +467,11 @@ export class Analytics extends ClientSDK {
    * @remarks
    * Screen securities by sending a JSON body with operator and clauses (and optional groups). At least one clause or group is required. Query params: page_size, order_column, order_direction, primary_only. **Required scope:** analytics:information
    */
-  async stockScreener(
+  async screenStocks(
     request: operations.StockScreenerRequest,
     options?: RequestOptions,
   ): Promise<Array<models.StockScreenerResponse>> {
-    return unwrapAsync(analyticsStockScreener(
+    return unwrapAsync(analyticsScreenStocks(
       this,
       request,
       options,

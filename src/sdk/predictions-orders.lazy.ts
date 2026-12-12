@@ -9,6 +9,42 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
+let predictionsOrdersList$module:
+  | Promise<typeof import("../funcs/predictions-orders-list.js")>
+  | undefined;
+const predictionsOrdersList =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/predictions-orders-list.js").predictionsOrdersList
+    >
+  ) =>
+    new APIPromise(
+      (predictionsOrdersList$module ??= import(
+        "../funcs/predictions-orders-list.js"
+      ).catch((error: unknown) => {
+        predictionsOrdersList$module = undefined;
+        throw error;
+      })).then((module) => module.predictionsOrdersList(...args).$inspect()),
+    )) as typeof import("../funcs/predictions-orders-list.js").predictionsOrdersList;
+
+let predictionsOrdersPlace$module:
+  | Promise<typeof import("../funcs/predictions-orders-place.js")>
+  | undefined;
+const predictionsOrdersPlace =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/predictions-orders-place.js").predictionsOrdersPlace
+    >
+  ) =>
+    new APIPromise(
+      (predictionsOrdersPlace$module ??= import(
+        "../funcs/predictions-orders-place.js"
+      ).catch((error: unknown) => {
+        predictionsOrdersPlace$module = undefined;
+        throw error;
+      })).then((module) => module.predictionsOrdersPlace(...args).$inspect()),
+    )) as typeof import("../funcs/predictions-orders-place.js").predictionsOrdersPlace;
+
 let predictionsOrdersListHistory$module:
   | Promise<typeof import("../funcs/predictions-orders-list-history.js")>
   | undefined;
@@ -89,23 +125,25 @@ const predictionsOrdersGetMassCancel =
       ),
     )) as typeof import("../funcs/predictions-orders-get-mass-cancel.js").predictionsOrdersGetMassCancel;
 
-let predictionsOrdersGet$module:
-  | Promise<typeof import("../funcs/predictions-orders-get.js")>
+let predictionsOrdersGetOrder$module:
+  | Promise<typeof import("../funcs/predictions-orders-get-order.js")>
   | undefined;
-const predictionsOrdersGet =
+const predictionsOrdersGetOrder =
   ((
     ...args: Parameters<
-      typeof import("../funcs/predictions-orders-get.js").predictionsOrdersGet
+      typeof import("../funcs/predictions-orders-get-order.js").predictionsOrdersGetOrder
     >
   ) =>
     new APIPromise(
-      (predictionsOrdersGet$module ??= import(
-        "../funcs/predictions-orders-get.js"
+      (predictionsOrdersGetOrder$module ??= import(
+        "../funcs/predictions-orders-get-order.js"
       ).catch((error: unknown) => {
-        predictionsOrdersGet$module = undefined;
+        predictionsOrdersGetOrder$module = undefined;
         throw error;
-      })).then((module) => module.predictionsOrdersGet(...args).$inspect()),
-    )) as typeof import("../funcs/predictions-orders-get.js").predictionsOrdersGet;
+      })).then((module) =>
+        module.predictionsOrdersGetOrder(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/predictions-orders-get-order.js").predictionsOrdersGetOrder;
 
 let predictionsOrdersReplace$module:
   | Promise<typeof import("../funcs/predictions-orders-replace.js")>
@@ -144,6 +182,40 @@ const predictionsOrdersCancel =
     )) as typeof import("../funcs/predictions-orders-cancel.js").predictionsOrdersCancel;
 
 export class PredictionsOrders extends ClientSDK {
+  /**
+   * List current prediction orders
+   *
+   * @remarks
+   * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns the account's current orders, newest first, one page at a time: every order still open, however old (a GTC order), plus every order created or closed since the trading day rolled over at 17:00 America/Chicago. Older orders are read with List Prediction Order History.
+   */
+  async list(
+    request: operations.ListPredictionOrdersRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListPredictionOrdersResponse> {
+    return unwrapAsync(predictionsOrdersList(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Place prediction order
+   *
+   * @remarks
+   * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Places a prediction-market order for the authenticated user. Returns `202` as soon as the order is on its way to the venue, normally in state `pending_new`. Read the venue's answer back with Get Prediction Order.
+   */
+  async place(
+    request: operations.PlacePredictionOrderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.PlacePredictionOrderResponse> {
+    return unwrapAsync(predictionsOrdersPlace(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * List prediction order history
    *
@@ -218,11 +290,11 @@ export class PredictionsOrders extends ClientSDK {
    * @remarks
    * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns one order on the account together with every fill against it and every step of its history.
    */
-  async get(
+  async getOrder(
     request: operations.GetPredictionOrderRequest,
     options?: RequestOptions,
   ): Promise<operations.GetPredictionOrderResponse> {
-    return unwrapAsync(predictionsOrdersGet(
+    return unwrapAsync(predictionsOrdersGetOrder(
       this,
       request,
       options,

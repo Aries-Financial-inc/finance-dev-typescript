@@ -63,40 +63,38 @@ const chartGetQuotes =
       )).then((module) => module.chartGetQuotes(...args).$inspect()),
     )) as typeof import("../funcs/chart-get-quotes.js").chartGetQuotes;
 
-let chartSearchSymbols$module:
-  | Promise<typeof import("../funcs/chart-search-symbols.js")>
+let chartSearch$module:
+  | Promise<typeof import("../funcs/chart-search.js")>
   | undefined;
-const chartSearchSymbols =
+const chartSearch =
   ((
-    ...args: Parameters<
-      typeof import("../funcs/chart-search-symbols.js").chartSearchSymbols
-    >
+    ...args: Parameters<typeof import("../funcs/chart-search.js").chartSearch>
   ) =>
     new APIPromise(
-      (chartSearchSymbols$module ??= import("../funcs/chart-search-symbols.js")
-        .catch((error: unknown) => {
-          chartSearchSymbols$module = undefined;
-          throw error;
-        })).then((module) => module.chartSearchSymbols(...args).$inspect()),
-    )) as typeof import("../funcs/chart-search-symbols.js").chartSearchSymbols;
-
-let chartGetSymbols$module:
-  | Promise<typeof import("../funcs/chart-get-symbols.js")>
-  | undefined;
-const chartGetSymbols =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/chart-get-symbols.js").chartGetSymbols
-    >
-  ) =>
-    new APIPromise(
-      (chartGetSymbols$module ??= import("../funcs/chart-get-symbols.js").catch(
+      (chartSearch$module ??= import("../funcs/chart-search.js").catch(
         (error: unknown) => {
-          chartGetSymbols$module = undefined;
+          chartSearch$module = undefined;
           throw error;
         },
-      )).then((module) => module.chartGetSymbols(...args).$inspect()),
-    )) as typeof import("../funcs/chart-get-symbols.js").chartGetSymbols;
+      )).then((module) => module.chartSearch(...args).$inspect()),
+    )) as typeof import("../funcs/chart-search.js").chartSearch;
+
+let chartGetSymbolInfo$module:
+  | Promise<typeof import("../funcs/chart-get-symbol-info.js")>
+  | undefined;
+const chartGetSymbolInfo =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/chart-get-symbol-info.js").chartGetSymbolInfo
+    >
+  ) =>
+    new APIPromise(
+      (chartGetSymbolInfo$module ??= import("../funcs/chart-get-symbol-info.js")
+        .catch((error: unknown) => {
+          chartGetSymbolInfo$module = undefined;
+          throw error;
+        })).then((module) => module.chartGetSymbolInfo(...args).$inspect()),
+    )) as typeof import("../funcs/chart-get-symbol-info.js").chartGetSymbolInfo;
 
 let chartGetTickBased$module:
   | Promise<typeof import("../funcs/chart-get-tick-based.js")>
@@ -189,11 +187,11 @@ export class Chart extends ClientSDK {
    * @remarks
    * Searches for trading symbols (stocks, indices, options, futures) based on a query string. Returns a list of matching symbols with symbol, ticker, description, exchange, and type. Supports equities, options (prefix query with '.'), and futures (prefix with '/'). Useful for symbol search autocomplete in charting UIs.
    */
-  async searchSymbols(
+  async search(
     request: operations.SearchSymbolsRequest,
     options?: RequestOptions,
   ): Promise<Array<models.SearchSymbolItem>> {
-    return unwrapAsync(chartSearchSymbols(
+    return unwrapAsync(chartSearch(
       this,
       request,
       options,
@@ -206,11 +204,11 @@ export class Chart extends ClientSDK {
    * @remarks
    * Retrieves detailed symbol information for charting: exchange, timezone, session, supported resolutions, price scale, format. Required for TradingView-style chart setup. For **futures**, symbol must start with '/' (e.g., /ES, /NQ).
    */
-  async getSymbols(
+  async getSymbolInfo(
     request: operations.GetSymbolInfoRequest,
     options?: RequestOptions,
   ): Promise<models.SymbolInfo> {
-    return unwrapAsync(chartGetSymbols(
+    return unwrapAsync(chartGetSymbolInfo(
       this,
       request,
       options,

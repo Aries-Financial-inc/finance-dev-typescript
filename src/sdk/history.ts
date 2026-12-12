@@ -3,8 +3,10 @@
  * @generated-id: 6c6ada092d02
  */
 
+import { predictionsHistoryBatchGet } from "../funcs/predictions-history-batch-get.js";
 import { predictionsHistoryGet } from "../funcs/predictions-history-get.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
+import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -20,6 +22,23 @@ export class History extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetHistoryResponse> {
     return unwrapAsync(predictionsHistoryGet(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Batch historical ticks for up to 5 symbols
+   *
+   * @remarks
+   * Returns historical ticks for multiple symbols in one request. Each query may carry its own optional `from`/`to`/`limit`. Maximum 5 queries per call.
+   */
+  async batchGet(
+    request: models.PredMdBatchHistoryRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetHistoryBatchResponse> {
+    return unwrapAsync(predictionsHistoryBatchGet(
       this,
       request,
       options,

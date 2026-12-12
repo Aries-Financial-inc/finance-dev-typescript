@@ -103,6 +103,26 @@ test("Accounts Get Account Balance", async () => {
   });
 });
 
+test("Accounts Get User Accounts", async () => {
+  const testHttpClient = createTestHTTPClient("getUserAccounts");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.accounts.get();
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    accounts: [],
+  });
+});
+
 test("Accounts Get Account Balance Cash Account", async () => {
   const testHttpClient = createTestHTTPClient("getAccountBalance-cashAccount");
 

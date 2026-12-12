@@ -5,10 +5,12 @@
 
 import { predictionsOrdersCancel } from "../funcs/predictions-orders-cancel.js";
 import { predictionsOrdersGetMassCancel } from "../funcs/predictions-orders-get-mass-cancel.js";
-import { predictionsOrdersGet } from "../funcs/predictions-orders-get.js";
+import { predictionsOrdersGetOrder } from "../funcs/predictions-orders-get-order.js";
 import { predictionsOrdersListHistory } from "../funcs/predictions-orders-list-history.js";
 import { predictionsOrdersListMassCancels } from "../funcs/predictions-orders-list-mass-cancels.js";
+import { predictionsOrdersList } from "../funcs/predictions-orders-list.js";
 import { predictionsOrdersMassCancel } from "../funcs/predictions-orders-mass-cancel.js";
+import { predictionsOrdersPlace } from "../funcs/predictions-orders-place.js";
 import { predictionsOrdersReplace } from "../funcs/predictions-orders-replace.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
@@ -16,6 +18,40 @@ import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
 export class PredictionsOrders extends ClientSDK {
+  /**
+   * List current prediction orders
+   *
+   * @remarks
+   * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns the account's current orders, newest first, one page at a time: every order still open, however old (a GTC order), plus every order created or closed since the trading day rolled over at 17:00 America/Chicago. Older orders are read with List Prediction Order History.
+   */
+  async list(
+    request: operations.ListPredictionOrdersRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListPredictionOrdersResponse> {
+    return unwrapAsync(predictionsOrdersList(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Place prediction order
+   *
+   * @remarks
+   * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Places a prediction-market order for the authenticated user. Returns `202` as soon as the order is on its way to the venue, normally in state `pending_new`. Read the venue's answer back with Get Prediction Order.
+   */
+  async place(
+    request: operations.PlacePredictionOrderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.PlacePredictionOrderResponse> {
+    return unwrapAsync(predictionsOrdersPlace(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * List prediction order history
    *
@@ -90,11 +126,11 @@ export class PredictionsOrders extends ClientSDK {
    * @remarks
    * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns one order on the account together with every fill against it and every step of its history.
    */
-  async get(
+  async getOrder(
     request: operations.GetPredictionOrderRequest,
     options?: RequestOptions,
   ): Promise<operations.GetPredictionOrderResponse> {
-    return unwrapAsync(predictionsOrdersGet(
+    return unwrapAsync(predictionsOrdersGetOrder(
       this,
       request,
       options,

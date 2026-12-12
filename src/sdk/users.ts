@@ -7,14 +7,8 @@ import { usersGetInfo } from "../funcs/users-get-info.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
-import { UsersAccounts } from "./users-accounts.js";
 
 export class Users extends ClientSDK {
-  private _accounts?: UsersAccounts;
-  get accounts(): UsersAccounts {
-    return (this._accounts ??= new UsersAccounts(this._options));
-  }
-
   /**
    * Get User Info
    *

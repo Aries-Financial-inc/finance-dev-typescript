@@ -8,7 +8,6 @@ import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
-import { AccountsOrders } from "./accounts-orders.lazy.js";
 
 let accountsGetPositions$module:
   | Promise<typeof import("../funcs/accounts-get-positions.js")>
@@ -45,12 +44,23 @@ const accountsGetBalance =
         })).then((module) => module.accountsGetBalance(...args).$inspect()),
     )) as typeof import("../funcs/accounts-get-balance.js").accountsGetBalance;
 
-export class Accounts extends ClientSDK {
-  private _orders?: AccountsOrders;
-  get orders(): AccountsOrders {
-    return (this._orders ??= new AccountsOrders(this._options));
-  }
+let accountsGet$module:
+  | Promise<typeof import("../funcs/accounts-get.js")>
+  | undefined;
+const accountsGet =
+  ((
+    ...args: Parameters<typeof import("../funcs/accounts-get.js").accountsGet>
+  ) =>
+    new APIPromise(
+      (accountsGet$module ??= import("../funcs/accounts-get.js").catch(
+        (error: unknown) => {
+          accountsGet$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.accountsGet(...args).$inspect()),
+    )) as typeof import("../funcs/accounts-get.js").accountsGet;
 
+export class Accounts extends ClientSDK {
   /**
    * Get Account Positions
    *
@@ -81,6 +91,21 @@ export class Accounts extends ClientSDK {
     return unwrapAsync(accountsGetBalance(
       this,
       request,
+      options,
+    ));
+  }
+
+  /**
+   * Get User Accounts
+   *
+   * @remarks
+   * Retrieve all trading accounts for the currently authenticated user. Returns a list of accounts with trading account ID, broker account ID, status, simulation flag, and account type and class. Users may have multiple accounts (for example a live account and a simulation account). Requires bearer token authentication.
+   */
+  async get(
+    options?: RequestOptions,
+  ): Promise<models.GetAccountsResponse> {
+    return unwrapAsync(accountsGet(
+      this,
       options,
     ));
   }

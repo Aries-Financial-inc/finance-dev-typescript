@@ -116,7 +116,7 @@ test("Analytics Get Ratings", async () => {
     },
   });
 
-  const result = await financeDev.analytics.get({
+  const result = await financeDev.analytics.getRatings({
     tickers: "AAPL,GOOGL",
   });
   expect(result).toBeDefined();
@@ -424,7 +424,7 @@ test("Analytics Stock Screener Market Cap And Pe", async () => {
     },
   });
 
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       clauses: [
@@ -466,7 +466,7 @@ test("Analytics Stock Screener Roe And Eps", async () => {
     },
   });
 
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       clauses: [
@@ -503,7 +503,7 @@ test("Analytics Stock Screener", async () => {
     },
   });
 
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       groups: [],
@@ -513,5 +513,38 @@ test("Analytics Stock Screener", async () => {
   expect(result).toBeDefined();
   expect(result).toEqual([
     {},
+  ]);
+});
+
+test("Analytics Get Top Most Active", async () => {
+  const testHttpClient = createTestHTTPClient("getTopMostActive");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.analytics.getTopActive({});
+  expect(result).toBeDefined();
+  expect(result).toEqual([
+    {
+      change: 1.25,
+      changePercent: 0.72,
+      isETF: false,
+      lastPrice: 175.43,
+      logoUrl: "https://cdn.example.com/logos/AAPL.png",
+      previousClose: 174.18,
+      sector: "Technology",
+      sicCode: "3571",
+      symbol: "AAPL",
+      timestamp: 1736956800,
+      type: "stock",
+      volume: 52000000,
+    },
   ]);
 });

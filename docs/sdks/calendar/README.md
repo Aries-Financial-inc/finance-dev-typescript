@@ -7,7 +7,7 @@
 * [getConferenceCalls](#getconferencecalls) - Get Conference Calls
 * [getEarnings](#getearnings) - Get Earnings Calendar
 * [getEconomics](#geteconomics) - Get Economics Calendar
-* [getHistoricalData](#gethistoricaldata) - Get Historical Economic Data
+* [getHistorical](#gethistorical) - Get Historical Economic Data
 * [getMergersAndAcquisitions](#getmergersandacquisitions) - Get Mergers & Acquisitions
 
 ## getConferenceCalls
@@ -295,7 +295,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getHistoricalData
+## getHistorical
 
 Retrieve historical time series data for an economic indicator. Returns a direct array of data points (no wrapper). Path parameter **symbol** is the economic indicator symbol (e.g. USURTOT, UNITEDSTACONJOBCLA, UNITEDSTACONCRE). No query parameters.
 
@@ -313,7 +313,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.calendar.getHistoricalData({
+  const result = await financeDev.calendar.getHistorical({
     symbol: "USURTOT",
   });
 
@@ -329,7 +329,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { calendarGetHistoricalData } from "@ariesdotcom/finance-dev/funcs/calendar-get-historical-data.js";
+import { calendarGetHistorical } from "@ariesdotcom/finance-dev/funcs/calendar-get-historical.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -341,14 +341,14 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await calendarGetHistoricalData(financeDev, {
+  const res = await calendarGetHistorical(financeDev, {
     symbol: "USURTOT",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("calendarGetHistoricalData failed:", res.error);
+    console.log("calendarGetHistorical failed:", res.error);
   }
 }
 

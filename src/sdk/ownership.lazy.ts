@@ -9,43 +9,41 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
-let ownershipGetInstitutional$module:
-  | Promise<typeof import("../funcs/ownership-get-institutional.js")>
+let ownershipGet$module:
+  | Promise<typeof import("../funcs/ownership-get.js")>
   | undefined;
-const ownershipGetInstitutional =
+const ownershipGet =
+  ((
+    ...args: Parameters<typeof import("../funcs/ownership-get.js").ownershipGet>
+  ) =>
+    new APIPromise(
+      (ownershipGet$module ??= import("../funcs/ownership-get.js").catch(
+        (error: unknown) => {
+          ownershipGet$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.ownershipGet(...args).$inspect()),
+    )) as typeof import("../funcs/ownership-get.js").ownershipGet;
+
+let ownershipGetInstitutionalPortfolio$module:
+  | Promise<typeof import("../funcs/ownership-get-institutional-portfolio.js")>
+  | undefined;
+const ownershipGetInstitutionalPortfolio =
   ((
     ...args: Parameters<
-      typeof import("../funcs/ownership-get-institutional.js").ownershipGetInstitutional
+      typeof import("../funcs/ownership-get-institutional-portfolio.js").ownershipGetInstitutionalPortfolio
     >
   ) =>
     new APIPromise(
-      (ownershipGetInstitutional$module ??= import(
-        "../funcs/ownership-get-institutional.js"
+      (ownershipGetInstitutionalPortfolio$module ??= import(
+        "../funcs/ownership-get-institutional-portfolio.js"
       ).catch((error: unknown) => {
-        ownershipGetInstitutional$module = undefined;
+        ownershipGetInstitutionalPortfolio$module = undefined;
         throw error;
       })).then((module) =>
-        module.ownershipGetInstitutional(...args).$inspect()
+        module.ownershipGetInstitutionalPortfolio(...args).$inspect()
       ),
-    )) as typeof import("../funcs/ownership-get-institutional.js").ownershipGetInstitutional;
-
-let ownershipGetPortfolio$module:
-  | Promise<typeof import("../funcs/ownership-get-portfolio.js")>
-  | undefined;
-const ownershipGetPortfolio =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/ownership-get-portfolio.js").ownershipGetPortfolio
-    >
-  ) =>
-    new APIPromise(
-      (ownershipGetPortfolio$module ??= import(
-        "../funcs/ownership-get-portfolio.js"
-      ).catch((error: unknown) => {
-        ownershipGetPortfolio$module = undefined;
-        throw error;
-      })).then((module) => module.ownershipGetPortfolio(...args).$inspect()),
-    )) as typeof import("../funcs/ownership-get-portfolio.js").ownershipGetPortfolio;
+    )) as typeof import("../funcs/ownership-get-institutional-portfolio.js").ownershipGetInstitutionalPortfolio;
 
 let ownershipGetData$module:
   | Promise<typeof import("../funcs/ownership-get-data.js")>
@@ -64,23 +62,22 @@ const ownershipGetData =
         })).then((module) => module.ownershipGetData(...args).$inspect()),
     )) as typeof import("../funcs/ownership-get-data.js").ownershipGetData;
 
-let ownershipGetFundData$module:
-  | Promise<typeof import("../funcs/ownership-get-fund-data.js")>
+let ownershipGetFund$module:
+  | Promise<typeof import("../funcs/ownership-get-fund.js")>
   | undefined;
-const ownershipGetFundData =
+const ownershipGetFund =
   ((
     ...args: Parameters<
-      typeof import("../funcs/ownership-get-fund-data.js").ownershipGetFundData
+      typeof import("../funcs/ownership-get-fund.js").ownershipGetFund
     >
   ) =>
     new APIPromise(
-      (ownershipGetFundData$module ??= import(
-        "../funcs/ownership-get-fund-data.js"
-      ).catch((error: unknown) => {
-        ownershipGetFundData$module = undefined;
-        throw error;
-      })).then((module) => module.ownershipGetFundData(...args).$inspect()),
-    )) as typeof import("../funcs/ownership-get-fund-data.js").ownershipGetFundData;
+      (ownershipGetFund$module ??= import("../funcs/ownership-get-fund.js")
+        .catch((error: unknown) => {
+          ownershipGetFund$module = undefined;
+          throw error;
+        })).then((module) => module.ownershipGetFund(...args).$inspect()),
+    )) as typeof import("../funcs/ownership-get-fund.js").ownershipGetFund;
 
 let ownershipGetInsiderTransactions$module:
   | Promise<typeof import("../funcs/ownership-get-insider-transactions.js")>
@@ -109,11 +106,11 @@ export class Ownership extends ClientSDK {
    * @remarks
    * Retrieve institutional ownership data showing the percentage of shares held by institutional investors and changes over time.
    */
-  async getInstitutional(
+  async get(
     request: operations.GetInstitutionalOwnershipRequest,
     options?: RequestOptions,
   ): Promise<models.InstitutionalOwnershipResponse> {
-    return unwrapAsync(ownershipGetInstitutional(
+    return unwrapAsync(ownershipGet(
       this,
       request,
       options,
@@ -126,11 +123,11 @@ export class Ownership extends ClientSDK {
    * @remarks
    * Retrieve portfolio holdings for institutional investors including hedge funds, mutual funds, and pension funds based on SEC Form 13F filings.
    */
-  async getPortfolio(
+  async getInstitutionalPortfolio(
     request: operations.GetInstitutionalPortfolioRequest,
     options?: RequestOptions,
   ): Promise<models.InstitutionalPortfolioResponse> {
-    return unwrapAsync(ownershipGetPortfolio(
+    return unwrapAsync(ownershipGetInstitutionalPortfolio(
       this,
       request,
       options,
@@ -160,11 +157,11 @@ export class Ownership extends ClientSDK {
    * @remarks
    * Retrieve mutual fund and ETF ownership data showing which funds hold positions in a specific security and their holding amounts.
    */
-  async getFundData(
+  async getFund(
     request: operations.GetFundOwnershipRequest,
     options?: RequestOptions,
   ): Promise<models.OwnershipDataResponse> {
-    return unwrapAsync(ownershipGetFundData(
+    return unwrapAsync(ownershipGetFund(
       this,
       request,
       options,

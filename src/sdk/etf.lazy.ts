@@ -9,6 +9,24 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
+let etfGetCountryAllocation$module:
+  | Promise<typeof import("../funcs/etf-get-country-allocation.js")>
+  | undefined;
+const etfGetCountryAllocation =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/etf-get-country-allocation.js").etfGetCountryAllocation
+    >
+  ) =>
+    new APIPromise(
+      (etfGetCountryAllocation$module ??= import(
+        "../funcs/etf-get-country-allocation.js"
+      ).catch((error: unknown) => {
+        etfGetCountryAllocation$module = undefined;
+        throw error;
+      })).then((module) => module.etfGetCountryAllocation(...args).$inspect()),
+    )) as typeof import("../funcs/etf-get-country-allocation.js").etfGetCountryAllocation;
+
 let etfGetHoldings$module:
   | Promise<typeof import("../funcs/etf-get-holdings.js")>
   | undefined;
@@ -45,25 +63,42 @@ const etfGetProfile =
       )).then((module) => module.etfGetProfile(...args).$inspect()),
     )) as typeof import("../funcs/etf-get-profile.js").etfGetProfile;
 
-let etfGetSector$module:
-  | Promise<typeof import("../funcs/etf-get-sector.js")>
+let etfGetSectorAllocation$module:
+  | Promise<typeof import("../funcs/etf-get-sector-allocation.js")>
   | undefined;
-const etfGetSector =
+const etfGetSectorAllocation =
   ((
     ...args: Parameters<
-      typeof import("../funcs/etf-get-sector.js").etfGetSector
+      typeof import("../funcs/etf-get-sector-allocation.js").etfGetSectorAllocation
     >
   ) =>
     new APIPromise(
-      (etfGetSector$module ??= import("../funcs/etf-get-sector.js").catch(
-        (error: unknown) => {
-          etfGetSector$module = undefined;
-          throw error;
-        },
-      )).then((module) => module.etfGetSector(...args).$inspect()),
-    )) as typeof import("../funcs/etf-get-sector.js").etfGetSector;
+      (etfGetSectorAllocation$module ??= import(
+        "../funcs/etf-get-sector-allocation.js"
+      ).catch((error: unknown) => {
+        etfGetSectorAllocation$module = undefined;
+        throw error;
+      })).then((module) => module.etfGetSectorAllocation(...args).$inspect()),
+    )) as typeof import("../funcs/etf-get-sector-allocation.js").etfGetSectorAllocation;
 
 export class Etf extends ClientSDK {
+  /**
+   * Get ETF Country Allocation
+   *
+   * @remarks
+   * Retrieve ETF geographic allocation showing percentage exposure to different countries and regions for assessing international diversification.
+   */
+  async getCountryAllocation(
+    request: operations.GetEtfCountryAllocationRequest,
+    options?: RequestOptions,
+  ): Promise<models.EtfCountryAllocationResponse> {
+    return unwrapAsync(etfGetCountryAllocation(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * Get ETF Holdings
    *
@@ -106,11 +141,11 @@ export class Etf extends ClientSDK {
    * @remarks
    * Retrieve ETF sector allocation breakdown showing percentage exposure to different industries such as technology, healthcare, and financials.
    */
-  async getSector(
+  async getSectorAllocation(
     request: operations.GetEtfSectorAllocationRequest,
     options?: RequestOptions,
   ): Promise<models.EtfSectorAllocationResponse> {
-    return unwrapAsync(etfGetSector(
+    return unwrapAsync(etfGetSectorAllocation(
       this,
       request,
       options,

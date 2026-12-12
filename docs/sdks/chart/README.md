@@ -7,8 +7,8 @@
 * [getConfig](#getconfig) - Get Chart Configuration
 * [getHistory](#gethistory) - Get Historical Chart Data
 * [getQuotes](#getquotes) - Get Real-Time Quotes
-* [searchSymbols](#searchsymbols) - Search Symbols
-* [getSymbols](#getsymbols) - Get Symbol Information
+* [search](#search) - Search Symbols
+* [getSymbolInfo](#getsymbolinfo) - Get Symbol Information
 * [getTickBased](#gettickbased) - Get Tick-Based Chart Data
 * [getTime](#gettime) - Get Server Time
 
@@ -280,7 +280,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## searchSymbols
+## search
 
 Searches for trading symbols (stocks, indices, options, futures) based on a query string. Returns a list of matching symbols with symbol, ticker, description, exchange, and type. Supports equities, options (prefix query with '.'), and futures (prefix with '/'). Useful for symbol search autocomplete in charting UIs.
 
@@ -298,7 +298,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.chart.searchSymbols({
+  const result = await financeDev.chart.search({
     query: "Apple",
   });
 
@@ -314,7 +314,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { chartSearchSymbols } from "@ariesdotcom/finance-dev/funcs/chart-search-symbols.js";
+import { chartSearch } from "@ariesdotcom/finance-dev/funcs/chart-search.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -326,14 +326,14 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await chartSearchSymbols(financeDev, {
+  const res = await chartSearch(financeDev, {
     query: "Apple",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("chartSearchSymbols failed:", res.error);
+    console.log("chartSearch failed:", res.error);
   }
 }
 
@@ -369,7 +369,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getSymbols
+## getSymbolInfo
 
 Retrieves detailed symbol information for charting: exchange, timezone, session, supported resolutions, price scale, format. Required for TradingView-style chart setup. For **futures**, symbol must start with '/' (e.g., /ES, /NQ).
 
@@ -387,7 +387,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.chart.getSymbols({
+  const result = await financeDev.chart.getSymbolInfo({
     symbol: "AAPL",
   });
 
@@ -403,7 +403,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { chartGetSymbols } from "@ariesdotcom/finance-dev/funcs/chart-get-symbols.js";
+import { chartGetSymbolInfo } from "@ariesdotcom/finance-dev/funcs/chart-get-symbol-info.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -415,14 +415,14 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await chartGetSymbols(financeDev, {
+  const res = await chartGetSymbolInfo(financeDev, {
     symbol: "AAPL",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("chartGetSymbols failed:", res.error);
+    console.log("chartGetSymbolInfo failed:", res.error);
   }
 }
 

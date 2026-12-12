@@ -7,6 +7,36 @@ import { expect, test } from "vitest";
 import { FinanceDev } from "../index.js";
 import { createTestHTTPClient } from "./test-client.js";
 
+test("Orders List Active Orders", async () => {
+  const testHttpClient = createTestHTTPClient("listActiveOrders");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.orders.listActive({
+    id: "TEST-ACCOUNT-001",
+  });
+  expect(result).toBeDefined();
+  expect(result!.result).toBeDefined();
+  expect(result!.result).toEqual({
+    orders: [
+      {
+        exDestination: "MNGD",
+        side: "BUY",
+        timeInForce: "DAY",
+        type: "LIMIT",
+      },
+    ],
+  });
+});
+
 test("Orders Place Order", async () => {
   const testHttpClient = createTestHTTPClient("placeOrder");
 
@@ -20,7 +50,7 @@ test("Orders Place Order", async () => {
     },
   });
 
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     accountId: "<id>",
     currency: "USD",
     legs: [
@@ -74,7 +104,7 @@ test("Orders Place Order Equity Limit", async () => {
     },
   });
 
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     price: "150.00",
     qty: "10",
     side: "BUY",
@@ -113,7 +143,7 @@ test("Orders Place Order Equity Market", async () => {
     },
   });
 
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     qty: "10",
     side: "BUY",
     symbol: "AAPL",
@@ -151,7 +181,7 @@ test("Orders Place Order Single Leg Call", async () => {
     },
   });
 
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     legs: [
       {
         maturity: new Date("2025-01-17"),
@@ -201,7 +231,7 @@ test("Orders Place Order Vertical Spread", async () => {
     },
   });
 
-  const result = await financeDev.orders.create({
+  const result = await financeDev.orders.place({
     legs: [
       {
         maturity: new Date("2025-01-17"),
@@ -760,7 +790,7 @@ test("Orders List Order History", async () => {
     },
   });
 
-  const result = await financeDev.orders.getHistory({
+  const result = await financeDev.orders.listHistory({
     id: "TEST-ACCOUNT-001",
     from: new Date("2026-01-01T00:00:00Z"),
     to: new Date("2026-01-31T00:00:00Z"),

@@ -192,7 +192,7 @@ test("Chart Search Symbols", async () => {
     },
   });
 
-  const result = await financeDev.chart.searchSymbols({
+  const result = await financeDev.chart.search({
     query: "Apple",
   });
   expect(result).toBeDefined();
@@ -216,7 +216,7 @@ test("Chart Get Symbol Info", async () => {
     },
   });
 
-  const result = await financeDev.chart.getSymbols({
+  const result = await financeDev.chart.getSymbolInfo({
     symbol: "AAPL",
   });
   expect(result).toBeDefined();
