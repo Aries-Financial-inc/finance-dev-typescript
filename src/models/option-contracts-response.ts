@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -54,13 +54,10 @@ export type OptionContractsResponse = {
 };
 
 /** @internal */
-export const Call$inboundSchema: z.ZodMiniType<Call, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      strikePrice: types.optional(types.number()),
-      symbol: types.optional(types.string()),
-    })
-  );
+export const Call$inboundSchema: z.ZodMiniType<Call, unknown> = z.object({
+  strikePrice: types.optional(types.number()),
+  symbol: types.optional(types.string()),
+});
 
 export function callFromJSON(
   jsonString: string,
@@ -73,13 +70,10 @@ export function callFromJSON(
 }
 
 /** @internal */
-export const Put$inboundSchema: z.ZodMiniType<Put, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      strikePrice: types.optional(types.number()),
-      symbol: types.optional(types.string()),
-    })
-  );
+export const Put$inboundSchema: z.ZodMiniType<Put, unknown> = z.object({
+  strikePrice: types.optional(types.number()),
+  symbol: types.optional(types.string()),
+});
 
 export function putFromJSON(
   jsonString: string,
@@ -95,14 +89,12 @@ export function putFromJSON(
 export const OptionContractsResponse$inboundSchema: z.ZodMiniType<
   OptionContractsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    calls: types.optional(z.array(z.lazy(() => Call$inboundSchema))),
-    expiryDate: types.optional(types.date()),
-    puts: types.optional(z.array(z.lazy(() => Put$inboundSchema))),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  calls: types.optional(z.array(z.lazy(() => Call$inboundSchema))),
+  expiryDate: types.optional(types.date()),
+  puts: types.optional(z.array(z.lazy(() => Put$inboundSchema))),
+  symbol: types.optional(types.string()),
+});
 
 export function optionContractsResponseFromJSON(
   jsonString: string,

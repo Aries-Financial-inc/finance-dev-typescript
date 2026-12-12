@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -111,27 +111,25 @@ export type IndexChartBarsResponse = {
 };
 
 /** @internal */
-export const ChartBar$inboundSchema: z.ZodMiniType<ChartBar, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      adjustmentRatio: types.optional(types.number()),
-      close: types.optional(types.number()),
-      currency: types.optional(types.string()),
-      endDate: types.optional(types.string()),
-      endTime: types.optional(types.string()),
-      high: types.optional(types.number()),
-      low: types.optional(types.number()),
-      open: types.optional(types.number()),
-      session: types.optional(types.string()),
-      startDate: types.optional(types.string()),
-      startTime: types.optional(types.string()),
-      trades: types.optional(types.number()),
-      twap: types.optional(types.number()),
-      utcOffset: types.optional(types.number()),
-      volume: types.optional(types.number()),
-      vwap: types.optional(types.number()),
-    })
-  );
+export const ChartBar$inboundSchema: z.ZodMiniType<ChartBar, unknown> = z
+  .object({
+    adjustmentRatio: types.optional(types.number()),
+    close: types.optional(types.number()),
+    currency: types.optional(types.string()),
+    endDate: types.optional(types.string()),
+    endTime: types.optional(types.string()),
+    high: types.optional(types.number()),
+    low: types.optional(types.number()),
+    open: types.optional(types.number()),
+    session: types.optional(types.string()),
+    startDate: types.optional(types.string()),
+    startTime: types.optional(types.string()),
+    trades: types.optional(types.number()),
+    twap: types.optional(types.number()),
+    utcOffset: types.optional(types.number()),
+    volume: types.optional(types.number()),
+    vwap: types.optional(types.number()),
+  });
 
 export function chartBarFromJSON(
   jsonString: string,
@@ -147,17 +145,15 @@ export function chartBarFromJSON(
 export const IndexChartBarsResponse$inboundSchema: z.ZodMiniType<
   IndexChartBarsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    chartBars: types.optional(z.array(z.lazy(() => ChartBar$inboundSchema))),
-    currency: types.optional(types.string()),
-    indexGroup: types.optional(types.string()),
-    indexName: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-    timing: types.optional(types.string()),
-    valoren: types.optional(types.string()),
-  })
-);
+> = z.object({
+  chartBars: types.optional(z.array(z.lazy(() => ChartBar$inboundSchema))),
+  currency: types.optional(types.string()),
+  indexGroup: types.optional(types.string()),
+  indexName: types.optional(types.string()),
+  symbol: types.optional(types.string()),
+  timing: types.optional(types.string()),
+  valoren: types.optional(types.string()),
+});
 
 export function indexChartBarsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -116,30 +116,27 @@ export type EtfProfileResponse = {
 };
 
 /** @internal */
-export const Profile$inboundSchema: z.ZodMiniType<Profile, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      assetClass: types.optional(types.string()),
-      aum: types.optional(types.number()),
-      avgVolume: types.optional(types.number()),
-      cusip: types.optional(types.string()),
-      description: types.optional(types.string()),
-      domicile: types.optional(types.string()),
-      etfCompany: types.optional(types.string()),
-      expenseRatio: types.optional(types.number()),
-      inceptionDate: types.optional(types.string()),
-      investmentSegment: types.optional(types.string()),
-      isin: types.optional(types.string()),
-      logo: types.optional(types.string()),
-      name: types.optional(types.string()),
-      nav: types.optional(types.number()),
-      navCurrency: types.optional(types.string()),
-      priceToBook: types.optional(types.number()),
-      priceToEarnings: types.optional(types.number()),
-      trackingIndex: types.optional(types.string()),
-      website: types.optional(types.string()),
-    })
-  );
+export const Profile$inboundSchema: z.ZodMiniType<Profile, unknown> = z.object({
+  assetClass: types.optional(types.string()),
+  aum: types.optional(types.number()),
+  avgVolume: types.optional(types.number()),
+  cusip: types.optional(types.string()),
+  description: types.optional(types.string()),
+  domicile: types.optional(types.string()),
+  etfCompany: types.optional(types.string()),
+  expenseRatio: types.optional(types.number()),
+  inceptionDate: types.optional(types.string()),
+  investmentSegment: types.optional(types.string()),
+  isin: types.optional(types.string()),
+  logo: types.optional(types.string()),
+  name: types.optional(types.string()),
+  nav: types.optional(types.number()),
+  navCurrency: types.optional(types.string()),
+  priceToBook: types.optional(types.number()),
+  priceToEarnings: types.optional(types.number()),
+  trackingIndex: types.optional(types.string()),
+  website: types.optional(types.string()),
+});
 
 export function profileFromJSON(
   jsonString: string,
@@ -155,12 +152,10 @@ export function profileFromJSON(
 export const EtfProfileResponseData$inboundSchema: z.ZodMiniType<
   EtfProfileResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    profile: types.optional(z.lazy(() => Profile$inboundSchema)),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  profile: types.optional(z.lazy(() => Profile$inboundSchema)),
+  symbol: types.optional(types.string()),
+});
 
 export function etfProfileResponseDataFromJSON(
   jsonString: string,
@@ -176,11 +171,9 @@ export function etfProfileResponseDataFromJSON(
 export const EtfProfileResponse$inboundSchema: z.ZodMiniType<
   EtfProfileResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(z.lazy(() => EtfProfileResponseData$inboundSchema)),
-  })
-);
+> = z.object({
+  data: types.optional(z.lazy(() => EtfProfileResponseData$inboundSchema)),
+});
 
 export function etfProfileResponseFromJSON(
   jsonString: string,

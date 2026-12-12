@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetSectorWiseChangeRequest = {
   /**
@@ -31,12 +30,10 @@ export type GetSectorWiseChangeRequest$Outbound = {
 export const GetSectorWiseChangeRequest$outboundSchema: z.ZodMiniType<
   GetSectorWiseChangeRequest$Outbound,
   GetSectorWiseChangeRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    limit: z.optional(z.string()),
-    size: z.optional(z.string()),
-  })
-);
+> = z.object({
+  limit: z.optional(z.string()),
+  size: z.optional(z.string()),
+});
 
 export function getSectorWiseChangeRequestToJSON(
   getSectorWiseChangeRequest: GetSectorWiseChangeRequest,

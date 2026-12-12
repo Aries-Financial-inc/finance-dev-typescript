@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -40,13 +40,11 @@ export type GetBullBearAnalysisRequest$Outbound = {
 export const GetBullBearAnalysisRequest$outboundSchema: z.ZodMiniType<
   GetBullBearAnalysisRequest$Outbound,
   GetBullBearAnalysisRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbols: z.string(),
-    page: z._default(z.int(), 0),
-    pageSize: z._default(z.int(), 100),
-  })
-);
+> = z.object({
+  symbols: z.string(),
+  page: z._default(z.int(), 0),
+  pageSize: z._default(z.int(), 100),
+});
 
 export function getBullBearAnalysisRequestToJSON(
   getBullBearAnalysisRequest: GetBullBearAnalysisRequest,
@@ -60,17 +58,15 @@ export function getBullBearAnalysisRequestToJSON(
 export const GetBullBearAnalysisResponse$inboundSchema: z.ZodMiniType<
   GetBullBearAnalysisResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      Result: models.BullBearAnalysisResponse$inboundSchema,
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "Result": "result",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    Result: models.BullBearAnalysisResponse$inboundSchema,
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  }),
 );
 
 export function getBullBearAnalysisResponseFromJSON(

@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetQuotesRequest = {
   /**
@@ -22,11 +21,9 @@ export type GetQuotesRequest$Outbound = {
 export const GetQuotesRequest$outboundSchema: z.ZodMiniType<
   GetQuotesRequest$Outbound,
   GetQuotesRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbols: z.string(),
-  })
-);
+> = z.object({
+  symbols: z.string(),
+});
 
 export function getQuotesRequestToJSON(
   getQuotesRequest: GetQuotesRequest,

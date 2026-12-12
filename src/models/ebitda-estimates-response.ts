@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -80,17 +80,15 @@ export type EbitdaEstimatesResponse = {
 export const EbitdaEstimatesResponseData$inboundSchema: z.ZodMiniType<
   EbitdaEstimatesResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ebitdaAvg: types.optional(types.number()),
-    ebitdaHigh: types.optional(types.number()),
-    ebitdaLow: types.optional(types.number()),
-    numberAnalysts: types.optional(types.number()),
-    period: types.optional(types.string()),
-    quarter: types.optional(types.number()),
-    year: types.optional(types.number()),
-  })
-);
+> = z.object({
+  ebitdaAvg: types.optional(types.number()),
+  ebitdaHigh: types.optional(types.number()),
+  ebitdaLow: types.optional(types.number()),
+  numberAnalysts: types.optional(types.number()),
+  period: types.optional(types.string()),
+  quarter: types.optional(types.number()),
+  year: types.optional(types.number()),
+});
 
 export function ebitdaEstimatesResponseDataFromJSON(
   jsonString: string,
@@ -106,15 +104,13 @@ export function ebitdaEstimatesResponseDataFromJSON(
 export const EbitdaEstimates$inboundSchema: z.ZodMiniType<
   EbitdaEstimates,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => EbitdaEstimatesResponseData$inboundSchema)),
-    ),
-    freq: types.optional(ReportingFrequency$inboundSchema),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => EbitdaEstimatesResponseData$inboundSchema)),
+  ),
+  freq: types.optional(ReportingFrequency$inboundSchema),
+  symbol: types.optional(types.string()),
+});
 
 export function ebitdaEstimatesFromJSON(
   jsonString: string,
@@ -130,13 +126,9 @@ export function ebitdaEstimatesFromJSON(
 export const EbitdaEstimatesResponse$inboundSchema: z.ZodMiniType<
   EbitdaEstimatesResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ebitdaEstimates: types.optional(
-      z.lazy(() => EbitdaEstimates$inboundSchema),
-    ),
-  })
-);
+> = z.object({
+  ebitdaEstimates: types.optional(z.lazy(() => EbitdaEstimates$inboundSchema)),
+});
 
 export function ebitdaEstimatesResponseFromJSON(
   jsonString: string,

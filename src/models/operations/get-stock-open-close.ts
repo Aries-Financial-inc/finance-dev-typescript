@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetStockOpenCloseRequest = {
   /**
@@ -32,16 +31,14 @@ export type GetStockOpenCloseRequest$Outbound = {
 export const GetStockOpenCloseRequest$outboundSchema: z.ZodMiniType<
   GetStockOpenCloseRequest$Outbound,
   GetStockOpenCloseRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ticker: z.string(),
-    date: z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-    adjusted: z.optional(z.boolean()),
-  })
-);
+> = z.object({
+  ticker: z.string(),
+  date: z.pipe(
+    z.date(),
+    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+  ),
+  adjusted: z.optional(z.boolean()),
+});
 
 export function getStockOpenCloseRequestToJSON(
   getStockOpenCloseRequest: GetStockOpenCloseRequest,

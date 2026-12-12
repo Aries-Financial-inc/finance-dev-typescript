@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -63,21 +63,18 @@ export type SpinoffsResponse = {
 };
 
 /** @internal */
-export const Spinoff$inboundSchema: z.ZodMiniType<Spinoff, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      declaredDate: types.optional(types.date()),
-      description: types.optional(types.string()),
-      exDate: types.optional(types.date()),
-      fromCompanyName: types.optional(types.string()),
-      fromSymbol: types.optional(types.string()),
-      paymentDate: types.optional(types.date()),
-      ratio: types.optional(types.string()),
-      recordDate: types.optional(types.date()),
-      toCompanyName: types.optional(types.string()),
-      toSymbol: types.optional(types.string()),
-    })
-  );
+export const Spinoff$inboundSchema: z.ZodMiniType<Spinoff, unknown> = z.object({
+  declaredDate: types.optional(types.date()),
+  description: types.optional(types.string()),
+  exDate: types.optional(types.date()),
+  fromCompanyName: types.optional(types.string()),
+  fromSymbol: types.optional(types.string()),
+  paymentDate: types.optional(types.date()),
+  ratio: types.optional(types.string()),
+  recordDate: types.optional(types.date()),
+  toCompanyName: types.optional(types.string()),
+  toSymbol: types.optional(types.string()),
+});
 
 export function spinoffFromJSON(
   jsonString: string,
@@ -93,11 +90,9 @@ export function spinoffFromJSON(
 export const SpinoffsResponse$inboundSchema: z.ZodMiniType<
   SpinoffsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    spinoffs: types.optional(z.array(z.lazy(() => Spinoff$inboundSchema))),
-  })
-);
+> = z.object({
+  spinoffs: types.optional(z.array(z.lazy(() => Spinoff$inboundSchema))),
+});
 
 export function spinoffsResponseFromJSON(
   jsonString: string,

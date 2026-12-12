@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 /**
  * One watchlist entry in a bulk replace request. `name` must be unique among the entries in the array; `symbols` must not contain duplicates within the entry (an empty array is allowed).
@@ -30,12 +29,10 @@ export type WatchlistRequest$Outbound = {
 export const WatchlistRequest$outboundSchema: z.ZodMiniType<
   WatchlistRequest$Outbound,
   WatchlistRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    name: z.string(),
-    symbols: z.optional(z.array(z.string())),
-  })
-);
+> = z.object({
+  name: z.string(),
+  symbols: z.optional(z.array(z.string())),
+});
 
 export function watchlistRequestToJSON(
   watchlistRequest: WatchlistRequest,

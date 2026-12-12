@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -72,32 +72,28 @@ export type AccountItem = {
 export const AccountItemStatus$inboundSchema: z.ZodMiniType<
   AccountItemStatus,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(AccountItemStatus)
-);
+> = openEnums.inboundSchema(AccountItemStatus);
 
 /** @internal */
-export const AccountItem$inboundSchema: z.ZodMiniType<AccountItem, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.pipe(
-      z.object({
-        account_class: types.string(),
-        account_type: types.string(),
-        broker_account_id: types.string(),
-        is_sim: types.boolean(),
-        status: AccountItemStatus$inboundSchema,
-        trading_account_id: types.string(),
-      }),
-      z.transform((v) => {
-        return remap$(v, {
-          "account_class": "accountClass",
-          "account_type": "accountType",
-          "broker_account_id": "brokerAccountId",
-          "is_sim": "isSim",
-          "trading_account_id": "tradingAccountId",
-        });
-      }),
-    )
+export const AccountItem$inboundSchema: z.ZodMiniType<AccountItem, unknown> = z
+  .pipe(
+    z.object({
+      account_class: types.string(),
+      account_type: types.string(),
+      broker_account_id: types.string(),
+      is_sim: types.boolean(),
+      status: AccountItemStatus$inboundSchema,
+      trading_account_id: types.string(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "account_class": "accountClass",
+        "account_type": "accountType",
+        "broker_account_id": "brokerAccountId",
+        "is_sim": "isSim",
+        "trading_account_id": "tradingAccountId",
+      });
+    }),
   );
 
 export function accountItemFromJSON(

@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import * as models from "../index.js";
@@ -60,7 +59,7 @@ export type GetIndexChartBarsRequest = {
 
 /** @internal */
 export const Precision$outboundSchema: z.ZodMiniType<string, Precision> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Precision));
+  openEnums.outboundSchema(Precision);
 
 /** @internal */
 export type GetIndexChartBarsRequest$Outbound = {
@@ -78,21 +77,19 @@ export type GetIndexChartBarsRequest$Outbound = {
 export const GetIndexChartBarsRequest$outboundSchema: z.ZodMiniType<
   GetIndexChartBarsRequest$Outbound,
   GetIndexChartBarsRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    identifier: z.string(),
-    identifierType: z._default(
-      models.IndicesIdentifierType$outboundSchema,
-      "Symbol",
-    ),
-    startTime: z.string(),
-    endTime: z.string(),
-    precision: z.optional(Precision$outboundSchema),
-    period: z.optional(z.int()),
-    adjustmentMethod: z.optional(z.string()),
-    includeExtended: z._default(z.boolean(), false),
-  })
-);
+> = z.object({
+  identifier: z.string(),
+  identifierType: z._default(
+    models.IndicesIdentifierType$outboundSchema,
+    "Symbol",
+  ),
+  startTime: z.string(),
+  endTime: z.string(),
+  precision: z.optional(Precision$outboundSchema),
+  period: z.optional(z.int()),
+  adjustmentMethod: z.optional(z.string()),
+  includeExtended: z._default(z.boolean(), false),
+});
 
 export function getIndexChartBarsRequestToJSON(
   getIndexChartBarsRequest: GetIndexChartBarsRequest,

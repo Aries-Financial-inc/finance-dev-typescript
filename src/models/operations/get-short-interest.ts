@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -160,52 +160,60 @@ export type GetShortInterestRequest$Outbound = {
 export const GetShortInterestRequest$outboundSchema: z.ZodMiniType<
   GetShortInterestRequest$Outbound,
   GetShortInterestRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ticker: z.optional(z.string()),
-    tickersAnyOf: z.optional(z.string()),
-    tickerAfter: z.optional(z.string()),
-    tickerFrom: z.optional(z.string()),
-    tickerBefore: z.optional(z.string()),
-    tickerTo: z.optional(z.string()),
-    daysToCover: z.optional(z.number()),
-    daysToCoverList: z.optional(z.string()),
-    daysToCoverAbove: z.optional(z.number()),
-    daysToCoverMin: z.optional(z.number()),
-    daysToCoverBelow: z.optional(z.number()),
-    daysToCoverMax: z.optional(z.number()),
-    settlementDate: z.optional(z.pipe(
+> = z.object({
+  ticker: z.optional(z.string()),
+  tickersAnyOf: z.optional(z.string()),
+  tickerAfter: z.optional(z.string()),
+  tickerFrom: z.optional(z.string()),
+  tickerBefore: z.optional(z.string()),
+  tickerTo: z.optional(z.string()),
+  daysToCover: z.optional(z.number()),
+  daysToCoverList: z.optional(z.string()),
+  daysToCoverAbove: z.optional(z.number()),
+  daysToCoverMin: z.optional(z.number()),
+  daysToCoverBelow: z.optional(z.number()),
+  daysToCoverMax: z.optional(z.number()),
+  settlementDate: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    settlementDates: z.optional(z.string()),
-    settlementDateAfter: z.optional(z.pipe(
+    ),
+  ),
+  settlementDates: z.optional(z.string()),
+  settlementDateAfter: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    settlementDateFrom: z.optional(z.pipe(
+    ),
+  ),
+  settlementDateFrom: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    settlementDateBefore: z.optional(z.pipe(
+    ),
+  ),
+  settlementDateBefore: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    settlementDateTo: z.optional(z.pipe(
+    ),
+  ),
+  settlementDateTo: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    avgDailyVolume: z.optional(z.int()),
-    avgDailyVolumeList: z.optional(z.string()),
-    avgDailyVolumeAbove: z.optional(z.int()),
-    avgDailyVolumeMin: z.optional(z.int()),
-    avgDailyVolumeBelow: z.optional(z.int()),
-    avgDailyVolumeMax: z.optional(z.int()),
-    limit: z.optional(z.int()),
-    sort: z.optional(z.string()),
-    next: z.optional(z.string()),
-  })
-);
+    ),
+  ),
+  avgDailyVolume: z.optional(z.int()),
+  avgDailyVolumeList: z.optional(z.string()),
+  avgDailyVolumeAbove: z.optional(z.int()),
+  avgDailyVolumeMin: z.optional(z.int()),
+  avgDailyVolumeBelow: z.optional(z.int()),
+  avgDailyVolumeMax: z.optional(z.int()),
+  limit: z.optional(z.int()),
+  sort: z.optional(z.string()),
+  next: z.optional(z.string()),
+});
 
 export function getShortInterestRequestToJSON(
   getShortInterestRequest: GetShortInterestRequest,
@@ -219,17 +227,15 @@ export function getShortInterestRequestToJSON(
 export const GetShortInterestResponse$inboundSchema: z.ZodMiniType<
   GetShortInterestResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      Result: models.ShortInterestResponse$inboundSchema,
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "Result": "result",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    Result: models.ShortInterestResponse$inboundSchema,
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  }),
 );
 
 export function getShortInterestResponseFromJSON(

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -138,28 +138,24 @@ export type OrdResponse = {
 export const OrdResponseStatus$inboundSchema: z.ZodMiniType<
   OrdResponseStatus,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(OrdResponseStatus)
-);
+> = openEnums.inboundSchema(OrdResponseStatus);
 
 /** @internal */
-export const OrdResponse$inboundSchema: z.ZodMiniType<OrdResponse, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      avgPrice: types.optional(types.string()),
-      clOrdId: types.optional(types.string()),
-      cumQty: types.optional(types.string()),
-      leavesQty: types.optional(types.string()),
-      ordRejReason: types.optional(types.string()),
-      qty: types.optional(types.string()),
-      side: types.optional(OrderSideEnum$inboundSchema),
-      status: types.optional(OrdResponseStatus$inboundSchema),
-      success: types.optional(types.boolean()),
-      symbol: types.optional(types.string()),
-      text: types.optional(types.string()),
-      transactTime: types.optional(types.date()),
-    })
-  );
+export const OrdResponse$inboundSchema: z.ZodMiniType<OrdResponse, unknown> = z
+  .object({
+    avgPrice: types.optional(types.string()),
+    clOrdId: types.optional(types.string()),
+    cumQty: types.optional(types.string()),
+    leavesQty: types.optional(types.string()),
+    ordRejReason: types.optional(types.string()),
+    qty: types.optional(types.string()),
+    side: types.optional(OrderSideEnum$inboundSchema),
+    status: types.optional(OrdResponseStatus$inboundSchema),
+    success: types.optional(types.boolean()),
+    symbol: types.optional(types.string()),
+    text: types.optional(types.string()),
+    transactTime: types.optional(types.date()),
+  });
 
 export function ordResponseFromJSON(
   jsonString: string,

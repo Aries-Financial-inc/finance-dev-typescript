@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Decimal as Decimal$ } from "../types/decimal.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
@@ -79,23 +79,19 @@ export type PredMdElectionOutcome = {
 export const PredMdElectionOutcomeParty$inboundSchema: z.ZodMiniType<
   PredMdElectionOutcomeParty,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(PredMdElectionOutcomeParty)
-);
+> = openEnums.inboundSchema(PredMdElectionOutcomeParty);
 
 /** @internal */
 export const PredMdElectionOutcomePhoto$inboundSchema: z.ZodMiniType<
   PredMdElectionOutcomePhoto,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    credit: types.string(),
-    license: types.string(),
-    licenseUrl: types.nullable(types.string()),
-    sourceUrl: types.string(),
-    url: types.string(),
-  })
-);
+> = z.object({
+  credit: types.string(),
+  license: types.string(),
+  licenseUrl: types.nullable(types.string()),
+  sourceUrl: types.string(),
+  url: types.string(),
+});
 
 export function predMdElectionOutcomePhotoFromJSON(
   jsonString: string,
@@ -111,25 +107,21 @@ export function predMdElectionOutcomePhotoFromJSON(
 export const PredMdElectionOutcome$inboundSchema: z.ZodMiniType<
   PredMdElectionOutcome,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    frontRunner: types.nullable(types.boolean()),
-    incumbent: types.nullable(types.boolean()),
-    name: types.string(),
-    party: types.nullable(PredMdElectionOutcomeParty$inboundSchema),
-    photo: types.nullable(
-      z.lazy(() => PredMdElectionOutcomePhoto$inboundSchema),
-    ),
-    symbol: types.string(),
-    tradable: types.boolean(),
-    yesPrice: types.nullable(
-      z.pipe(z.string(), z.transform(v => new Decimal$(v))),
-    ),
-    yesPriceChange24h: types.nullable(
-      z.pipe(z.string(), z.transform(v => new Decimal$(v))),
-    ),
-  })
-);
+> = z.object({
+  frontRunner: types.nullable(types.boolean()),
+  incumbent: types.nullable(types.boolean()),
+  name: types.string(),
+  party: types.nullable(PredMdElectionOutcomeParty$inboundSchema),
+  photo: types.nullable(z.lazy(() => PredMdElectionOutcomePhoto$inboundSchema)),
+  symbol: types.string(),
+  tradable: types.boolean(),
+  yesPrice: types.nullable(
+    z.pipe(z.string(), z.transform(v => new Decimal$(v))),
+  ),
+  yesPriceChange24h: types.nullable(
+    z.pipe(z.string(), z.transform(v => new Decimal$(v))),
+  ),
+});
 
 export function predMdElectionOutcomeFromJSON(
   jsonString: string,

@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -32,20 +32,16 @@ export type OptionsUnusualActivityResponse = {
 export const OptionsUnusualActivityResponse$inboundSchema: z.ZodMiniType<
   OptionsUnusualActivityResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      next_page: z.optional(z.nullable(types.string())),
-      trades: types.optional(
-        z.array(OptionsUnusualActivityTrade$inboundSchema),
-      ),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "next_page": "nextPage",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    next_page: z.optional(z.nullable(types.string())),
+    trades: types.optional(z.array(OptionsUnusualActivityTrade$inboundSchema)),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "next_page": "nextPage",
+    });
+  }),
 );
 
 export function optionsUnusualActivityResponseFromJSON(

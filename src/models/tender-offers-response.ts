@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -277,7 +277,35 @@ export type TenderOffersResponse = {
 export const TenderOffersResponseSecurity$inboundSchema: z.ZodMiniType<
   TenderOffersResponseSecurity,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
+> = z.object({
+  cik: types.optional(types.string()),
+  compositeFigi: types.optional(types.string()),
+  cusip: types.optional(types.string()),
+  figi: types.optional(types.string()),
+  industry: types.optional(types.string()),
+  instrumentClass: types.optional(types.string()),
+  isin: types.optional(types.string()),
+  market: types.optional(types.string()),
+  marketIdentificationCode: types.optional(types.string()),
+  name: types.optional(types.string()),
+  sector: types.optional(types.string()),
+  sedol: types.optional(types.string()),
+  symbol: types.optional(types.string()),
+  valoren: types.optional(types.string()),
+});
+
+export function tenderOffersResponseSecurityFromJSON(
+  jsonString: string,
+): SafeParseResult<TenderOffersResponseSecurity, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TenderOffersResponseSecurity$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TenderOffersResponseSecurity' from JSON`,
+  );
+}
+
+/** @internal */
+export const PaidSecurity$inboundSchema: z.ZodMiniType<PaidSecurity, unknown> =
   z.object({
     cik: types.optional(types.string()),
     compositeFigi: types.optional(types.string()),
@@ -293,39 +321,7 @@ export const TenderOffersResponseSecurity$inboundSchema: z.ZodMiniType<
     sedol: types.optional(types.string()),
     symbol: types.optional(types.string()),
     valoren: types.optional(types.string()),
-  })
-);
-
-export function tenderOffersResponseSecurityFromJSON(
-  jsonString: string,
-): SafeParseResult<TenderOffersResponseSecurity, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => TenderOffersResponseSecurity$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'TenderOffersResponseSecurity' from JSON`,
-  );
-}
-
-/** @internal */
-export const PaidSecurity$inboundSchema: z.ZodMiniType<PaidSecurity, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      cik: types.optional(types.string()),
-      compositeFigi: types.optional(types.string()),
-      cusip: types.optional(types.string()),
-      figi: types.optional(types.string()),
-      industry: types.optional(types.string()),
-      instrumentClass: types.optional(types.string()),
-      isin: types.optional(types.string()),
-      market: types.optional(types.string()),
-      marketIdentificationCode: types.optional(types.string()),
-      name: types.optional(types.string()),
-      sector: types.optional(types.string()),
-      sedol: types.optional(types.string()),
-      symbol: types.optional(types.string()),
-      valoren: types.optional(types.string()),
-    })
-  );
+  });
 
 export function paidSecurityFromJSON(
   jsonString: string,
@@ -338,41 +334,39 @@ export function paidSecurityFromJSON(
 }
 
 /** @internal */
-export const TenderOffer$inboundSchema: z.ZodMiniType<TenderOffer, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      closeDate: types.optional(types.string()),
-      currency: types.optional(types.string()),
-      dutchAuction: types.optional(types.boolean()),
-      effectiveDate: types.optional(types.string()),
-      eventIdentifier: types.optional(types.string()),
-      eventStatus: types.optional(types.string()),
-      isDefaultOption: types.optional(types.boolean()),
-      isHostile: types.optional(types.boolean()),
-      isTakeover: types.optional(types.boolean()),
-      maximumAmount: types.optional(types.string()),
-      minimumAmount: types.optional(types.string()),
-      numberOfInitialInstruments: types.optional(types.string()),
-      numberOfNewInstruments: types.optional(types.string()),
-      offerorCompanyIdentifier: types.optional(types.string()),
-      offerorCompanyName: types.optional(types.string()),
-      openDate: types.optional(types.string()),
-      optionElectionDate: types.optional(types.string()),
-      paidSecurity: types.optional(z.lazy(() => PaidSecurity$inboundSchema)),
-      payDate: types.optional(types.string()),
-      payType: types.optional(types.string()),
-      preOfferPercent: types.optional(types.string()),
-      preOfferQuantity: types.optional(types.string()),
-      recordDate: types.optional(types.string()),
-      registrationDate: types.optional(types.string()),
-      targetPercent: types.optional(types.string()),
-      targetQuantity: types.optional(types.string()),
-      unconditionalDate: types.optional(types.string()),
-      withdrawalFromDate: types.optional(types.string()),
-      withdrawalRights: types.optional(types.string()),
-      withdrawalToDate: types.optional(types.string()),
-    })
-  );
+export const TenderOffer$inboundSchema: z.ZodMiniType<TenderOffer, unknown> = z
+  .object({
+    closeDate: types.optional(types.string()),
+    currency: types.optional(types.string()),
+    dutchAuction: types.optional(types.boolean()),
+    effectiveDate: types.optional(types.string()),
+    eventIdentifier: types.optional(types.string()),
+    eventStatus: types.optional(types.string()),
+    isDefaultOption: types.optional(types.boolean()),
+    isHostile: types.optional(types.boolean()),
+    isTakeover: types.optional(types.boolean()),
+    maximumAmount: types.optional(types.string()),
+    minimumAmount: types.optional(types.string()),
+    numberOfInitialInstruments: types.optional(types.string()),
+    numberOfNewInstruments: types.optional(types.string()),
+    offerorCompanyIdentifier: types.optional(types.string()),
+    offerorCompanyName: types.optional(types.string()),
+    openDate: types.optional(types.string()),
+    optionElectionDate: types.optional(types.string()),
+    paidSecurity: types.optional(z.lazy(() => PaidSecurity$inboundSchema)),
+    payDate: types.optional(types.string()),
+    payType: types.optional(types.string()),
+    preOfferPercent: types.optional(types.string()),
+    preOfferQuantity: types.optional(types.string()),
+    recordDate: types.optional(types.string()),
+    registrationDate: types.optional(types.string()),
+    targetPercent: types.optional(types.string()),
+    targetQuantity: types.optional(types.string()),
+    unconditionalDate: types.optional(types.string()),
+    withdrawalFromDate: types.optional(types.string()),
+    withdrawalRights: types.optional(types.string()),
+    withdrawalToDate: types.optional(types.string()),
+  });
 
 export function tenderOfferFromJSON(
   jsonString: string,
@@ -388,14 +382,12 @@ export function tenderOfferFromJSON(
 export const TenderOffersResponse$inboundSchema: z.ZodMiniType<
   TenderOffersResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    security: types.optional(
-      z.lazy(() => TenderOffersResponseSecurity$inboundSchema),
-    ),
-    tenderOffers: z.array(z.lazy(() => TenderOffer$inboundSchema)),
-  })
-);
+> = z.object({
+  security: types.optional(
+    z.lazy(() => TenderOffersResponseSecurity$inboundSchema),
+  ),
+  tenderOffers: z.array(z.lazy(() => TenderOffer$inboundSchema)),
+});
 
 export function tenderOffersResponseFromJSON(
   jsonString: string,

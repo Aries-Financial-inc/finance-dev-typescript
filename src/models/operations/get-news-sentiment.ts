@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetNewsSentimentRequest = {
   /**
@@ -22,11 +21,9 @@ export type GetNewsSentimentRequest$Outbound = {
 export const GetNewsSentimentRequest$outboundSchema: z.ZodMiniType<
   GetNewsSentimentRequest$Outbound,
   GetNewsSentimentRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: z.string(),
-  })
-);
+> = z.object({
+  symbol: z.string(),
+});
 
 export function getNewsSentimentRequestToJSON(
   getNewsSentimentRequest: GetNewsSentimentRequest,

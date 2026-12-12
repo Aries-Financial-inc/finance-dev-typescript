@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -28,12 +28,10 @@ export type GetOrdersV2Response = {
 export const GetOrdersV2Response$inboundSchema: z.ZodMiniType<
   GetOrdersV2Response,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    nextCursor: types.optional(types.number()),
-    orders: types.nullable(z.array(TradeOrderV2$inboundSchema)),
-  })
-);
+> = z.object({
+  nextCursor: types.optional(types.number()),
+  orders: types.nullable(z.array(TradeOrderV2$inboundSchema)),
+});
 
 export function getOrdersV2ResponseFromJSON(
   jsonString: string,

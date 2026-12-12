@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -77,38 +77,36 @@ export type QuoteValues = {
 };
 
 /** @internal */
-export const QuoteValues$inboundSchema: z.ZodMiniType<QuoteValues, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.pipe(
-      z.object({
-        ask: types.optional(types.number()),
-        ask_size: types.optional(types.number()),
-        bid: types.optional(types.number()),
-        bid_size: types.optional(types.number()),
-        ch: types.optional(types.number()),
-        chp: types.optional(types.number()),
-        description: types.optional(types.string()),
-        exchange: types.optional(types.string()),
-        high_price: types.optional(types.number()),
-        low_price: types.optional(types.number()),
-        lp: types.optional(types.number()),
-        open_price: types.optional(types.number()),
-        prev_close_price: types.optional(types.number()),
-        short_name: types.optional(types.string()),
-        volume: types.optional(types.number()),
-      }),
-      z.transform((v) => {
-        return remap$(v, {
-          "ask_size": "askSize",
-          "bid_size": "bidSize",
-          "high_price": "highPrice",
-          "low_price": "lowPrice",
-          "open_price": "openPrice",
-          "prev_close_price": "prevClosePrice",
-          "short_name": "shortName",
-        });
-      }),
-    )
+export const QuoteValues$inboundSchema: z.ZodMiniType<QuoteValues, unknown> = z
+  .pipe(
+    z.object({
+      ask: types.optional(types.number()),
+      ask_size: types.optional(types.number()),
+      bid: types.optional(types.number()),
+      bid_size: types.optional(types.number()),
+      ch: types.optional(types.number()),
+      chp: types.optional(types.number()),
+      description: types.optional(types.string()),
+      exchange: types.optional(types.string()),
+      high_price: types.optional(types.number()),
+      low_price: types.optional(types.number()),
+      lp: types.optional(types.number()),
+      open_price: types.optional(types.number()),
+      prev_close_price: types.optional(types.number()),
+      short_name: types.optional(types.string()),
+      volume: types.optional(types.number()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "ask_size": "askSize",
+        "bid_size": "bidSize",
+        "high_price": "highPrice",
+        "low_price": "lowPrice",
+        "open_price": "openPrice",
+        "prev_close_price": "prevClosePrice",
+        "short_name": "shortName",
+      });
+    }),
   );
 
 export function quoteValuesFromJSON(

@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetInstitutionalPortfolioRequest = {
   /**
@@ -32,19 +31,17 @@ export type GetInstitutionalPortfolioRequest$Outbound = {
 export const GetInstitutionalPortfolioRequest$outboundSchema: z.ZodMiniType<
   GetInstitutionalPortfolioRequest$Outbound,
   GetInstitutionalPortfolioRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    cik: z.string(),
-    from: z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-    to: z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  })
-);
+> = z.object({
+  cik: z.string(),
+  from: z.pipe(
+    z.date(),
+    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+  ),
+  to: z.pipe(
+    z.date(),
+    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+  ),
+});
 
 export function getInstitutionalPortfolioRequestToJSON(
   getInstitutionalPortfolioRequest: GetInstitutionalPortfolioRequest,

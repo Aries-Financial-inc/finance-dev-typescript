@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import {
   PredMdHistoryRequest,
   PredMdHistoryRequest$Outbound,
@@ -24,11 +23,9 @@ export type PredMdBatchHistoryRequest$Outbound = {
 export const PredMdBatchHistoryRequest$outboundSchema: z.ZodMiniType<
   PredMdBatchHistoryRequest$Outbound,
   PredMdBatchHistoryRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    queries: z.array(PredMdHistoryRequest$outboundSchema),
-  })
-);
+> = z.object({
+  queries: z.array(PredMdHistoryRequest$outboundSchema),
+});
 
 export function predMdBatchHistoryRequestToJSON(
   predMdBatchHistoryRequest: PredMdBatchHistoryRequest,

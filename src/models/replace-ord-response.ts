@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -102,26 +102,22 @@ export type ReplaceOrdResponse = {
 export const ReplaceOrdResponseStatus$inboundSchema: z.ZodMiniType<
   ReplaceOrdResponseStatus,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(ReplaceOrdResponseStatus)
-);
+> = openEnums.inboundSchema(ReplaceOrdResponseStatus);
 
 /** @internal */
 export const ReplaceOrdResponse$inboundSchema: z.ZodMiniType<
   ReplaceOrdResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    clOrdId: types.optional(types.string()),
-    origClOrdId: types.optional(types.string()),
-    price: types.optional(types.string()),
-    qty: types.optional(types.string()),
-    status: types.optional(ReplaceOrdResponseStatus$inboundSchema),
-    success: types.optional(types.boolean()),
-    text: types.optional(types.string()),
-    transactTime: types.optional(types.date()),
-  })
-);
+> = z.object({
+  clOrdId: types.optional(types.string()),
+  origClOrdId: types.optional(types.string()),
+  price: types.optional(types.string()),
+  qty: types.optional(types.string()),
+  status: types.optional(ReplaceOrdResponseStatus$inboundSchema),
+  success: types.optional(types.boolean()),
+  text: types.optional(types.string()),
+  transactTime: types.optional(types.date()),
+});
 
 export function replaceOrdResponseFromJSON(
   jsonString: string,

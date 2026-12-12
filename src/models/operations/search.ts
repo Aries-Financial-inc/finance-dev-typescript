@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import * as discriminatedUnionTypes from "../../types/discriminated-union.js";
 import { discriminatedUnion } from "../../types/discriminated-union.js";
 import * as openEnums from "../../types/enums.js";
@@ -112,11 +112,11 @@ export type SearchResponse = {
 
 /** @internal */
 export const SearchType$outboundSchema: z.ZodMiniType<string, SearchType> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(SearchType));
+  openEnums.outboundSchema(SearchType);
 
 /** @internal */
-export const SortBy$outboundSchema: z.ZodMiniType<string, SortBy> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(SortBy));
+export const SortBy$outboundSchema: z.ZodMiniType<string, SortBy> = openEnums
+  .outboundSchema(SortBy);
 
 /** @internal */
 export type SearchRequest$Outbound = {
@@ -137,21 +137,19 @@ export type SearchRequest$Outbound = {
 export const SearchRequest$outboundSchema: z.ZodMiniType<
   SearchRequest$Outbound,
   SearchRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    type: z._default(SearchType$outboundSchema, "contracts"),
-    q: z.optional(z.string()),
-    state: z.optional(z.string()),
-    baseEventId: z.optional(z.string()),
-    eventId: z.optional(z.string()),
-    category: z.optional(z.string()),
-    tradable: z.optional(z.boolean()),
-    sortBy: z._default(SortBy$outboundSchema, "none"),
-    page: z.optional(z.int()),
-    perPage: z.optional(z.int()),
-    contractsPerHit: z._default(z.int(), 2),
-  })
-);
+> = z.object({
+  type: z._default(SearchType$outboundSchema, "contracts"),
+  q: z.optional(z.string()),
+  state: z.optional(z.string()),
+  baseEventId: z.optional(z.string()),
+  eventId: z.optional(z.string()),
+  category: z.optional(z.string()),
+  tradable: z.optional(z.boolean()),
+  sortBy: z._default(SortBy$outboundSchema, "none"),
+  page: z.optional(z.int()),
+  perPage: z.optional(z.int()),
+  contractsPerHit: z._default(z.int(), 2),
+});
 
 export function searchRequestToJSON(searchRequest: SearchRequest): string {
   return JSON.stringify(SearchRequest$outboundSchema.parse(searchRequest));
@@ -159,13 +157,11 @@ export function searchRequestToJSON(searchRequest: SearchRequest): string {
 
 /** @internal */
 export const SearchData$inboundSchema: z.ZodMiniType<SearchData, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    discriminatedUnion("type", {
-      ["base-events"]: models.PredMdBaseEventSearchResult$inboundSchema,
-      contracts: models.PredMdContractSearchResult$inboundSchema,
-      events: models.PredMdEventSearchResult$inboundSchema,
-    })
-  );
+  discriminatedUnion("type", {
+    ["base-events"]: models.PredMdBaseEventSearchResult$inboundSchema,
+    contracts: models.PredMdContractSearchResult$inboundSchema,
+    events: models.PredMdEventSearchResult$inboundSchema,
+  });
 
 export function searchDataFromJSON(
   jsonString: string,
@@ -181,16 +177,14 @@ export function searchDataFromJSON(
 export const SearchResponseBody$inboundSchema: z.ZodMiniType<
   SearchResponseBody,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(discriminatedUnion("type", {
-      ["base-events"]: models.PredMdBaseEventSearchResult$inboundSchema,
-      contracts: models.PredMdContractSearchResult$inboundSchema,
-      events: models.PredMdEventSearchResult$inboundSchema,
-    })),
-    success: types.boolean(),
-  })
-);
+> = z.object({
+  data: types.optional(discriminatedUnion("type", {
+    ["base-events"]: models.PredMdBaseEventSearchResult$inboundSchema,
+    contracts: models.PredMdContractSearchResult$inboundSchema,
+    events: models.PredMdEventSearchResult$inboundSchema,
+  })),
+  success: types.boolean(),
+});
 
 export function searchResponseBodyFromJSON(
   jsonString: string,
@@ -206,17 +200,15 @@ export function searchResponseBodyFromJSON(
 export const SearchResponse$inboundSchema: z.ZodMiniType<
   SearchResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      Result: z.lazy(() => SearchResponseBody$inboundSchema),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "Result": "result",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    Result: z.lazy(() => SearchResponseBody$inboundSchema),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  }),
 );
 
 export function searchResponseFromJSON(

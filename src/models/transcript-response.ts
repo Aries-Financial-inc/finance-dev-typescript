@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -82,14 +82,12 @@ export type TranscriptResponse = {
 };
 
 /** @internal */
-export const Participant$inboundSchema: z.ZodMiniType<Participant, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      description: types.optional(types.string()),
-      name: types.optional(types.string()),
-      role: types.optional(types.string()),
-    })
-  );
+export const Participant$inboundSchema: z.ZodMiniType<Participant, unknown> = z
+  .object({
+    description: types.optional(types.string()),
+    name: types.optional(types.string()),
+    role: types.optional(types.string()),
+  });
 
 export function participantFromJSON(
   jsonString: string,
@@ -105,13 +103,11 @@ export function participantFromJSON(
 export const TranscriptResponseTranscript$inboundSchema: z.ZodMiniType<
   TranscriptResponseTranscript,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    name: types.optional(types.string()),
-    session: types.optional(types.string()),
-    speech: types.optional(z.array(types.string())),
-  })
-);
+> = z.object({
+  name: types.optional(types.string()),
+  session: types.optional(types.string()),
+  speech: types.optional(z.array(types.string())),
+});
 
 export function transcriptResponseTranscriptFromJSON(
   jsonString: string,
@@ -127,23 +123,19 @@ export function transcriptResponseTranscriptFromJSON(
 export const TranscriptResponse$inboundSchema: z.ZodMiniType<
   TranscriptResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    audio: types.optional(types.string()),
-    id: types.optional(types.string()),
-    participant: types.optional(
-      z.array(z.lazy(() => Participant$inboundSchema)),
-    ),
-    quarter: types.optional(types.number()),
-    symbol: types.optional(types.string()),
-    time: types.optional(types.string()),
-    title: types.optional(types.string()),
-    transcript: types.optional(
-      z.array(z.lazy(() => TranscriptResponseTranscript$inboundSchema)),
-    ),
-    year: types.optional(types.number()),
-  })
-);
+> = z.object({
+  audio: types.optional(types.string()),
+  id: types.optional(types.string()),
+  participant: types.optional(z.array(z.lazy(() => Participant$inboundSchema))),
+  quarter: types.optional(types.number()),
+  symbol: types.optional(types.string()),
+  time: types.optional(types.string()),
+  title: types.optional(types.string()),
+  transcript: types.optional(
+    z.array(z.lazy(() => TranscriptResponseTranscript$inboundSchema)),
+  ),
+  year: types.optional(types.number()),
+});
 
 export function transcriptResponseFromJSON(
   jsonString: string,

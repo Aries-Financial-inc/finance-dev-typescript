@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -47,17 +47,15 @@ export type CompanyExecutive = {
 export const CompanyExecutive$inboundSchema: z.ZodMiniType<
   CompanyExecutive,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    age: types.optional(types.number()),
-    compensation: types.optional(types.number()),
-    currency: types.optional(types.string()),
-    name: types.optional(types.string()),
-    position: types.optional(types.string()),
-    sex: types.optional(types.string()),
-    since: types.optional(types.string()),
-  })
-);
+> = z.object({
+  age: types.optional(types.number()),
+  compensation: types.optional(types.number()),
+  currency: types.optional(types.string()),
+  name: types.optional(types.string()),
+  position: types.optional(types.string()),
+  sex: types.optional(types.string()),
+  since: types.optional(types.string()),
+});
 
 export function companyExecutiveFromJSON(
   jsonString: string,

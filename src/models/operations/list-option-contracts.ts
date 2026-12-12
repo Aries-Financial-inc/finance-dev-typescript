@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type ListOptionContractsRequest = {
   /**
@@ -27,15 +26,13 @@ export type ListOptionContractsRequest$Outbound = {
 export const ListOptionContractsRequest$outboundSchema: z.ZodMiniType<
   ListOptionContractsRequest$Outbound,
   ListOptionContractsRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: z.string(),
-    expiryDate: z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  })
-);
+> = z.object({
+  symbol: z.string(),
+  expiryDate: z.pipe(
+    z.date(),
+    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+  ),
+});
 
 export function listOptionContractsRequestToJSON(
   listOptionContractsRequest: ListOptionContractsRequest,

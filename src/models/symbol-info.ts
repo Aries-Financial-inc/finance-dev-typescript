@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -132,14 +132,12 @@ export type SymbolInfo = {
 };
 
 /** @internal */
-export const Subsession$inboundSchema: z.ZodMiniType<Subsession, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      description: types.string(),
-      id: types.string(),
-      session: types.string(),
-    })
-  );
+export const Subsession$inboundSchema: z.ZodMiniType<Subsession, unknown> = z
+  .object({
+    description: types.string(),
+    id: types.string(),
+    session: types.string(),
+  });
 
 export function subsessionFromJSON(
   jsonString: string,
@@ -152,57 +150,55 @@ export function subsessionFromJSON(
 }
 
 /** @internal */
-export const SymbolInfo$inboundSchema: z.ZodMiniType<SymbolInfo, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.pipe(
-      z.object({
-        daily_multipliers: z.array(types.string()),
-        description: types.string(),
-        exchange: types.string(),
-        format: types.string(),
-        has_daily: types.boolean(),
-        has_intraday: types.boolean(),
-        has_seconds: types.boolean(),
-        has_ticks: types.boolean(),
-        has_weekly_and_monthly: types.boolean(),
-        intraday_multipliers: z.array(types.string()),
-        listed_exchange: types.string(),
-        minmov: types.number(),
-        monthly_multipliers: z.array(types.string()),
-        name: types.string(),
-        pricescale: types.number(),
-        session: types.string(),
-        subsession_id: types.string(),
-        subsessions: types.nullable(
-          z.array(z.lazy(() => Subsession$inboundSchema)),
-        ),
-        supported_resolutions: z.array(types.string()),
-        ticker: types.string(),
-        timezone: types.string(),
-        type: types.string(),
-        visible_plots_set: types.string(),
-        volume_precision: types.number(),
-        weekly_multipliers: z.array(types.string()),
-      }),
-      z.transform((v) => {
-        return remap$(v, {
-          "daily_multipliers": "dailyMultipliers",
-          "has_daily": "hasDaily",
-          "has_intraday": "hasIntraday",
-          "has_seconds": "hasSeconds",
-          "has_ticks": "hasTicks",
-          "has_weekly_and_monthly": "hasWeeklyAndMonthly",
-          "intraday_multipliers": "intradayMultipliers",
-          "listed_exchange": "listedExchange",
-          "monthly_multipliers": "monthlyMultipliers",
-          "subsession_id": "subsessionId",
-          "supported_resolutions": "supportedResolutions",
-          "visible_plots_set": "visiblePlotsSet",
-          "volume_precision": "volumePrecision",
-          "weekly_multipliers": "weeklyMultipliers",
-        });
-      }),
-    )
+export const SymbolInfo$inboundSchema: z.ZodMiniType<SymbolInfo, unknown> = z
+  .pipe(
+    z.object({
+      daily_multipliers: z.array(types.string()),
+      description: types.string(),
+      exchange: types.string(),
+      format: types.string(),
+      has_daily: types.boolean(),
+      has_intraday: types.boolean(),
+      has_seconds: types.boolean(),
+      has_ticks: types.boolean(),
+      has_weekly_and_monthly: types.boolean(),
+      intraday_multipliers: z.array(types.string()),
+      listed_exchange: types.string(),
+      minmov: types.number(),
+      monthly_multipliers: z.array(types.string()),
+      name: types.string(),
+      pricescale: types.number(),
+      session: types.string(),
+      subsession_id: types.string(),
+      subsessions: types.nullable(
+        z.array(z.lazy(() => Subsession$inboundSchema)),
+      ),
+      supported_resolutions: z.array(types.string()),
+      ticker: types.string(),
+      timezone: types.string(),
+      type: types.string(),
+      visible_plots_set: types.string(),
+      volume_precision: types.number(),
+      weekly_multipliers: z.array(types.string()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "daily_multipliers": "dailyMultipliers",
+        "has_daily": "hasDaily",
+        "has_intraday": "hasIntraday",
+        "has_seconds": "hasSeconds",
+        "has_ticks": "hasTicks",
+        "has_weekly_and_monthly": "hasWeeklyAndMonthly",
+        "intraday_multipliers": "intradayMultipliers",
+        "listed_exchange": "listedExchange",
+        "monthly_multipliers": "monthlyMultipliers",
+        "subsession_id": "subsessionId",
+        "supported_resolutions": "supportedResolutions",
+        "visible_plots_set": "visiblePlotsSet",
+        "volume_precision": "volumePrecision",
+        "weekly_multipliers": "weeklyMultipliers",
+      });
+    }),
   );
 
 export function symbolInfoFromJSON(

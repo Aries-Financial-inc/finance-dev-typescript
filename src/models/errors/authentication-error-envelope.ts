@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as types from "../../types/primitives.js";
 import * as models from "../index.js";
 import { FinanceDevAPIError } from "./finance-dev-api-error.js";
@@ -58,23 +57,19 @@ export class AuthenticationErrorEnvelope extends FinanceDevAPIError {
 export const AuthenticationErrorEnvelope$inboundSchema: z.ZodMiniType<
   AuthenticationErrorEnvelope,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      error: types.optional(models.AuthenticationErrorDetail$inboundSchema),
-      meta: types.optional(z.record(z.string(), z.any())),
-      request$: z.custom<Request>(x => x instanceof Request),
-      response$: z.custom<Response>(x => x instanceof Response),
-      body$: z.string(),
-    }),
-    z.transform((v) => {
-      const { request$, response$, body$, ...data } = v;
-
-      return new AuthenticationErrorEnvelope(data, {
-        request: request$,
-        response: response$,
-        body: body$,
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    error: types.optional(models.AuthenticationErrorDetail$inboundSchema),
+    meta: types.optional(z.record(z.string(), z.any())),
+    request$: z.custom<Request>(x => x instanceof Request),
+    response$: z.custom<Response>(x => x instanceof Response),
+    body$: z.string(),
+  }),
+  z.transform((v) => {
+    return new AuthenticationErrorEnvelope(v, {
+      request: v.request$,
+      response: v.response$,
+      body: v.body$,
+    });
+  }),
 );

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -72,14 +72,11 @@ export type NewsSentimentResponse = {
 };
 
 /** @internal */
-export const Buzz$inboundSchema: z.ZodMiniType<Buzz, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      articlesInLastWeek: types.optional(types.number()),
-      buzz: types.optional(types.number()),
-      weeklyAverage: types.optional(types.number()),
-    })
-  );
+export const Buzz$inboundSchema: z.ZodMiniType<Buzz, unknown> = z.object({
+  articlesInLastWeek: types.optional(types.number()),
+  buzz: types.optional(types.number()),
+  weeklyAverage: types.optional(types.number()),
+});
 
 export function buzzFromJSON(
   jsonString: string,
@@ -92,13 +89,11 @@ export function buzzFromJSON(
 }
 
 /** @internal */
-export const Sentiment$inboundSchema: z.ZodMiniType<Sentiment, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      bearishPercent: types.optional(types.number()),
-      bullishPercent: types.optional(types.number()),
-    })
-  );
+export const Sentiment$inboundSchema: z.ZodMiniType<Sentiment, unknown> = z
+  .object({
+    bearishPercent: types.optional(types.number()),
+    bullishPercent: types.optional(types.number()),
+  });
 
 export function sentimentFromJSON(
   jsonString: string,
@@ -114,16 +109,14 @@ export function sentimentFromJSON(
 export const NewsSentimentResponse$inboundSchema: z.ZodMiniType<
   NewsSentimentResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    buzz: types.optional(z.lazy(() => Buzz$inboundSchema)),
-    companyNewsScore: types.optional(types.number()),
-    sectorAverageBullishPercent: types.optional(types.number()),
-    sectorAverageNewsScore: types.optional(types.number()),
-    sentiment: types.optional(z.lazy(() => Sentiment$inboundSchema)),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  buzz: types.optional(z.lazy(() => Buzz$inboundSchema)),
+  companyNewsScore: types.optional(types.number()),
+  sectorAverageBullishPercent: types.optional(types.number()),
+  sectorAverageNewsScore: types.optional(types.number()),
+  sentiment: types.optional(z.lazy(() => Sentiment$inboundSchema)),
+  symbol: types.optional(types.string()),
+});
 
 export function newsSentimentResponseFromJSON(
   jsonString: string,

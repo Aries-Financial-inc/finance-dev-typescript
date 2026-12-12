@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetSymbolInfoRequest = {
   /**
@@ -22,11 +21,9 @@ export type GetSymbolInfoRequest$Outbound = {
 export const GetSymbolInfoRequest$outboundSchema: z.ZodMiniType<
   GetSymbolInfoRequest$Outbound,
   GetSymbolInfoRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: z.string(),
-  })
-);
+> = z.object({
+  symbol: z.string(),
+});
 
 export function getSymbolInfoRequestToJSON(
   getSymbolInfoRequest: GetSymbolInfoRequest,

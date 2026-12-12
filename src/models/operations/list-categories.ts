@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -26,11 +26,9 @@ export type ListCategoriesResponse = {
 export const ListCategoriesData$inboundSchema: z.ZodMiniType<
   ListCategoriesData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    categories: z.array(models.PredMdCategory$inboundSchema),
-  })
-);
+> = z.object({
+  categories: z.array(models.PredMdCategory$inboundSchema),
+});
 
 export function listCategoriesDataFromJSON(
   jsonString: string,
@@ -46,12 +44,10 @@ export function listCategoriesDataFromJSON(
 export const ListCategoriesResponse$inboundSchema: z.ZodMiniType<
   ListCategoriesResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(z.lazy(() => ListCategoriesData$inboundSchema)),
-    success: types.boolean(),
-  })
-);
+> = z.object({
+  data: types.optional(z.lazy(() => ListCategoriesData$inboundSchema)),
+  success: types.boolean(),
+});
 
 export function listCategoriesResponseFromJSON(
   jsonString: string,

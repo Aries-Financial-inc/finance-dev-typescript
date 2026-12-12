@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -22,12 +22,10 @@ export type GetHistoryBatchResponse = {
 export const GetHistoryBatchResponse$inboundSchema: z.ZodMiniType<
   GetHistoryBatchResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(models.PredMdBatchHistoryResponse$inboundSchema),
-    success: types.boolean(),
-  })
-);
+> = z.object({
+  data: types.optional(models.PredMdBatchHistoryResponse$inboundSchema),
+  success: types.boolean(),
+});
 
 export function getHistoryBatchResponseFromJSON(
   jsonString: string,

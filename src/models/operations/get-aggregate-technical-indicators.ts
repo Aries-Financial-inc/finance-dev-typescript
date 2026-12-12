@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetAggregateTechnicalIndicatorsRequest = {
@@ -29,12 +28,10 @@ export const GetAggregateTechnicalIndicatorsRequest$outboundSchema:
   z.ZodMiniType<
     GetAggregateTechnicalIndicatorsRequest$Outbound,
     GetAggregateTechnicalIndicatorsRequest
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      symbol: z.string(),
-      resolution: models.BarResolution$outboundSchema,
-    })
-  );
+  > = z.object({
+    symbol: z.string(),
+    resolution: models.BarResolution$outboundSchema,
+  });
 
 export function getAggregateTechnicalIndicatorsRequestToJSON(
   getAggregateTechnicalIndicatorsRequest:

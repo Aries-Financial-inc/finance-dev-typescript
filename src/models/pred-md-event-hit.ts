@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -41,19 +41,17 @@ export type PredMdEventHit = {
 export const PredMdEventHit$inboundSchema: z.ZodMiniType<
   PredMdEventHit,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    baseEventId: types.string(),
-    contracts: z.array(PredMdContractHit$inboundSchema),
-    contractsFound: types.number(),
-    eventDisplayName: types.optional(types.string()),
-    eventId: types.string(),
-    eventQuestion: types.optional(types.string()),
-    openInterest: types.optional(types.number()),
-    timeSpecifier: types.optional(types.string()),
-    underlyingSpec: types.optional(types.string()),
-  })
-);
+> = z.object({
+  baseEventId: types.string(),
+  contracts: z.array(PredMdContractHit$inboundSchema),
+  contractsFound: types.number(),
+  eventDisplayName: types.optional(types.string()),
+  eventId: types.string(),
+  eventQuestion: types.optional(types.string()),
+  openInterest: types.optional(types.number()),
+  timeSpecifier: types.optional(types.string()),
+  underlyingSpec: types.optional(types.string()),
+});
 
 export function predMdEventHitFromJSON(
   jsonString: string,

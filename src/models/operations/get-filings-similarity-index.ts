@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetFilingsSimilarityIndexRequest = {
@@ -33,13 +32,11 @@ export type GetFilingsSimilarityIndexRequest$Outbound = {
 export const GetFilingsSimilarityIndexRequest$outboundSchema: z.ZodMiniType<
   GetFilingsSimilarityIndexRequest$Outbound,
   GetFilingsSimilarityIndexRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: z.optional(z.string()),
-    cik: z.optional(z.string()),
-    freq: z.optional(models.ReportingFrequency$outboundSchema),
-  })
-);
+> = z.object({
+  symbol: z.optional(z.string()),
+  cik: z.optional(z.string()),
+  freq: z.optional(models.ReportingFrequency$outboundSchema),
+});
 
 export function getFilingsSimilarityIndexRequestToJSON(
   getFilingsSimilarityIndexRequest: GetFilingsSimilarityIndexRequest,

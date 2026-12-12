@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -43,16 +43,14 @@ export type OptionSnapshotContractDetails = {
 export const OptionSnapshotContractDetails$inboundSchema: z.ZodMiniType<
   OptionSnapshotContractDetails,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    contractType: types.optional(types.string()),
-    exerciseStyle: types.optional(types.string()),
-    expirationDate: types.optional(types.string()),
-    sharesPerContract: types.optional(types.number()),
-    strikePrice: types.optional(types.number()),
-    ticker: types.optional(types.string()),
-  })
-);
+> = z.object({
+  contractType: types.optional(types.string()),
+  exerciseStyle: types.optional(types.string()),
+  expirationDate: types.optional(types.string()),
+  sharesPerContract: types.optional(types.number()),
+  strikePrice: types.optional(types.number()),
+  ticker: types.optional(types.string()),
+});
 
 export function optionSnapshotContractDetailsFromJSON(
   jsonString: string,

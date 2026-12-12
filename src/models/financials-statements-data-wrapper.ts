@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -31,12 +31,10 @@ export type FinancialsStatementsDataWrapper = {
 export const FinancialsStatementsDataWrapper$inboundSchema: z.ZodMiniType<
   FinancialsStatementsDataWrapper,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    financials: types.optional(z.array(FinancialStatement$inboundSchema)),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  financials: types.optional(z.array(FinancialStatement$inboundSchema)),
+  symbol: types.optional(types.string()),
+});
 
 export function financialsStatementsDataWrapperFromJSON(
   jsonString: string,

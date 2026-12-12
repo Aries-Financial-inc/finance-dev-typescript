@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 /**
  * Request body for creating a new watchlist.
@@ -30,12 +29,10 @@ export type CreateWatchlistRequest$Outbound = {
 export const CreateWatchlistRequest$outboundSchema: z.ZodMiniType<
   CreateWatchlistRequest$Outbound,
   CreateWatchlistRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    name: z.string(),
-    symbols: z.optional(z.array(z.string())),
-  })
-);
+> = z.object({
+  name: z.string(),
+  symbols: z.optional(z.array(z.string())),
+});
 
 export function createWatchlistRequestToJSON(
   createWatchlistRequest: CreateWatchlistRequest,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -31,11 +31,9 @@ export type GetBaseEventRequest$Outbound = {
 export const GetBaseEventRequest$outboundSchema: z.ZodMiniType<
   GetBaseEventRequest$Outbound,
   GetBaseEventRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    baseEventId: z.string(),
-  })
-);
+> = z.object({
+  baseEventId: z.string(),
+});
 
 export function getBaseEventRequestToJSON(
   getBaseEventRequest: GetBaseEventRequest,
@@ -49,12 +47,10 @@ export function getBaseEventRequestToJSON(
 export const GetBaseEventResponse$inboundSchema: z.ZodMiniType<
   GetBaseEventResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(models.PredMdBaseEventWithEvents$inboundSchema),
-    success: types.boolean(),
-  })
-);
+> = z.object({
+  data: types.optional(models.PredMdBaseEventWithEvents$inboundSchema),
+  success: types.boolean(),
+});
 
 export function getBaseEventResponseFromJSON(
   jsonString: string,

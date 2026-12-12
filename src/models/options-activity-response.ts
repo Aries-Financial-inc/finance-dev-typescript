@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -152,43 +152,39 @@ export type OptionsActivityResponse = {
 export const OptionsActivityResponsePutCall$inboundSchema: z.ZodMiniType<
   OptionsActivityResponsePutCall,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(OptionsActivityResponsePutCall)
-);
+> = openEnums.inboundSchema(OptionsActivityResponsePutCall);
 
 /** @internal */
-export const Activity$inboundSchema: z.ZodMiniType<Activity, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      aggressorInd: types.optional(types.string()),
-      ask: types.optional(types.string()),
-      bid: types.optional(types.string()),
-      costBasis: types.optional(types.string()),
-      date: types.optional(types.string()),
-      dateExpiration: types.optional(types.string()),
-      description: types.optional(types.string()),
-      descriptionExtended: types.optional(types.string()),
-      exchange: types.optional(types.string()),
-      executionEstimate: types.optional(types.string()),
-      id: types.optional(types.string()),
-      midpoint: types.optional(types.string()),
-      openInterest: types.optional(types.string()),
-      optionActivityType: types.optional(types.string()),
-      optionSymbol: types.optional(types.string()),
-      price: types.optional(types.string()),
-      putCall: types.optional(OptionsActivityResponsePutCall$inboundSchema),
-      sentiment: types.optional(types.string()),
-      size: types.optional(types.string()),
-      strikePrice: types.optional(types.string()),
-      ticker: types.optional(types.string()),
-      time: types.optional(types.string()),
-      tradeCount: types.optional(types.string()),
-      underlyingPrice: types.optional(types.string()),
-      underlyingType: types.optional(types.string()),
-      updated: types.optional(types.number()),
-      volume: types.optional(types.string()),
-    })
-  );
+export const Activity$inboundSchema: z.ZodMiniType<Activity, unknown> = z
+  .object({
+    aggressorInd: types.optional(types.string()),
+    ask: types.optional(types.string()),
+    bid: types.optional(types.string()),
+    costBasis: types.optional(types.string()),
+    date: types.optional(types.string()),
+    dateExpiration: types.optional(types.string()),
+    description: types.optional(types.string()),
+    descriptionExtended: types.optional(types.string()),
+    exchange: types.optional(types.string()),
+    executionEstimate: types.optional(types.string()),
+    id: types.optional(types.string()),
+    midpoint: types.optional(types.string()),
+    openInterest: types.optional(types.string()),
+    optionActivityType: types.optional(types.string()),
+    optionSymbol: types.optional(types.string()),
+    price: types.optional(types.string()),
+    putCall: types.optional(OptionsActivityResponsePutCall$inboundSchema),
+    sentiment: types.optional(types.string()),
+    size: types.optional(types.string()),
+    strikePrice: types.optional(types.string()),
+    ticker: types.optional(types.string()),
+    time: types.optional(types.string()),
+    tradeCount: types.optional(types.string()),
+    underlyingPrice: types.optional(types.string()),
+    underlyingType: types.optional(types.string()),
+    updated: types.optional(types.number()),
+    volume: types.optional(types.string()),
+  });
 
 export function activityFromJSON(
   jsonString: string,
@@ -204,11 +200,9 @@ export function activityFromJSON(
 export const OptionsActivityResponse$inboundSchema: z.ZodMiniType<
   OptionsActivityResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    activities: types.optional(z.array(z.lazy(() => Activity$inboundSchema))),
-  })
-);
+> = z.object({
+  activities: types.optional(z.array(z.lazy(() => Activity$inboundSchema))),
+});
 
 export function optionsActivityResponseFromJSON(
   jsonString: string,

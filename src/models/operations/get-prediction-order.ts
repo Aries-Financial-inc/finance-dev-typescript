@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -42,12 +42,10 @@ export type GetPredictionOrderRequest$Outbound = {
 export const GetPredictionOrderRequest$outboundSchema: z.ZodMiniType<
   GetPredictionOrderRequest$Outbound,
   GetPredictionOrderRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    orderId: z.string(),
-    accountId: z.string(),
-  })
-);
+> = z.object({
+  orderId: z.string(),
+  accountId: z.string(),
+});
 
 export function getPredictionOrderRequestToJSON(
   getPredictionOrderRequest: GetPredictionOrderRequest,
@@ -61,12 +59,10 @@ export function getPredictionOrderRequestToJSON(
 export const GetPredictionOrderResponse$inboundSchema: z.ZodMiniType<
   GetPredictionOrderResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(models.PredOrdersOrderDetail$inboundSchema),
-    success: types.boolean(),
-  })
-);
+> = z.object({
+  data: types.optional(models.PredOrdersOrderDetail$inboundSchema),
+  success: types.boolean(),
+});
 
 export function getPredictionOrderResponseFromJSON(
   jsonString: string,

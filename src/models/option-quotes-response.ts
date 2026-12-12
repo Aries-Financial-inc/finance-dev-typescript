@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -70,18 +70,16 @@ export type OptionQuotesResponse = {
 export const OptionQuotesResponseResult$inboundSchema: z.ZodMiniType<
   OptionQuotesResponseResult,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    askExchange: types.optional(types.number()),
-    askPrice: types.optional(types.number()),
-    askSize: types.optional(types.number()),
-    bidExchange: types.optional(types.number()),
-    bidPrice: types.optional(types.number()),
-    bidSize: types.optional(types.number()),
-    sequenceNumber: types.optional(types.number()),
-    sipTimestamp: types.optional(types.number()),
-  })
-);
+> = z.object({
+  askExchange: types.optional(types.number()),
+  askPrice: types.optional(types.number()),
+  askSize: types.optional(types.number()),
+  bidExchange: types.optional(types.number()),
+  bidPrice: types.optional(types.number()),
+  bidSize: types.optional(types.number()),
+  sequenceNumber: types.optional(types.number()),
+  sipTimestamp: types.optional(types.number()),
+});
 
 export function optionQuotesResponseResultFromJSON(
   jsonString: string,
@@ -97,16 +95,14 @@ export function optionQuotesResponseResultFromJSON(
 export const OptionQuotesResponse$inboundSchema: z.ZodMiniType<
   OptionQuotesResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    nextUrl: types.optional(types.string()),
-    requestId: types.optional(types.string()),
-    results: types.optional(
-      z.array(z.lazy(() => OptionQuotesResponseResult$inboundSchema)),
-    ),
-    status: types.optional(types.string()),
-  })
-);
+> = z.object({
+  nextUrl: types.optional(types.string()),
+  requestId: types.optional(types.string()),
+  results: types.optional(
+    z.array(z.lazy(() => OptionQuotesResponseResult$inboundSchema)),
+  ),
+  status: types.optional(types.string()),
+});
 
 export function optionQuotesResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -208,47 +208,45 @@ export type HistoricalEsgResponse = {
 export const HistoricalEsgResponseDataData$inboundSchema: z.ZodMiniType<
   HistoricalEsgResponseDataData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    adultContent: types.optional(types.boolean()),
-    alcoholic: types.optional(types.boolean()),
-    animalTesting: types.optional(types.boolean()),
-    antitrust: types.optional(types.string()),
-    asianEmployeePercentage: types.optional(types.number()),
-    asianManagementPercentage: types.optional(types.number()),
-    blackEmployeePercentage: types.optional(types.number()),
-    blackManagementPercentage: types.optional(types.number()),
-    carbonReductionPolicy: types.optional(types.string()),
-    catholic: types.optional(types.boolean()),
-    co2EmissionScope1: types.optional(types.number()),
-    co2EmissionScope2: types.optional(types.number()),
-    co2EmissionScope3: types.optional(types.number()),
-    co2EmissionTotal: types.optional(types.number()),
-    coalEnergy: types.optional(types.boolean()),
-    ecofriendlyPackaging: types.optional(types.boolean()),
-    environmentalReporting: types.optional(types.boolean()),
-    firearms: types.optional(types.boolean()),
-    fuelEfficiencyConsumption: types.optional(types.boolean()),
-    gambling: types.optional(types.boolean()),
-    gmo: types.optional(types.boolean()),
-    hazardousSubstances: types.optional(types.boolean()),
-    hispanicLatinoEmployeePercentage: types.optional(types.number()),
-    hispanicLatinoManagementPercentage: types.optional(types.number()),
-    humanRightsPolicy: types.optional(types.boolean()),
-    militaryContract: types.optional(types.boolean()),
-    nuclear: types.optional(types.boolean()),
-    pesticides: z.optional(z.nullable(types.string())),
-    recallPolicySafety: types.optional(types.boolean()),
-    recyclingPolicy: types.optional(types.boolean()),
-    stakeholderEngagement: types.optional(types.boolean()),
-    tobacco: types.optional(types.boolean()),
-    totalWomenPercentage: types.optional(types.number()),
-    waterEfficiencyConsumption: types.optional(types.boolean()),
-    whiteEmployeePercentage: types.optional(types.number()),
-    whiteManagementPercentage: types.optional(types.number()),
-    workplaceHealthSafety: types.optional(types.boolean()),
-  })
-);
+> = z.object({
+  adultContent: types.optional(types.boolean()),
+  alcoholic: types.optional(types.boolean()),
+  animalTesting: types.optional(types.boolean()),
+  antitrust: types.optional(types.string()),
+  asianEmployeePercentage: types.optional(types.number()),
+  asianManagementPercentage: types.optional(types.number()),
+  blackEmployeePercentage: types.optional(types.number()),
+  blackManagementPercentage: types.optional(types.number()),
+  carbonReductionPolicy: types.optional(types.string()),
+  catholic: types.optional(types.boolean()),
+  co2EmissionScope1: types.optional(types.number()),
+  co2EmissionScope2: types.optional(types.number()),
+  co2EmissionScope3: types.optional(types.number()),
+  co2EmissionTotal: types.optional(types.number()),
+  coalEnergy: types.optional(types.boolean()),
+  ecofriendlyPackaging: types.optional(types.boolean()),
+  environmentalReporting: types.optional(types.boolean()),
+  firearms: types.optional(types.boolean()),
+  fuelEfficiencyConsumption: types.optional(types.boolean()),
+  gambling: types.optional(types.boolean()),
+  gmo: types.optional(types.boolean()),
+  hazardousSubstances: types.optional(types.boolean()),
+  hispanicLatinoEmployeePercentage: types.optional(types.number()),
+  hispanicLatinoManagementPercentage: types.optional(types.number()),
+  humanRightsPolicy: types.optional(types.boolean()),
+  militaryContract: types.optional(types.boolean()),
+  nuclear: types.optional(types.boolean()),
+  pesticides: z.optional(z.nullable(types.string())),
+  recallPolicySafety: types.optional(types.boolean()),
+  recyclingPolicy: types.optional(types.boolean()),
+  stakeholderEngagement: types.optional(types.boolean()),
+  tobacco: types.optional(types.boolean()),
+  totalWomenPercentage: types.optional(types.number()),
+  waterEfficiencyConsumption: types.optional(types.boolean()),
+  whiteEmployeePercentage: types.optional(types.number()),
+  whiteManagementPercentage: types.optional(types.number()),
+  workplaceHealthSafety: types.optional(types.boolean()),
+});
 
 export function historicalEsgResponseDataDataFromJSON(
   jsonString: string,
@@ -264,18 +262,16 @@ export function historicalEsgResponseDataDataFromJSON(
 export const HistoricalEsgResponseData$inboundSchema: z.ZodMiniType<
   HistoricalEsgResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.lazy(() => HistoricalEsgResponseDataData$inboundSchema),
-    ),
-    environmentScore: types.optional(types.number()),
-    governanceScore: types.optional(types.number()),
-    period: types.optional(types.string()),
-    socialScore: types.optional(types.number()),
-    totalESGScore: types.optional(types.number()),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.lazy(() => HistoricalEsgResponseDataData$inboundSchema),
+  ),
+  environmentScore: types.optional(types.number()),
+  governanceScore: types.optional(types.number()),
+  period: types.optional(types.string()),
+  socialScore: types.optional(types.number()),
+  totalESGScore: types.optional(types.number()),
+});
 
 export function historicalEsgResponseDataFromJSON(
   jsonString: string,
@@ -291,14 +287,12 @@ export function historicalEsgResponseDataFromJSON(
 export const HistoricalEsgResponse$inboundSchema: z.ZodMiniType<
   HistoricalEsgResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => HistoricalEsgResponseData$inboundSchema)),
-    ),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => HistoricalEsgResponseData$inboundSchema)),
+  ),
+  symbol: types.optional(types.string()),
+});
 
 export function historicalEsgResponseFromJSON(
   jsonString: string,

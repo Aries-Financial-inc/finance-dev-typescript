@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -177,18 +177,16 @@ export type UnifiedSnapshotResponse = {
 };
 
 /** @internal */
-export const LastMinute$inboundSchema: z.ZodMiniType<LastMinute, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      close: types.optional(types.number()),
-      high: types.optional(types.number()),
-      low: types.optional(types.number()),
-      open: types.optional(types.number()),
-      transactions: types.optional(types.number()),
-      volume: types.optional(types.number()),
-      vwap: types.optional(types.number()),
-    })
-  );
+export const LastMinute$inboundSchema: z.ZodMiniType<LastMinute, unknown> = z
+  .object({
+    close: types.optional(types.number()),
+    high: types.optional(types.number()),
+    low: types.optional(types.number()),
+    open: types.optional(types.number()),
+    transactions: types.optional(types.number()),
+    volume: types.optional(types.number()),
+    vwap: types.optional(types.number()),
+  });
 
 export function lastMinuteFromJSON(
   jsonString: string,
@@ -204,31 +202,29 @@ export function lastMinuteFromJSON(
 export const UnifiedSnapshotResponseResult$inboundSchema: z.ZodMiniType<
   UnifiedSnapshotResponseResult,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    breakEvenPrice: types.optional(types.number()),
-    details: types.optional(OptionSnapshotContractDetails$inboundSchema),
-    error: types.optional(types.string()),
-    fmv: types.optional(types.number()),
-    fmvLastUpdated: types.optional(types.number()),
-    greeks: types.optional(OptionSnapshotGreeks$inboundSchema),
-    impliedVolatility: types.optional(types.number()),
-    lastMinute: types.optional(z.lazy(() => LastMinute$inboundSchema)),
-    lastQuote: types.optional(OptionSnapshotLastQuote$inboundSchema),
-    lastTrade: types.optional(OptionSnapshotLastTrade$inboundSchema),
-    lastUpdated: types.optional(types.number()),
-    marketStatus: types.optional(types.string()),
-    message: types.optional(types.string()),
-    name: types.optional(types.string()),
-    openInterest: types.optional(types.number()),
-    session: types.optional(OptionSnapshotDayBar$inboundSchema),
-    ticker: types.optional(types.string()),
-    timeframe: types.optional(types.string()),
-    type: types.optional(types.string()),
-    underlyingAsset: types.optional(OptionSnapshotUnderlying$inboundSchema),
-    value: types.optional(types.number()),
-  })
-);
+> = z.object({
+  breakEvenPrice: types.optional(types.number()),
+  details: types.optional(OptionSnapshotContractDetails$inboundSchema),
+  error: types.optional(types.string()),
+  fmv: types.optional(types.number()),
+  fmvLastUpdated: types.optional(types.number()),
+  greeks: types.optional(OptionSnapshotGreeks$inboundSchema),
+  impliedVolatility: types.optional(types.number()),
+  lastMinute: types.optional(z.lazy(() => LastMinute$inboundSchema)),
+  lastQuote: types.optional(OptionSnapshotLastQuote$inboundSchema),
+  lastTrade: types.optional(OptionSnapshotLastTrade$inboundSchema),
+  lastUpdated: types.optional(types.number()),
+  marketStatus: types.optional(types.string()),
+  message: types.optional(types.string()),
+  name: types.optional(types.string()),
+  openInterest: types.optional(types.number()),
+  session: types.optional(OptionSnapshotDayBar$inboundSchema),
+  ticker: types.optional(types.string()),
+  timeframe: types.optional(types.string()),
+  type: types.optional(types.string()),
+  underlyingAsset: types.optional(OptionSnapshotUnderlying$inboundSchema),
+  value: types.optional(types.number()),
+});
 
 export function unifiedSnapshotResponseResultFromJSON(
   jsonString: string,
@@ -244,16 +240,14 @@ export function unifiedSnapshotResponseResultFromJSON(
 export const UnifiedSnapshotResponse$inboundSchema: z.ZodMiniType<
   UnifiedSnapshotResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    nextUrl: types.optional(types.string()),
-    requestId: types.optional(types.string()),
-    results: types.optional(
-      z.array(z.lazy(() => UnifiedSnapshotResponseResult$inboundSchema)),
-    ),
-    status: types.optional(types.string()),
-  })
-);
+> = z.object({
+  nextUrl: types.optional(types.string()),
+  requestId: types.optional(types.string()),
+  results: types.optional(
+    z.array(z.lazy(() => UnifiedSnapshotResponseResult$inboundSchema)),
+  ),
+  status: types.optional(types.string()),
+});
 
 export function unifiedSnapshotResponseFromJSON(
   jsonString: string,

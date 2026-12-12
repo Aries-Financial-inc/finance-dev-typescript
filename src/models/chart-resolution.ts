@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -66,6 +65,4 @@ export type ChartResolution = OpenEnum<typeof ChartResolution>;
 export const ChartResolution$outboundSchema: z.ZodMiniType<
   string,
   ChartResolution
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(ChartResolution)
-);
+> = openEnums.outboundSchema(ChartResolution);

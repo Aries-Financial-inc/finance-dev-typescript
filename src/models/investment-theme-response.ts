@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -38,11 +38,9 @@ export type InvestmentThemeResponse = {
 export const InvestmentThemeResponseData$inboundSchema: z.ZodMiniType<
   InvestmentThemeResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  symbol: types.optional(types.string()),
+});
 
 export function investmentThemeResponseDataFromJSON(
   jsonString: string,
@@ -58,14 +56,12 @@ export function investmentThemeResponseDataFromJSON(
 export const InvestmentThemeResponse$inboundSchema: z.ZodMiniType<
   InvestmentThemeResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => InvestmentThemeResponseData$inboundSchema)),
-    ),
-    theme: types.optional(InvestmentThemeId$inboundSchema),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => InvestmentThemeResponseData$inboundSchema)),
+  ),
+  theme: types.optional(InvestmentThemeId$inboundSchema),
+});
 
 export function investmentThemeResponseFromJSON(
   jsonString: string,

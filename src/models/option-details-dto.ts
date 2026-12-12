@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -43,16 +43,14 @@ export type OptionDetailsDTO = {
 export const OptionDetailsDTO$inboundSchema: z.ZodMiniType<
   OptionDetailsDTO,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    askPrice: types.optional(types.number()),
-    bidPrice: types.optional(types.number()),
-    closePrice: types.optional(types.number()),
-    lastPrice: types.optional(types.number()),
-    midPrice: types.optional(types.number()),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  askPrice: types.optional(types.number()),
+  bidPrice: types.optional(types.number()),
+  closePrice: types.optional(types.number()),
+  lastPrice: types.optional(types.number()),
+  midPrice: types.optional(types.number()),
+  symbol: types.optional(types.string()),
+});
 
 export function optionDetailsDTOFromJSON(
   jsonString: string,

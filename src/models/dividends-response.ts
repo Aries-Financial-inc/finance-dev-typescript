@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { DividendItem, DividendItem$inboundSchema } from "./dividend-item.js";
@@ -36,14 +36,12 @@ export type DividendsResponse = {
 export const DividendsResponse$inboundSchema: z.ZodMiniType<
   DividendsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    nextUrl: types.optional(types.string()),
-    requestId: types.optional(types.string()),
-    results: types.optional(z.array(DividendItem$inboundSchema)),
-    status: types.optional(types.string()),
-  })
-);
+> = z.object({
+  nextUrl: types.optional(types.string()),
+  requestId: types.optional(types.string()),
+  results: types.optional(z.array(DividendItem$inboundSchema)),
+  status: types.optional(types.string()),
+});
 
 export function dividendsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -51,18 +51,16 @@ export type InsiderTransaction = {
 export const InsiderTransaction$inboundSchema: z.ZodMiniType<
   InsiderTransaction,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    change: types.optional(types.number()),
-    filingDate: types.optional(types.string()),
-    name: types.optional(types.string()),
-    share: types.optional(types.number()),
-    symbol: types.optional(types.string()),
-    transactionCode: types.optional(types.string()),
-    transactionDate: types.optional(types.string()),
-    transactionPrice: types.optional(types.number()),
-  })
-);
+> = z.object({
+  change: types.optional(types.number()),
+  filingDate: types.optional(types.string()),
+  name: types.optional(types.string()),
+  share: types.optional(types.number()),
+  symbol: types.optional(types.string()),
+  transactionCode: types.optional(types.string()),
+  transactionDate: types.optional(types.string()),
+  transactionPrice: types.optional(types.number()),
+});
 
 export function insiderTransactionFromJSON(
   jsonString: string,

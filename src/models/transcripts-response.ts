@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -50,15 +50,13 @@ export type TranscriptsResponse = {
 export const TranscriptsResponseTranscript$inboundSchema: z.ZodMiniType<
   TranscriptsResponseTranscript,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: types.optional(types.string()),
-    quarter: types.optional(types.number()),
-    time: types.optional(types.string()),
-    title: types.optional(types.string()),
-    year: types.optional(types.number()),
-  })
-);
+> = z.object({
+  id: types.optional(types.string()),
+  quarter: types.optional(types.number()),
+  time: types.optional(types.string()),
+  title: types.optional(types.string()),
+  year: types.optional(types.number()),
+});
 
 export function transcriptsResponseTranscriptFromJSON(
   jsonString: string,
@@ -74,14 +72,12 @@ export function transcriptsResponseTranscriptFromJSON(
 export const TranscriptsResponse$inboundSchema: z.ZodMiniType<
   TranscriptsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: types.optional(types.string()),
-    transcripts: types.optional(
-      z.array(z.lazy(() => TranscriptsResponseTranscript$inboundSchema)),
-    ),
-  })
-);
+> = z.object({
+  symbol: types.optional(types.string()),
+  transcripts: types.optional(
+    z.array(z.lazy(() => TranscriptsResponseTranscript$inboundSchema)),
+  ),
+});
 
 export function transcriptsResponseFromJSON(
   jsonString: string,

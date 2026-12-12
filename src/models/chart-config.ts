@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -69,42 +69,40 @@ export type ChartConfig = {
 };
 
 /** @internal */
-export const ChartConfig$inboundSchema: z.ZodMiniType<ChartConfig, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.pipe(
-      z.object({
-        daily_multipliers: z.array(types.string()),
-        has_daily: types.boolean(),
-        has_intraday: types.boolean(),
-        has_weekly_and_monthly: types.boolean(),
-        intraday_multipliers: z.array(types.string()),
-        monthly_multipliers: z.array(types.string()),
-        supported_resolutions: z.array(types.string()),
-        supports_group_request: types.boolean(),
-        supports_marks: types.boolean(),
-        supports_search: types.boolean(),
-        supports_time: types.boolean(),
-        supports_timescale_marks: types.boolean(),
-        weekly_multipliers: z.array(types.string()),
-      }),
-      z.transform((v) => {
-        return remap$(v, {
-          "daily_multipliers": "dailyMultipliers",
-          "has_daily": "hasDaily",
-          "has_intraday": "hasIntraday",
-          "has_weekly_and_monthly": "hasWeeklyAndMonthly",
-          "intraday_multipliers": "intradayMultipliers",
-          "monthly_multipliers": "monthlyMultipliers",
-          "supported_resolutions": "supportedResolutions",
-          "supports_group_request": "supportsGroupRequest",
-          "supports_marks": "supportsMarks",
-          "supports_search": "supportsSearch",
-          "supports_time": "supportsTime",
-          "supports_timescale_marks": "supportsTimescaleMarks",
-          "weekly_multipliers": "weeklyMultipliers",
-        });
-      }),
-    )
+export const ChartConfig$inboundSchema: z.ZodMiniType<ChartConfig, unknown> = z
+  .pipe(
+    z.object({
+      daily_multipliers: z.array(types.string()),
+      has_daily: types.boolean(),
+      has_intraday: types.boolean(),
+      has_weekly_and_monthly: types.boolean(),
+      intraday_multipliers: z.array(types.string()),
+      monthly_multipliers: z.array(types.string()),
+      supported_resolutions: z.array(types.string()),
+      supports_group_request: types.boolean(),
+      supports_marks: types.boolean(),
+      supports_search: types.boolean(),
+      supports_time: types.boolean(),
+      supports_timescale_marks: types.boolean(),
+      weekly_multipliers: z.array(types.string()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "daily_multipliers": "dailyMultipliers",
+        "has_daily": "hasDaily",
+        "has_intraday": "hasIntraday",
+        "has_weekly_and_monthly": "hasWeeklyAndMonthly",
+        "intraday_multipliers": "intradayMultipliers",
+        "monthly_multipliers": "monthlyMultipliers",
+        "supported_resolutions": "supportedResolutions",
+        "supports_group_request": "supportsGroupRequest",
+        "supports_marks": "supportsMarks",
+        "supports_search": "supportsSearch",
+        "supports_time": "supportsTime",
+        "supports_timescale_marks": "supportsTimescaleMarks",
+        "weekly_multipliers": "weeklyMultipliers",
+      });
+    }),
   );
 
 export function chartConfigFromJSON(

@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetTickHistoryRequest = {
@@ -38,14 +37,12 @@ export type GetTickHistoryRequest$Outbound = {
 export const GetTickHistoryRequest$outboundSchema: z.ZodMiniType<
   GetTickHistoryRequest$Outbound,
   GetTickHistoryRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: z.string(),
-    resolution: models.TickResolution$outboundSchema,
-    countback: z._default(z.int(), 300),
-    cursor: z.optional(z.string()),
-  })
-);
+> = z.object({
+  symbol: z.string(),
+  resolution: models.TickResolution$outboundSchema,
+  countback: z._default(z.int(), 300),
+  cursor: z.optional(z.string()),
+});
 
 export function getTickHistoryRequestToJSON(
   getTickHistoryRequest: GetTickHistoryRequest,

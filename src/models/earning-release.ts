@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -127,15 +127,13 @@ export type EarningRelease = {
 export const AnalystRating$inboundSchema: z.ZodMiniType<
   AnalystRating,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    averageReturn: types.optional(types.string()),
-    currentRating: types.optional(types.string()),
-    priceTarget: types.optional(types.number()),
-    successRate: types.optional(types.string()),
-    totalRatings: types.optional(types.number()),
-  })
-);
+> = z.object({
+  averageReturn: types.optional(types.string()),
+  currentRating: types.optional(types.string()),
+  priceTarget: types.optional(types.number()),
+  successRate: types.optional(types.string()),
+  totalRatings: types.optional(types.number()),
+});
 
 export function analystRatingFromJSON(
   jsonString: string,
@@ -148,13 +146,10 @@ export function analystRatingFromJSON(
 }
 
 /** @internal */
-export const Logo$inboundSchema: z.ZodMiniType<Logo, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      logoDark: types.optional(types.string()),
-      logoLight: types.optional(types.string()),
-    })
-  );
+export const Logo$inboundSchema: z.ZodMiniType<Logo, unknown> = z.object({
+  logoDark: types.optional(types.string()),
+  logoLight: types.optional(types.string()),
+});
 
 export function logoFromJSON(
   jsonString: string,
@@ -170,27 +165,25 @@ export function logoFromJSON(
 export const EarningRelease$inboundSchema: z.ZodMiniType<
   EarningRelease,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    analystRating: types.optional(z.lazy(() => AnalystRating$inboundSchema)),
-    date: types.optional(types.string()),
-    epsActual: z.optional(z.nullable(types.number())),
-    epsEstimate: z.optional(z.nullable(types.number())),
-    epsSurprise: z.optional(z.nullable(types.number())),
-    hour: types.optional(types.string()),
-    importance: types.optional(types.number()),
-    logo: types.optional(z.lazy(() => Logo$inboundSchema)),
-    marketCap: z.optional(z.nullable(types.number())),
-    name: types.optional(types.string()),
-    quarter: types.optional(types.number()),
-    revenueActual: z.optional(z.nullable(types.number())),
-    revenueEstimate: z.optional(z.nullable(types.number())),
-    revenueSurprise: z.optional(z.nullable(types.number())),
-    symbol: types.optional(types.string()),
-    time: types.optional(types.string()),
-    year: types.optional(types.number()),
-  })
-);
+> = z.object({
+  analystRating: types.optional(z.lazy(() => AnalystRating$inboundSchema)),
+  date: types.optional(types.string()),
+  epsActual: z.optional(z.nullable(types.number())),
+  epsEstimate: z.optional(z.nullable(types.number())),
+  epsSurprise: z.optional(z.nullable(types.number())),
+  hour: types.optional(types.string()),
+  importance: types.optional(types.number()),
+  logo: types.optional(z.lazy(() => Logo$inboundSchema)),
+  marketCap: z.optional(z.nullable(types.number())),
+  name: types.optional(types.string()),
+  quarter: types.optional(types.number()),
+  revenueActual: z.optional(z.nullable(types.number())),
+  revenueEstimate: z.optional(z.nullable(types.number())),
+  revenueSurprise: z.optional(z.nullable(types.number())),
+  symbol: types.optional(types.string()),
+  time: types.optional(types.string()),
+  year: types.optional(types.number()),
+});
 
 export function earningReleaseFromJSON(
   jsonString: string,

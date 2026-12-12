@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetTranscriptRequest = {
   /**
@@ -22,11 +21,9 @@ export type GetTranscriptRequest$Outbound = {
 export const GetTranscriptRequest$outboundSchema: z.ZodMiniType<
   GetTranscriptRequest$Outbound,
   GetTranscriptRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: z.string(),
-  })
-);
+> = z.object({
+  id: z.string(),
+});
 
 export function getTranscriptRequestToJSON(
   getTranscriptRequest: GetTranscriptRequest,

@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetSupportResistanceLevelsRequest = {
@@ -28,12 +27,10 @@ export type GetSupportResistanceLevelsRequest$Outbound = {
 export const GetSupportResistanceLevelsRequest$outboundSchema: z.ZodMiniType<
   GetSupportResistanceLevelsRequest$Outbound,
   GetSupportResistanceLevelsRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: z.string(),
-    resolution: models.BarResolution$outboundSchema,
-  })
-);
+> = z.object({
+  symbol: z.string(),
+  resolution: models.BarResolution$outboundSchema,
+});
 
 export function getSupportResistanceLevelsRequestToJSON(
   getSupportResistanceLevelsRequest: GetSupportResistanceLevelsRequest,

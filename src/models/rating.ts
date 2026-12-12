@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -109,50 +109,47 @@ export type Rating = {
 };
 
 /** @internal */
-export const Rating$inboundSchema: z.ZodMiniType<Rating, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.pipe(
-      z.object({
-        action_company: types.optional(types.string()),
-        action_pt: types.optional(types.string()),
-        analyst: types.optional(types.string()),
-        analyst_id: types.optional(types.string()),
-        analyst_name: types.optional(types.string()),
-        currency: types.optional(types.string()),
-        date: types.optional(types.string()),
-        exchange: types.optional(types.string()),
-        id: types.optional(types.string()),
-        importance: types.optional(types.number()),
-        name: types.optional(types.string()),
-        notes: types.optional(types.string()),
-        pt_current: z.optional(z.nullable(types.number())),
-        pt_current_adjusted: z.optional(z.nullable(types.number())),
-        pt_prior: z.optional(z.nullable(types.number())),
-        pt_prior_adjusted: z.optional(z.nullable(types.number())),
-        rating_current: types.optional(types.string()),
-        rating_prior: types.optional(types.string()),
-        ratings_accuracy: types.optional(RatingsAccuracy$inboundSchema),
-        ticker: types.optional(types.string()),
-        time: types.optional(types.string()),
-        updated: types.optional(types.string()),
-      }),
-      z.transform((v) => {
-        return remap$(v, {
-          "action_company": "actionCompany",
-          "action_pt": "actionPt",
-          "analyst_id": "analystId",
-          "analyst_name": "analystName",
-          "pt_current": "ptCurrent",
-          "pt_current_adjusted": "ptCurrentAdjusted",
-          "pt_prior": "ptPrior",
-          "pt_prior_adjusted": "ptPriorAdjusted",
-          "rating_current": "ratingCurrent",
-          "rating_prior": "ratingPrior",
-          "ratings_accuracy": "ratingsAccuracy",
-        });
-      }),
-    )
-  );
+export const Rating$inboundSchema: z.ZodMiniType<Rating, unknown> = z.pipe(
+  z.object({
+    action_company: types.optional(types.string()),
+    action_pt: types.optional(types.string()),
+    analyst: types.optional(types.string()),
+    analyst_id: types.optional(types.string()),
+    analyst_name: types.optional(types.string()),
+    currency: types.optional(types.string()),
+    date: types.optional(types.string()),
+    exchange: types.optional(types.string()),
+    id: types.optional(types.string()),
+    importance: types.optional(types.number()),
+    name: types.optional(types.string()),
+    notes: types.optional(types.string()),
+    pt_current: z.optional(z.nullable(types.number())),
+    pt_current_adjusted: z.optional(z.nullable(types.number())),
+    pt_prior: z.optional(z.nullable(types.number())),
+    pt_prior_adjusted: z.optional(z.nullable(types.number())),
+    rating_current: types.optional(types.string()),
+    rating_prior: types.optional(types.string()),
+    ratings_accuracy: types.optional(RatingsAccuracy$inboundSchema),
+    ticker: types.optional(types.string()),
+    time: types.optional(types.string()),
+    updated: types.optional(types.string()),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "action_company": "actionCompany",
+      "action_pt": "actionPt",
+      "analyst_id": "analystId",
+      "analyst_name": "analystName",
+      "pt_current": "ptCurrent",
+      "pt_current_adjusted": "ptCurrentAdjusted",
+      "pt_prior": "ptPrior",
+      "pt_prior_adjusted": "ptPriorAdjusted",
+      "rating_current": "ratingCurrent",
+      "rating_prior": "ratingPrior",
+      "ratings_accuracy": "ratingsAccuracy",
+    });
+  }),
+);
 
 export function ratingFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Decimal as Decimal$ } from "../types/decimal.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
@@ -151,28 +151,23 @@ export type PredMdElectionRace = {
 };
 
 /** @internal */
-export const HeldBy$inboundSchema: z.ZodMiniType<HeldBy, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(HeldBy));
+export const HeldBy$inboundSchema: z.ZodMiniType<HeldBy, unknown> = openEnums
+  .inboundSchema(HeldBy);
 
 /** @internal */
 export const PredMdElectionRaceParty$inboundSchema: z.ZodMiniType<
   PredMdElectionRaceParty,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(PredMdElectionRaceParty)
-);
+> = openEnums.inboundSchema(PredMdElectionRaceParty);
 
 /** @internal */
-export const Leader$inboundSchema: z.ZodMiniType<Leader, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      party: types.nullable(PredMdElectionRaceParty$inboundSchema),
-      symbol: types.string(),
-      yesPrice: types.nullable(
-        z.pipe(z.string(), z.transform(v => new Decimal$(v))),
-      ),
-    })
-  );
+export const Leader$inboundSchema: z.ZodMiniType<Leader, unknown> = z.object({
+  party: types.nullable(PredMdElectionRaceParty$inboundSchema),
+  symbol: types.string(),
+  yesPrice: types.nullable(
+    z.pipe(z.string(), z.transform(v => new Decimal$(v))),
+  ),
+});
 
 export function leaderFromJSON(
   jsonString: string,
@@ -185,13 +180,11 @@ export function leaderFromJSON(
 }
 
 /** @internal */
-export const PartyMarket$inboundSchema: z.ZodMiniType<PartyMarket, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      eventId: types.string(),
-      outcomes: z.array(PredMdElectionMarketOutcome$inboundSchema),
-    })
-  );
+export const PartyMarket$inboundSchema: z.ZodMiniType<PartyMarket, unknown> = z
+  .object({
+    eventId: types.string(),
+    outcomes: z.array(PredMdElectionMarketOutcome$inboundSchema),
+  });
 
 export function partyMarketFromJSON(
   jsonString: string,
@@ -205,39 +198,35 @@ export function partyMarketFromJSON(
 
 /** @internal */
 export const RaceType$inboundSchema: z.ZodMiniType<RaceType, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(RaceType));
+  openEnums.inboundSchema(RaceType);
 
 /** @internal */
 export const PredMdElectionRaceStatus$inboundSchema: z.ZodMiniType<
   PredMdElectionRaceStatus,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(PredMdElectionRaceStatus)
-);
+> = openEnums.inboundSchema(PredMdElectionRaceStatus);
 
 /** @internal */
 export const PredMdElectionRace$inboundSchema: z.ZodMiniType<
   PredMdElectionRace,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    atLarge: types.optional(types.boolean()),
-    baseEventId: types.string(),
-    district: types.optional(types.number()),
-    electionDate: types.nullable(types.date()),
-    eventId: types.string(),
-    heldBy: types.nullable(HeldBy$inboundSchema),
-    lastTradeDate: types.nullable(types.date()),
-    leader: types.nullable(z.lazy(() => Leader$inboundSchema)),
-    outcomes: z.array(PredMdElectionOutcome$inboundSchema),
-    partyMarket: types.nullable(z.lazy(() => PartyMarket$inboundSchema)),
-    raceType: RaceType$inboundSchema,
-    resolvedAt: types.nullable(types.date()),
-    status: PredMdElectionRaceStatus$inboundSchema,
-    title: types.string(),
-    winningSymbol: types.nullable(types.string()),
-  })
-);
+> = z.object({
+  atLarge: types.optional(types.boolean()),
+  baseEventId: types.string(),
+  district: types.optional(types.number()),
+  electionDate: types.nullable(types.date()),
+  eventId: types.string(),
+  heldBy: types.nullable(HeldBy$inboundSchema),
+  lastTradeDate: types.nullable(types.date()),
+  leader: types.nullable(z.lazy(() => Leader$inboundSchema)),
+  outcomes: z.array(PredMdElectionOutcome$inboundSchema),
+  partyMarket: types.nullable(z.lazy(() => PartyMarket$inboundSchema)),
+  raceType: RaceType$inboundSchema,
+  resolvedAt: types.nullable(types.date()),
+  status: PredMdElectionRaceStatus$inboundSchema,
+  title: types.string(),
+  winningSymbol: types.nullable(types.string()),
+});
 
 export function predMdElectionRaceFromJSON(
   jsonString: string,

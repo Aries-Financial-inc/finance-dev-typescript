@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -46,15 +46,13 @@ export type IndicesByGroupResponse = {
 export const IndicesByGroupResponseIndex$inboundSchema: z.ZodMiniType<
   IndicesByGroupResponseIndex,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    currency: types.optional(types.string()),
-    indexGroup: types.optional(types.string()),
-    indexName: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-    valoren: types.optional(types.string()),
-  })
-);
+> = z.object({
+  currency: types.optional(types.string()),
+  indexGroup: types.optional(types.string()),
+  indexName: types.optional(types.string()),
+  symbol: types.optional(types.string()),
+  valoren: types.optional(types.string()),
+});
 
 export function indicesByGroupResponseIndexFromJSON(
   jsonString: string,
@@ -70,13 +68,11 @@ export function indicesByGroupResponseIndexFromJSON(
 export const IndicesByGroupResponse$inboundSchema: z.ZodMiniType<
   IndicesByGroupResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    indices: types.optional(
-      z.array(z.lazy(() => IndicesByGroupResponseIndex$inboundSchema)),
-    ),
-  })
-);
+> = z.object({
+  indices: types.optional(
+    z.array(z.lazy(() => IndicesByGroupResponseIndex$inboundSchema)),
+  ),
+});
 
 export function indicesByGroupResponseFromJSON(
   jsonString: string,

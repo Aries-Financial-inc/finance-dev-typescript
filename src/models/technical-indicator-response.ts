@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -27,12 +27,10 @@ export type TechnicalIndicatorResponse = {
 export const TechnicalIndicatorResponse$inboundSchema: z.ZodMiniType<
   TechnicalIndicatorResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    sma: types.optional(z.array(types.number())),
-    t: types.optional(z.array(types.number())),
-  })
-);
+> = z.object({
+  sma: types.optional(z.array(types.number())),
+  t: types.optional(z.array(types.number())),
+});
 
 export function technicalIndicatorResponseFromJSON(
   jsonString: string,

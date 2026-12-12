@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetEtfHoldingsRequest = {
   /**
@@ -37,17 +36,17 @@ export type GetEtfHoldingsRequest$Outbound = {
 export const GetEtfHoldingsRequest$outboundSchema: z.ZodMiniType<
   GetEtfHoldingsRequest$Outbound,
   GetEtfHoldingsRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: z.optional(z.string()),
-    isin: z.optional(z.string()),
-    skip: z.optional(z.int()),
-    date: z.optional(z.pipe(
+> = z.object({
+  symbol: z.optional(z.string()),
+  isin: z.optional(z.string()),
+  skip: z.optional(z.int()),
+  date: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-  })
-);
+    ),
+  ),
+});
 
 export function getEtfHoldingsRequestToJSON(
   getEtfHoldingsRequest: GetEtfHoldingsRequest,

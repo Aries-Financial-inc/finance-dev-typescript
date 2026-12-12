@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -99,4 +98,4 @@ export type ExchangeCode = OpenEnum<typeof ExchangeCode>;
 
 /** @internal */
 export const ExchangeCode$outboundSchema: z.ZodMiniType<string, ExchangeCode> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(ExchangeCode));
+  openEnums.outboundSchema(ExchangeCode);

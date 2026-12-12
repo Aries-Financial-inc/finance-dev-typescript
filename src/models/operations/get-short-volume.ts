@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -160,52 +160,60 @@ export type GetShortVolumeRequest$Outbound = {
 export const GetShortVolumeRequest$outboundSchema: z.ZodMiniType<
   GetShortVolumeRequest$Outbound,
   GetShortVolumeRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ticker: z.optional(z.string()),
-    tickersAnyOf: z.optional(z.string()),
-    tickerAfter: z.optional(z.string()),
-    tickerFrom: z.optional(z.string()),
-    tickerBefore: z.optional(z.string()),
-    tickerTo: z.optional(z.string()),
-    date: z.optional(z.pipe(
+> = z.object({
+  ticker: z.optional(z.string()),
+  tickersAnyOf: z.optional(z.string()),
+  tickerAfter: z.optional(z.string()),
+  tickerFrom: z.optional(z.string()),
+  tickerBefore: z.optional(z.string()),
+  tickerTo: z.optional(z.string()),
+  date: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    dates: z.optional(z.string()),
-    dateAfter: z.optional(z.pipe(
+    ),
+  ),
+  dates: z.optional(z.string()),
+  dateAfter: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    dateFrom: z.optional(z.pipe(
+    ),
+  ),
+  dateFrom: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    dateBefore: z.optional(z.pipe(
+    ),
+  ),
+  dateBefore: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    dateTo: z.optional(z.pipe(
+    ),
+  ),
+  dateTo: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    shortVolumeRatio: z.optional(z.number()),
-    shortVolumeRatioList: z.optional(z.string()),
-    shortVolumeRatioAbove: z.optional(z.number()),
-    shortVolumeRatioMin: z.optional(z.number()),
-    shortVolumeRatioBelow: z.optional(z.number()),
-    shortVolumeRatioMax: z.optional(z.number()),
-    totalVolume: z.optional(z.int()),
-    totalVolumeList: z.optional(z.string()),
-    totalVolumeAbove: z.optional(z.int()),
-    totalVolumeMin: z.optional(z.int()),
-    totalVolumeBelow: z.optional(z.int()),
-    totalVolumeMax: z.optional(z.int()),
-    limit: z.optional(z.int()),
-    sort: z.optional(z.string()),
-    next: z.optional(z.string()),
-  })
-);
+    ),
+  ),
+  shortVolumeRatio: z.optional(z.number()),
+  shortVolumeRatioList: z.optional(z.string()),
+  shortVolumeRatioAbove: z.optional(z.number()),
+  shortVolumeRatioMin: z.optional(z.number()),
+  shortVolumeRatioBelow: z.optional(z.number()),
+  shortVolumeRatioMax: z.optional(z.number()),
+  totalVolume: z.optional(z.int()),
+  totalVolumeList: z.optional(z.string()),
+  totalVolumeAbove: z.optional(z.int()),
+  totalVolumeMin: z.optional(z.int()),
+  totalVolumeBelow: z.optional(z.int()),
+  totalVolumeMax: z.optional(z.int()),
+  limit: z.optional(z.int()),
+  sort: z.optional(z.string()),
+  next: z.optional(z.string()),
+});
 
 export function getShortVolumeRequestToJSON(
   getShortVolumeRequest: GetShortVolumeRequest,
@@ -219,17 +227,15 @@ export function getShortVolumeRequestToJSON(
 export const GetShortVolumeResponse$inboundSchema: z.ZodMiniType<
   GetShortVolumeResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      Result: models.ShortVolumeResponse$inboundSchema,
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "Result": "result",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    Result: models.ShortVolumeResponse$inboundSchema,
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  }),
 );
 
 export function getShortVolumeResponseFromJSON(

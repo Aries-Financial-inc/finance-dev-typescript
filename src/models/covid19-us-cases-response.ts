@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -42,14 +42,12 @@ export type Covid19UsCasesResponse = {
 export const Covid19UsCasesResponseData$inboundSchema: z.ZodMiniType<
   Covid19UsCasesResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    case: types.optional(types.number()),
-    death: types.optional(types.number()),
-    state: types.optional(types.string()),
-    updated: types.optional(types.string()),
-  })
-);
+> = z.object({
+  case: types.optional(types.number()),
+  death: types.optional(types.number()),
+  state: types.optional(types.string()),
+  updated: types.optional(types.string()),
+});
 
 export function covid19UsCasesResponseDataFromJSON(
   jsonString: string,
@@ -65,13 +63,11 @@ export function covid19UsCasesResponseDataFromJSON(
 export const Covid19UsCasesResponse$inboundSchema: z.ZodMiniType<
   Covid19UsCasesResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => Covid19UsCasesResponseData$inboundSchema)),
-    ),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => Covid19UsCasesResponseData$inboundSchema)),
+  ),
+});
 
 export function covid19UsCasesResponseFromJSON(
   jsonString: string,

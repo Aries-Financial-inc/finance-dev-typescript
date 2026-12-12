@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -89,32 +89,28 @@ export type OptionsScreenerItem = {
 export const OptionsScreenerItemType$inboundSchema: z.ZodMiniType<
   OptionsScreenerItemType,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(OptionsScreenerItemType)
-);
+> = openEnums.inboundSchema(OptionsScreenerItemType);
 
 /** @internal */
 export const OptionsScreenerItem$inboundSchema: z.ZodMiniType<
   OptionsScreenerItem,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ask: types.optional(types.number()),
-    bid: types.optional(types.number()),
-    change: types.optional(types.number()),
-    changePercent: types.optional(types.number()),
-    expiry: types.optional(types.string()),
-    impliedVolatility: types.optional(types.number()),
-    lastPrice: types.optional(types.number()),
-    logoUrl: types.optional(types.string()),
-    openInterest: types.optional(types.number()),
-    strike: types.optional(types.number()),
-    symbol: types.optional(types.string()),
-    type: types.optional(OptionsScreenerItemType$inboundSchema),
-    underlyingSymbol: types.optional(types.string()),
-    volume: types.optional(types.number()),
-  })
-);
+> = z.object({
+  ask: types.optional(types.number()),
+  bid: types.optional(types.number()),
+  change: types.optional(types.number()),
+  changePercent: types.optional(types.number()),
+  expiry: types.optional(types.string()),
+  impliedVolatility: types.optional(types.number()),
+  lastPrice: types.optional(types.number()),
+  logoUrl: types.optional(types.string()),
+  openInterest: types.optional(types.number()),
+  strike: types.optional(types.number()),
+  symbol: types.optional(types.string()),
+  type: types.optional(OptionsScreenerItemType$inboundSchema),
+  underlyingSymbol: types.optional(types.string()),
+  volume: types.optional(types.number()),
+});
 
 export function optionsScreenerItemFromJSON(
   jsonString: string,

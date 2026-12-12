@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetTenderOffersRequest = {
@@ -49,20 +48,18 @@ export type GetTenderOffersRequest$Outbound = {
 export const GetTenderOffersRequest$outboundSchema: z.ZodMiniType<
   GetTenderOffersRequest$Outbound,
   GetTenderOffersRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    identifier: z.string(),
-    identifierType: models.TenderOfferIdentifierType$outboundSchema,
-    startDate: z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-    endDate: z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  })
-);
+> = z.object({
+  identifier: z.string(),
+  identifierType: models.TenderOfferIdentifierType$outboundSchema,
+  startDate: z.pipe(
+    z.date(),
+    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+  ),
+  endDate: z.pipe(
+    z.date(),
+    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+  ),
+});
 
 export function getTenderOffersRequestToJSON(
   getTenderOffersRequest: GetTenderOffersRequest,

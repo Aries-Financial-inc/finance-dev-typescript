@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -39,15 +39,13 @@ export type OptionSnapshotUnderlying = {
 export const OptionSnapshotUnderlying$inboundSchema: z.ZodMiniType<
   OptionSnapshotUnderlying,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    changeToBreakEven: z.optional(z.nullable(types.number())),
-    lastUpdated: z.optional(z.nullable(types.number())),
-    price: z.optional(z.nullable(types.number())),
-    ticker: types.optional(types.string()),
-    timeframe: types.optional(types.string()),
-  })
-);
+> = z.object({
+  changeToBreakEven: z.optional(z.nullable(types.number())),
+  lastUpdated: z.optional(z.nullable(types.number())),
+  price: z.optional(z.nullable(types.number())),
+  ticker: types.optional(types.string()),
+  timeframe: types.optional(types.string()),
+});
 
 export function optionSnapshotUnderlyingFromJSON(
   jsonString: string,

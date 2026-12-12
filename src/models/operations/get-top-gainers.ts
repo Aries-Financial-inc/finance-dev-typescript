@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetTopGainersRequest = {
   /**
@@ -27,12 +26,10 @@ export type GetTopGainersRequest$Outbound = {
 export const GetTopGainersRequest$outboundSchema: z.ZodMiniType<
   GetTopGainersRequest$Outbound,
   GetTopGainersRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    limit: z._default(z.int(), 10),
-    size: z._default(z.int(), 10),
-  })
-);
+> = z.object({
+  limit: z._default(z.int(), 10),
+  size: z._default(z.int(), 10),
+});
 
 export function getTopGainersRequestToJSON(
   getTopGainersRequest: GetTopGainersRequest,

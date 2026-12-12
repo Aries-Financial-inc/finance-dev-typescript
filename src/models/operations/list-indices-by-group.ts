@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type ListIndicesByGroupRequest = {
   /**
@@ -22,11 +21,9 @@ export type ListIndicesByGroupRequest$Outbound = {
 export const ListIndicesByGroupRequest$outboundSchema: z.ZodMiniType<
   ListIndicesByGroupRequest$Outbound,
   ListIndicesByGroupRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    indexGroup: z.string(),
-  })
-);
+> = z.object({
+  indexGroup: z.string(),
+});
 
 export function listIndicesByGroupRequestToJSON(
   listIndicesByGroupRequest: ListIndicesByGroupRequest,

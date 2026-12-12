@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Decimal as Decimal$ } from "../types/decimal.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
@@ -103,23 +103,19 @@ export type PredMdContract = {
 export const PredMdContractParty$inboundSchema: z.ZodMiniType<
   PredMdContractParty,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(PredMdContractParty)
-);
+> = openEnums.inboundSchema(PredMdContractParty);
 
 /** @internal */
 export const PredMdContractPhoto$inboundSchema: z.ZodMiniType<
   PredMdContractPhoto,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    credit: types.string(),
-    license: types.string(),
-    licenseUrl: types.nullable(types.string()),
-    sourceUrl: types.string(),
-    url: types.string(),
-  })
-);
+> = z.object({
+  credit: types.string(),
+  license: types.string(),
+  licenseUrl: types.nullable(types.string()),
+  sourceUrl: types.string(),
+  url: types.string(),
+});
 
 export function predMdContractPhotoFromJSON(
   jsonString: string,
@@ -135,39 +131,37 @@ export function predMdContractPhotoFromJSON(
 export const PredMdContract$inboundSchema: z.ZodMiniType<
   PredMdContract,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    baseCurrency: types.optional(types.string()),
-    baseEventId: types.string(),
-    candidateStatus: types.nullable(types.string()),
-    description: types.optional(types.string()),
-    evaluationType: types.optional(types.string()),
-    eventId: types.string(),
-    expirationDate: z.optional(z.nullable(types.date())),
-    frontRunner: types.nullable(types.boolean()),
-    incumbent: types.nullable(types.boolean()),
-    lastSyncedAt: types.date(),
-    lastTradeDate: z.optional(z.nullable(types.date())),
-    minTradeQty: types.optional(types.string()),
-    multiplier: types.optional(types.number()),
-    nonTradable: types.boolean(),
-    party: types.nullable(PredMdContractParty$inboundSchema),
-    photo: types.nullable(z.lazy(() => PredMdContractPhoto$inboundSchema)),
-    priceLimit: types.optional(z.any()),
-    priceScale: types.optional(types.string()),
-    question: types.optional(types.string()),
-    startDate: z.optional(z.nullable(types.date())),
-    state: types.string(),
-    strikeUnit: types.optional(types.string()),
-    strikeValue: types.optional(types.string()),
-    symbol: types.string(),
-    symbolSubTypes: z.array(types.string()),
-    terminationDate: z.optional(z.nullable(types.date())),
-    tickSize: z.pipe(z.string(), z.transform(v => new Decimal$(v))),
-    tradable: types.boolean(),
-    tradingSchedule: types.optional(z.any()),
-  })
-);
+> = z.object({
+  baseCurrency: types.optional(types.string()),
+  baseEventId: types.string(),
+  candidateStatus: types.nullable(types.string()),
+  description: types.optional(types.string()),
+  evaluationType: types.optional(types.string()),
+  eventId: types.string(),
+  expirationDate: z.optional(z.nullable(types.date())),
+  frontRunner: types.nullable(types.boolean()),
+  incumbent: types.nullable(types.boolean()),
+  lastSyncedAt: types.date(),
+  lastTradeDate: z.optional(z.nullable(types.date())),
+  minTradeQty: types.optional(types.string()),
+  multiplier: types.optional(types.number()),
+  nonTradable: types.boolean(),
+  party: types.nullable(PredMdContractParty$inboundSchema),
+  photo: types.nullable(z.lazy(() => PredMdContractPhoto$inboundSchema)),
+  priceLimit: types.optional(z.any()),
+  priceScale: types.optional(types.string()),
+  question: types.optional(types.string()),
+  startDate: z.optional(z.nullable(types.date())),
+  state: types.string(),
+  strikeUnit: types.optional(types.string()),
+  strikeValue: types.optional(types.string()),
+  symbol: types.string(),
+  symbolSubTypes: z.array(types.string()),
+  terminationDate: z.optional(z.nullable(types.date())),
+  tickSize: z.pipe(z.string(), z.transform(v => new Decimal$(v))),
+  tradable: types.boolean(),
+  tradingSchedule: types.optional(z.any()),
+});
 
 export function predMdContractFromJSON(
   jsonString: string,

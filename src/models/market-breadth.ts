@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -51,18 +51,16 @@ export type MarketBreadth = {
 export const MarketBreadth$inboundSchema: z.ZodMiniType<
   MarketBreadth,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    advanceDeclineRatio: types.optional(types.number()),
-    advancers: types.optional(types.number()),
-    advancersPercent: types.optional(types.number()),
-    decliners: types.optional(types.number()),
-    declinersPercent: types.optional(types.number()),
-    timestamp: types.optional(types.string()),
-    totalSymbols: types.optional(types.number()),
-    unchanged: types.optional(types.number()),
-  })
-);
+> = z.object({
+  advanceDeclineRatio: types.optional(types.number()),
+  advancers: types.optional(types.number()),
+  advancersPercent: types.optional(types.number()),
+  decliners: types.optional(types.number()),
+  declinersPercent: types.optional(types.number()),
+  timestamp: types.optional(types.string()),
+  totalSymbols: types.optional(types.number()),
+  unchanged: types.optional(types.number()),
+});
 
 export function marketBreadthFromJSON(
   jsonString: string,

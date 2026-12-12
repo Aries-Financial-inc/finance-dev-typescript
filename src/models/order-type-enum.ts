@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -38,9 +37,9 @@ export type OrderTypeEnum = OpenEnum<typeof OrderTypeEnum>;
 export const OrderTypeEnum$inboundSchema: z.ZodMiniType<
   OrderTypeEnum,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(OrderTypeEnum));
+> = openEnums.inboundSchema(OrderTypeEnum);
 /** @internal */
 export const OrderTypeEnum$outboundSchema: z.ZodMiniType<
   string,
   OrderTypeEnum
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(OrderTypeEnum));
+> = openEnums.outboundSchema(OrderTypeEnum);

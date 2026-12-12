@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -47,16 +47,13 @@ export type CompanyPresentationResponse = {
 };
 
 /** @internal */
-export const Re$inboundSchema: z.ZodMiniType<Re, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      atTime: types.optional(types.string()),
-      quarter: types.optional(types.number()),
-      title: types.optional(types.string()),
-      url: types.optional(types.string()),
-      year: types.optional(types.number()),
-    })
-  );
+export const Re$inboundSchema: z.ZodMiniType<Re, unknown> = z.object({
+  atTime: types.optional(types.string()),
+  quarter: types.optional(types.number()),
+  title: types.optional(types.string()),
+  url: types.optional(types.string()),
+  year: types.optional(types.number()),
+});
 
 export function reFromJSON(
   jsonString: string,
@@ -72,12 +69,10 @@ export function reFromJSON(
 export const CompanyPresentationResponse$inboundSchema: z.ZodMiniType<
   CompanyPresentationResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    res: types.optional(z.array(z.lazy(() => Re$inboundSchema))),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  res: types.optional(z.array(z.lazy(() => Re$inboundSchema))),
+  symbol: types.optional(types.string()),
+});
 
 export function companyPresentationResponseFromJSON(
   jsonString: string,

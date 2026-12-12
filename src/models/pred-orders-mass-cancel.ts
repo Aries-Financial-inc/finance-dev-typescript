@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -95,41 +95,37 @@ export type PredOrdersMassCancel = {
 
 /** @internal */
 export const RejectReason$inboundSchema: z.ZodMiniType<RejectReason, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(RejectReason));
+  openEnums.inboundSchema(RejectReason);
 
 /** @internal */
 export const RequestType$inboundSchema: z.ZodMiniType<RequestType, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(RequestType));
+  openEnums.inboundSchema(RequestType);
 
 /** @internal */
 export const PredOrdersMassCancelStatus$inboundSchema: z.ZodMiniType<
   PredOrdersMassCancelStatus,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(PredOrdersMassCancelStatus)
-);
+> = openEnums.inboundSchema(PredOrdersMassCancelStatus);
 
 /** @internal */
 export const PredOrdersMassCancel$inboundSchema: z.ZodMiniType<
   PredOrdersMassCancel,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    accountId: types.optional(types.string()),
-    answeredAt: types.optional(types.date()),
-    createdAt: types.optional(types.date()),
-    massCancelId: types.optional(types.string()),
-    outcome: types.optional(types.string()),
-    rejectReason: types.optional(RejectReason$inboundSchema),
-    rejectText: types.optional(types.string()),
-    requestType: types.optional(RequestType$inboundSchema),
-    requestedBy: types.optional(types.string()),
-    sentAt: types.optional(types.date()),
-    status: types.optional(PredOrdersMassCancelStatus$inboundSchema),
-    symbol: types.optional(types.string()),
-    totalAffectedOrders: types.optional(types.string()),
-  })
-);
+> = z.object({
+  accountId: types.optional(types.string()),
+  answeredAt: types.optional(types.date()),
+  createdAt: types.optional(types.date()),
+  massCancelId: types.optional(types.string()),
+  outcome: types.optional(types.string()),
+  rejectReason: types.optional(RejectReason$inboundSchema),
+  rejectText: types.optional(types.string()),
+  requestType: types.optional(RequestType$inboundSchema),
+  requestedBy: types.optional(types.string()),
+  sentAt: types.optional(types.date()),
+  status: types.optional(PredOrdersMassCancelStatus$inboundSchema),
+  symbol: types.optional(types.string()),
+  totalAffectedOrders: types.optional(types.string()),
+});
 
 export function predOrdersMassCancelFromJSON(
   jsonString: string,

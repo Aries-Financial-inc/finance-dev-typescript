@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -47,17 +47,15 @@ export type EconomicsIndicator = {
 export const EconomicsIndicator$inboundSchema: z.ZodMiniType<
   EconomicsIndicator,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    category: types.optional(types.string()),
-    country: types.optional(types.string()),
-    dateTime: types.optional(types.string()),
-    frequency: types.optional(types.string()),
-    historicalDataSymbol: types.optional(types.string()),
-    lastUpdate: types.optional(types.string()),
-    value: types.optional(types.number()),
-  })
-);
+> = z.object({
+  category: types.optional(types.string()),
+  country: types.optional(types.string()),
+  dateTime: types.optional(types.string()),
+  frequency: types.optional(types.string()),
+  historicalDataSymbol: types.optional(types.string()),
+  lastUpdate: types.optional(types.string()),
+  value: types.optional(types.number()),
+});
 
 export function economicsIndicatorFromJSON(
   jsonString: string,

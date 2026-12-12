@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -59,20 +59,18 @@ export type OptionSnapshotDayBar = {
 export const OptionSnapshotDayBar$inboundSchema: z.ZodMiniType<
   OptionSnapshotDayBar,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    change: types.optional(types.number()),
-    changePercent: types.optional(types.number()),
-    close: types.optional(types.number()),
-    high: types.optional(types.number()),
-    lastUpdated: types.optional(types.number()),
-    low: types.optional(types.number()),
-    open: types.optional(types.number()),
-    previousClose: types.optional(types.number()),
-    volume: types.optional(types.number()),
-    vwap: types.optional(types.number()),
-  })
-);
+> = z.object({
+  change: types.optional(types.number()),
+  changePercent: types.optional(types.number()),
+  close: types.optional(types.number()),
+  high: types.optional(types.number()),
+  lastUpdated: types.optional(types.number()),
+  low: types.optional(types.number()),
+  open: types.optional(types.number()),
+  previousClose: types.optional(types.number()),
+  volume: types.optional(types.number()),
+  vwap: types.optional(types.number()),
+});
 
 export function optionSnapshotDayBarFromJSON(
   jsonString: string,

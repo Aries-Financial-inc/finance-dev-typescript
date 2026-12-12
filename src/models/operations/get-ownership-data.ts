@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetOwnershipDataRequest = {
   /**
@@ -27,12 +26,10 @@ export type GetOwnershipDataRequest$Outbound = {
 export const GetOwnershipDataRequest$outboundSchema: z.ZodMiniType<
   GetOwnershipDataRequest$Outbound,
   GetOwnershipDataRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: z.string(),
-    limit: z.optional(z.int()),
-  })
-);
+> = z.object({
+  symbol: z.string(),
+  limit: z.optional(z.int()),
+});
 
 export function getOwnershipDataRequestToJSON(
   getOwnershipDataRequest: GetOwnershipDataRequest,

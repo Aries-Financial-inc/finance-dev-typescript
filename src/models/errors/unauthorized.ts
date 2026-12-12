@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { smartUnion } from "../../types/smart-union.js";
 import {
@@ -24,12 +24,10 @@ export type Unauthorized = ErrorResponse | AuthenticationErrorEnvelope;
 
 /** @internal */
 export const Unauthorized$inboundSchema: z.ZodMiniType<Unauthorized, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    smartUnion([
-      ErrorResponse$inboundSchema,
-      AuthenticationErrorEnvelope$inboundSchema,
-    ])
-  );
+  smartUnion([
+    ErrorResponse$inboundSchema,
+    AuthenticationErrorEnvelope$inboundSchema,
+  ]);
 
 export function unauthorizedFromJSON(
   jsonString: string,

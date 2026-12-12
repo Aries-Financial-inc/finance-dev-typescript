@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as types from "../../types/primitives.js";
 import * as models from "../index.js";
 import { FinanceDevAPIError } from "./finance-dev-api-error.js";
@@ -52,23 +51,19 @@ export class ErrorEnvelope extends FinanceDevAPIError {
 export const ErrorEnvelope$inboundSchema: z.ZodMiniType<
   ErrorEnvelope,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      error: models.AppError$inboundSchema,
-      success: types.boolean(),
-      request$: z.custom<Request>(x => x instanceof Request),
-      response$: z.custom<Response>(x => x instanceof Response),
-      body$: z.string(),
-    }),
-    z.transform((v) => {
-      const { request$, response$, body$, ...data } = v;
-
-      return new ErrorEnvelope(data, {
-        request: request$,
-        response: response$,
-        body: body$,
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    error: models.AppError$inboundSchema,
+    success: types.boolean(),
+    request$: z.custom<Request>(x => x instanceof Request),
+    response$: z.custom<Response>(x => x instanceof Response),
+    body$: z.string(),
+  }),
+  z.transform((v) => {
+    return new ErrorEnvelope(v, {
+      request: v.request$,
+      response: v.response$,
+      body: v.body$,
+    });
+  }),
 );

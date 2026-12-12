@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import {
@@ -59,9 +58,7 @@ export type ScreenGroup = {
 export const ScreenGroupOperator$outboundSchema: z.ZodMiniType<
   string,
   ScreenGroupOperator
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(ScreenGroupOperator)
-);
+> = openEnums.outboundSchema(ScreenGroupOperator);
 
 /** @internal */
 export type ScreenGroup$Outbound = {
@@ -73,12 +70,10 @@ export type ScreenGroup$Outbound = {
 export const ScreenGroup$outboundSchema: z.ZodMiniType<
   ScreenGroup$Outbound,
   ScreenGroup
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    clauses: z.optional(z.array(ScreenClause$outboundSchema)),
-    operator: z.optional(ScreenGroupOperator$outboundSchema),
-  })
-);
+> = z.object({
+  clauses: z.optional(z.array(ScreenClause$outboundSchema)),
+  operator: z.optional(ScreenGroupOperator$outboundSchema),
+});
 
 export function screenGroupToJSON(screenGroup: ScreenGroup): string {
   return JSON.stringify(ScreenGroup$outboundSchema.parse(screenGroup));

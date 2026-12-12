@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -48,19 +48,16 @@ export type IpoItem = {
 };
 
 /** @internal */
-export const IpoItem$inboundSchema: z.ZodMiniType<IpoItem, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      date: types.optional(types.string()),
-      exchange: types.optional(types.string()),
-      name: types.optional(types.string()),
-      priceFrom: types.optional(types.number()),
-      priceTo: types.optional(types.number()),
-      status: types.optional(types.string()),
-      symbol: types.optional(types.string()),
-      totalSharesValue: types.optional(types.number()),
-    })
-  );
+export const IpoItem$inboundSchema: z.ZodMiniType<IpoItem, unknown> = z.object({
+  date: types.optional(types.string()),
+  exchange: types.optional(types.string()),
+  name: types.optional(types.string()),
+  priceFrom: types.optional(types.number()),
+  priceTo: types.optional(types.number()),
+  status: types.optional(types.string()),
+  symbol: types.optional(types.string()),
+  totalSharesValue: types.optional(types.number()),
+});
 
 export function ipoItemFromJSON(
   jsonString: string,

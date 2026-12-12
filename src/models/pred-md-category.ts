@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -31,15 +31,11 @@ export type PredMdCategory = {
 export const PredMdCategory$inboundSchema: z.ZodMiniType<
   PredMdCategory,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    children: types.optional(
-      z.array(z.lazy(() => PredMdCategory$inboundSchema)),
-    ),
-    name: types.string(),
-    path: types.string(),
-  })
-);
+> = z.object({
+  children: types.optional(z.array(z.lazy(() => PredMdCategory$inboundSchema))),
+  name: types.string(),
+  path: types.string(),
+});
 
 export function predMdCategoryFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -67,22 +67,20 @@ export type PreviewOrderResponse = {
 export const PreviewOrderResponse$inboundSchema: z.ZodMiniType<
   PreviewOrderResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    buyingPowerImpact: types.optional(types.string()),
-    commission: types.optional(types.string()),
-    errors: types.optional(z.array(types.string())),
-    estimatedCost: types.optional(types.string()),
-    estimatedMargin: types.optional(types.string()),
-    fees: types.optional(types.string()),
-    numDayTrades: types.optional(types.number()),
-    optionFees: types.optional(types.string()),
-    optionPremium: types.optional(types.string()),
-    optionRequirement: types.optional(types.string()),
-    warnRuleId: types.optional(types.string()),
-    warnings: types.optional(z.array(types.string())),
-  })
-);
+> = z.object({
+  buyingPowerImpact: types.optional(types.string()),
+  commission: types.optional(types.string()),
+  errors: types.optional(z.array(types.string())),
+  estimatedCost: types.optional(types.string()),
+  estimatedMargin: types.optional(types.string()),
+  fees: types.optional(types.string()),
+  numDayTrades: types.optional(types.number()),
+  optionFees: types.optional(types.string()),
+  optionPremium: types.optional(types.string()),
+  optionRequirement: types.optional(types.string()),
+  warnRuleId: types.optional(types.string()),
+  warnings: types.optional(z.array(types.string())),
+});
 
 export function previewOrderResponseFromJSON(
   jsonString: string,

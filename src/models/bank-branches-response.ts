@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -50,15 +50,13 @@ export type BankBranchesResponse = {
 export const BankBranchesResponseData$inboundSchema: z.ZodMiniType<
   BankBranchesResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    address: types.optional(types.string()),
-    branchId: types.optional(types.string()),
-    date: types.optional(types.string()),
-    state: types.optional(types.string()),
-    zipCode: types.optional(types.string()),
-  })
-);
+> = z.object({
+  address: types.optional(types.string()),
+  branchId: types.optional(types.string()),
+  date: types.optional(types.string()),
+  state: types.optional(types.string()),
+  zipCode: types.optional(types.string()),
+});
 
 export function bankBranchesResponseDataFromJSON(
   jsonString: string,
@@ -74,14 +72,12 @@ export function bankBranchesResponseDataFromJSON(
 export const BankBranchesResponse$inboundSchema: z.ZodMiniType<
   BankBranchesResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => BankBranchesResponseData$inboundSchema)),
-    ),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => BankBranchesResponseData$inboundSchema)),
+  ),
+  symbol: types.optional(types.string()),
+});
 
 export function bankBranchesResponseFromJSON(
   jsonString: string,

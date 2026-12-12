@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -54,25 +54,23 @@ export type StockOhlcBar = {
 
 /** @internal */
 export const StockOhlcBar$inboundSchema: z.ZodMiniType<StockOhlcBar, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.pipe(
-      z.object({
-        T: types.optional(types.string()),
-        c: types.optional(types.number()),
-        h: types.optional(types.number()),
-        l: types.optional(types.number()),
-        n: types.optional(types.number()),
-        o: types.optional(types.number()),
-        t: types.optional(types.number()),
-        v: types.optional(types.number()),
-        vw: types.optional(types.number()),
-      }),
-      z.transform((v) => {
-        return remap$(v, {
-          "T": "tickerSymbol",
-        });
-      }),
-    )
+  z.pipe(
+    z.object({
+      T: types.optional(types.string()),
+      c: types.optional(types.number()),
+      h: types.optional(types.number()),
+      l: types.optional(types.number()),
+      n: types.optional(types.number()),
+      o: types.optional(types.number()),
+      t: types.optional(types.number()),
+      v: types.optional(types.number()),
+      vw: types.optional(types.number()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "T": "tickerSymbol",
+      });
+    }),
   );
 
 export function stockOhlcBarFromJSON(

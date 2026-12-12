@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -75,9 +74,7 @@ export type SearchLogosRequest = {
 export const SearchLogosSearchKeysType$outboundSchema: z.ZodMiniType<
   string,
   SearchLogosSearchKeysType
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(SearchLogosSearchKeysType)
-);
+> = openEnums.outboundSchema(SearchLogosSearchKeysType);
 
 /** @internal */
 export type SearchLogosRequest$Outbound = {
@@ -93,16 +90,14 @@ export type SearchLogosRequest$Outbound = {
 export const SearchLogosRequest$outboundSchema: z.ZodMiniType<
   SearchLogosRequest$Outbound,
   SearchLogosRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    searchKeys: z.string(),
-    searchKeysType: z.optional(SearchLogosSearchKeysType$outboundSchema),
-    fields: z.string(),
-    compositeAuto: z._default(z.boolean(), false),
-    compositeRadius: z.optional(z.int()),
-    scale: z.optional(z.string()),
-  })
-);
+> = z.object({
+  searchKeys: z.string(),
+  searchKeysType: z.optional(SearchLogosSearchKeysType$outboundSchema),
+  fields: z.string(),
+  compositeAuto: z._default(z.boolean(), false),
+  compositeRadius: z.optional(z.int()),
+  scale: z.optional(z.string()),
+});
 
 export function searchLogosRequestToJSON(
   searchLogosRequest: SearchLogosRequest,

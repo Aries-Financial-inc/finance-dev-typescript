@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -42,18 +42,16 @@ export type QuotesResponse = {
 export const QuotesResponseS$inboundSchema: z.ZodMiniType<
   QuotesResponseS,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(QuotesResponseS));
+> = openEnums.inboundSchema(QuotesResponseS);
 
 /** @internal */
 export const QuotesResponse$inboundSchema: z.ZodMiniType<
   QuotesResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    d: types.optional(z.array(QuoteData$inboundSchema)),
-    s: types.optional(QuotesResponseS$inboundSchema),
-  })
-);
+> = z.object({
+  d: types.optional(z.array(QuoteData$inboundSchema)),
+  s: types.optional(QuotesResponseS$inboundSchema),
+});
 
 export function quotesResponseFromJSON(
   jsonString: string,

@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -57,20 +57,18 @@ export type StockScreenerResponse = {
 export const StockScreenerResponseData$inboundSchema: z.ZodMiniType<
   StockScreenerResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      number_value: z.optional(z.nullable(types.number())),
-      tag: types.optional(types.string()),
-      text_value: z.optional(z.nullable(types.string())),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "number_value": "numberValue",
-        "text_value": "textValue",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    number_value: z.optional(z.nullable(types.number())),
+    tag: types.optional(types.string()),
+    text_value: z.optional(z.nullable(types.string())),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "number_value": "numberValue",
+      "text_value": "textValue",
+    });
+  }),
 );
 
 export function stockScreenerResponseDataFromJSON(
@@ -87,36 +85,34 @@ export function stockScreenerResponseDataFromJSON(
 export const StockScreenerResponseSecurity$inboundSchema: z.ZodMiniType<
   StockScreenerResponseSecurity,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      code: z.optional(z.nullable(types.string())),
-      company_id: z.optional(z.nullable(types.string())),
-      composite_figi: z.optional(z.nullable(types.string())),
-      composite_ticker: z.optional(z.nullable(types.string())),
-      currency: z.optional(z.nullable(types.string())),
-      exchange: z.optional(z.nullable(types.string())),
-      exchange_mic: z.optional(z.nullable(types.string())),
-      figi: z.optional(z.nullable(types.string())),
-      id: types.optional(types.string()),
-      name: z.optional(z.nullable(types.string())),
-      primary_listing: z.optional(z.nullable(types.boolean())),
-      share_class_figi: z.optional(z.nullable(types.string())),
-      stock_exchange_id: z.optional(z.nullable(types.string())),
-      ticker: z.optional(z.nullable(types.string())),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "company_id": "companyId",
-        "composite_figi": "compositeFigi",
-        "composite_ticker": "compositeTicker",
-        "exchange_mic": "exchangeMic",
-        "primary_listing": "primaryListing",
-        "share_class_figi": "shareClassFigi",
-        "stock_exchange_id": "stockExchangeId",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    code: z.optional(z.nullable(types.string())),
+    company_id: z.optional(z.nullable(types.string())),
+    composite_figi: z.optional(z.nullable(types.string())),
+    composite_ticker: z.optional(z.nullable(types.string())),
+    currency: z.optional(z.nullable(types.string())),
+    exchange: z.optional(z.nullable(types.string())),
+    exchange_mic: z.optional(z.nullable(types.string())),
+    figi: z.optional(z.nullable(types.string())),
+    id: types.optional(types.string()),
+    name: z.optional(z.nullable(types.string())),
+    primary_listing: z.optional(z.nullable(types.boolean())),
+    share_class_figi: z.optional(z.nullable(types.string())),
+    stock_exchange_id: z.optional(z.nullable(types.string())),
+    ticker: z.optional(z.nullable(types.string())),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "company_id": "companyId",
+      "composite_figi": "compositeFigi",
+      "composite_ticker": "compositeTicker",
+      "exchange_mic": "exchangeMic",
+      "primary_listing": "primaryListing",
+      "share_class_figi": "shareClassFigi",
+      "stock_exchange_id": "stockExchangeId",
+    });
+  }),
 );
 
 export function stockScreenerResponseSecurityFromJSON(
@@ -133,16 +129,14 @@ export function stockScreenerResponseSecurityFromJSON(
 export const StockScreenerResponse$inboundSchema: z.ZodMiniType<
   StockScreenerResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => StockScreenerResponseData$inboundSchema)),
-    ),
-    security: types.optional(
-      z.lazy(() => StockScreenerResponseSecurity$inboundSchema),
-    ),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => StockScreenerResponseData$inboundSchema)),
+  ),
+  security: types.optional(
+    z.lazy(() => StockScreenerResponseSecurity$inboundSchema),
+  ),
+});
 
 export function stockScreenerResponseFromJSON(
   jsonString: string,

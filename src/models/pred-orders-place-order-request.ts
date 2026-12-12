@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -99,30 +98,24 @@ export type PredOrdersPlaceOrderRequest = {
 
 /** @internal */
 export const OrderType$outboundSchema: z.ZodMiniType<string, OrderType> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(OrderType));
+  openEnums.outboundSchema(OrderType);
 
 /** @internal */
 export const PredOrdersPlaceOrderRequestOutcome$outboundSchema: z.ZodMiniType<
   string,
   PredOrdersPlaceOrderRequestOutcome
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(PredOrdersPlaceOrderRequestOutcome)
-);
+> = openEnums.outboundSchema(PredOrdersPlaceOrderRequestOutcome);
 
 /** @internal */
 export const PredOrdersPlaceOrderRequestSide$outboundSchema: z.ZodMiniType<
   string,
   PredOrdersPlaceOrderRequestSide
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(PredOrdersPlaceOrderRequestSide)
-);
+> = openEnums.outboundSchema(PredOrdersPlaceOrderRequestSide);
 
 /** @internal */
 export const PredOrdersPlaceOrderRequestTimeInForce$outboundSchema:
-  z.ZodMiniType<string, PredOrdersPlaceOrderRequestTimeInForce> =
-    /* @__PURE__ */ lazySchema$(() =>
-      openEnums.outboundSchema(PredOrdersPlaceOrderRequestTimeInForce)
-    );
+  z.ZodMiniType<string, PredOrdersPlaceOrderRequestTimeInForce> = openEnums
+    .outboundSchema(PredOrdersPlaceOrderRequestTimeInForce);
 
 /** @internal */
 export type PredOrdersPlaceOrderRequest$Outbound = {
@@ -143,21 +136,19 @@ export type PredOrdersPlaceOrderRequest$Outbound = {
 export const PredOrdersPlaceOrderRequest$outboundSchema: z.ZodMiniType<
   PredOrdersPlaceOrderRequest$Outbound,
   PredOrdersPlaceOrderRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    accountId: z.string(),
-    clientOrderRef: z.optional(z.string()),
-    expireTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-    orderType: OrderType$outboundSchema,
-    outcome: PredOrdersPlaceOrderRequestOutcome$outboundSchema,
-    price: z.optional(z.string()),
-    quantity: z.string(),
-    side: PredOrdersPlaceOrderRequestSide$outboundSchema,
-    stopPx: z.optional(z.string()),
-    symbol: z.string(),
-    timeInForce: PredOrdersPlaceOrderRequestTimeInForce$outboundSchema,
-  })
-);
+> = z.object({
+  accountId: z.string(),
+  clientOrderRef: z.optional(z.string()),
+  expireTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+  orderType: OrderType$outboundSchema,
+  outcome: PredOrdersPlaceOrderRequestOutcome$outboundSchema,
+  price: z.optional(z.string()),
+  quantity: z.string(),
+  side: PredOrdersPlaceOrderRequestSide$outboundSchema,
+  stopPx: z.optional(z.string()),
+  symbol: z.string(),
+  timeInForce: PredOrdersPlaceOrderRequestTimeInForce$outboundSchema,
+});
 
 export function predOrdersPlaceOrderRequestToJSON(
   predOrdersPlaceOrderRequest: PredOrdersPlaceOrderRequest,

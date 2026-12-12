@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -48,12 +48,10 @@ export type EtfCountryAllocationResponse = {
 export const CountryExposure$inboundSchema: z.ZodMiniType<
   CountryExposure,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    country: types.optional(types.string()),
-    exposure: types.optional(types.number()),
-  })
-);
+> = z.object({
+  country: types.optional(types.string()),
+  exposure: types.optional(types.number()),
+});
 
 export function countryExposureFromJSON(
   jsonString: string,
@@ -69,14 +67,12 @@ export function countryExposureFromJSON(
 export const EtfCountryAllocationResponseData$inboundSchema: z.ZodMiniType<
   EtfCountryAllocationResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    countryExposure: types.optional(
-      z.array(z.lazy(() => CountryExposure$inboundSchema)),
-    ),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  countryExposure: types.optional(
+    z.array(z.lazy(() => CountryExposure$inboundSchema)),
+  ),
+  symbol: types.optional(types.string()),
+});
 
 export function etfCountryAllocationResponseDataFromJSON(
   jsonString: string,
@@ -92,13 +88,11 @@ export function etfCountryAllocationResponseDataFromJSON(
 export const EtfCountryAllocationResponse$inboundSchema: z.ZodMiniType<
   EtfCountryAllocationResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.lazy(() => EtfCountryAllocationResponseData$inboundSchema),
-    ),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.lazy(() => EtfCountryAllocationResponseData$inboundSchema),
+  ),
+});
 
 export function etfCountryAllocationResponseFromJSON(
   jsonString: string,

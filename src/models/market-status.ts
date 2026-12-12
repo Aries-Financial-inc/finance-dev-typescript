@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -37,15 +37,13 @@ export type MarketStatus = {
 
 /** @internal */
 export const MarketStatus$inboundSchema: z.ZodMiniType<MarketStatus, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      exchange: types.optional(types.string()),
-      isOpen: types.optional(types.boolean()),
-      session: types.optional(types.string()),
-      timestamp: types.optional(types.number()),
-      timezone: types.optional(types.string()),
-    })
-  );
+  z.object({
+    exchange: types.optional(types.string()),
+    isOpen: types.optional(types.boolean()),
+    session: types.optional(types.string()),
+    timestamp: types.optional(types.number()),
+    timezone: types.optional(types.string()),
+  });
 
 export function marketStatusFromJSON(
   jsonString: string,

@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -300,65 +300,63 @@ export type GetFinancialRatiosRequest$Outbound = {
 export const GetFinancialRatiosRequest$outboundSchema: z.ZodMiniType<
   GetFinancialRatiosRequest$Outbound,
   GetFinancialRatiosRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ticker: z.optional(z.string()),
-    tickersAnyOf: z.optional(z.string()),
-    tickerAfter: z.optional(z.string()),
-    tickerFrom: z.optional(z.string()),
-    tickerBefore: z.optional(z.string()),
-    tickerTo: z.optional(z.string()),
-    cik: z.optional(z.string()),
-    ciks: z.optional(z.string()),
-    cikAfter: z.optional(z.string()),
-    cikFrom: z.optional(z.string()),
-    cikBefore: z.optional(z.string()),
-    cikTo: z.optional(z.string()),
-    price: z.optional(z.number()),
-    priceAbove: z.optional(z.number()),
-    priceMin: z.optional(z.number()),
-    priceBelow: z.optional(z.number()),
-    priceMax: z.optional(z.number()),
-    averageVolume: z.optional(z.number()),
-    averageVolumeAbove: z.optional(z.number()),
-    averageVolumeMin: z.optional(z.number()),
-    averageVolumeBelow: z.optional(z.number()),
-    averageVolumeMax: z.optional(z.number()),
-    marketCap: z.optional(z.number()),
-    marketCapAbove: z.optional(z.number()),
-    marketCapMin: z.optional(z.number()),
-    marketCapBelow: z.optional(z.number()),
-    marketCapMax: z.optional(z.number()),
-    eps: z.optional(z.number()),
-    epsAbove: z.optional(z.number()),
-    epsMin: z.optional(z.number()),
-    epsBelow: z.optional(z.number()),
-    epsMax: z.optional(z.number()),
-    peRatio: z.optional(z.number()),
-    peRatioAbove: z.optional(z.number()),
-    peRatioMin: z.optional(z.number()),
-    peRatioBelow: z.optional(z.number()),
-    peRatioMax: z.optional(z.number()),
-    pbRatio: z.optional(z.number()),
-    pbRatioAbove: z.optional(z.number()),
-    pbRatioMin: z.optional(z.number()),
-    pbRatioBelow: z.optional(z.number()),
-    pbRatioMax: z.optional(z.number()),
-    psRatio: z.optional(z.number()),
-    psRatioAbove: z.optional(z.number()),
-    psRatioMin: z.optional(z.number()),
-    psRatioBelow: z.optional(z.number()),
-    psRatioMax: z.optional(z.number()),
-    pcfRatio: z.optional(z.number()),
-    pcfRatioAbove: z.optional(z.number()),
-    pcfRatioMin: z.optional(z.number()),
-    pcfRatioBelow: z.optional(z.number()),
-    pcfRatioMax: z.optional(z.number()),
-    limit: z.optional(z.int()),
-    sort: z.optional(z.string()),
-    next: z.optional(z.string()),
-  })
-);
+> = z.object({
+  ticker: z.optional(z.string()),
+  tickersAnyOf: z.optional(z.string()),
+  tickerAfter: z.optional(z.string()),
+  tickerFrom: z.optional(z.string()),
+  tickerBefore: z.optional(z.string()),
+  tickerTo: z.optional(z.string()),
+  cik: z.optional(z.string()),
+  ciks: z.optional(z.string()),
+  cikAfter: z.optional(z.string()),
+  cikFrom: z.optional(z.string()),
+  cikBefore: z.optional(z.string()),
+  cikTo: z.optional(z.string()),
+  price: z.optional(z.number()),
+  priceAbove: z.optional(z.number()),
+  priceMin: z.optional(z.number()),
+  priceBelow: z.optional(z.number()),
+  priceMax: z.optional(z.number()),
+  averageVolume: z.optional(z.number()),
+  averageVolumeAbove: z.optional(z.number()),
+  averageVolumeMin: z.optional(z.number()),
+  averageVolumeBelow: z.optional(z.number()),
+  averageVolumeMax: z.optional(z.number()),
+  marketCap: z.optional(z.number()),
+  marketCapAbove: z.optional(z.number()),
+  marketCapMin: z.optional(z.number()),
+  marketCapBelow: z.optional(z.number()),
+  marketCapMax: z.optional(z.number()),
+  eps: z.optional(z.number()),
+  epsAbove: z.optional(z.number()),
+  epsMin: z.optional(z.number()),
+  epsBelow: z.optional(z.number()),
+  epsMax: z.optional(z.number()),
+  peRatio: z.optional(z.number()),
+  peRatioAbove: z.optional(z.number()),
+  peRatioMin: z.optional(z.number()),
+  peRatioBelow: z.optional(z.number()),
+  peRatioMax: z.optional(z.number()),
+  pbRatio: z.optional(z.number()),
+  pbRatioAbove: z.optional(z.number()),
+  pbRatioMin: z.optional(z.number()),
+  pbRatioBelow: z.optional(z.number()),
+  pbRatioMax: z.optional(z.number()),
+  psRatio: z.optional(z.number()),
+  psRatioAbove: z.optional(z.number()),
+  psRatioMin: z.optional(z.number()),
+  psRatioBelow: z.optional(z.number()),
+  psRatioMax: z.optional(z.number()),
+  pcfRatio: z.optional(z.number()),
+  pcfRatioAbove: z.optional(z.number()),
+  pcfRatioMin: z.optional(z.number()),
+  pcfRatioBelow: z.optional(z.number()),
+  pcfRatioMax: z.optional(z.number()),
+  limit: z.optional(z.int()),
+  sort: z.optional(z.string()),
+  next: z.optional(z.string()),
+});
 
 export function getFinancialRatiosRequestToJSON(
   getFinancialRatiosRequest: GetFinancialRatiosRequest,
@@ -372,17 +370,15 @@ export function getFinancialRatiosRequestToJSON(
 export const GetFinancialRatiosResponse$inboundSchema: z.ZodMiniType<
   GetFinancialRatiosResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      Result: models.FinancialRatiosResponse$inboundSchema,
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "Result": "result",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    Result: models.FinancialRatiosResponse$inboundSchema,
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  }),
 );
 
 export function getFinancialRatiosResponseFromJSON(

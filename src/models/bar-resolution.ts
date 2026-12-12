@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -30,4 +29,4 @@ export type BarResolution = OpenEnum<typeof BarResolution>;
 export const BarResolution$outboundSchema: z.ZodMiniType<
   string,
   BarResolution
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(BarResolution));
+> = openEnums.outboundSchema(BarResolution);

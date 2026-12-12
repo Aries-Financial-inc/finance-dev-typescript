@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetIndexBarsRequest = {
@@ -52,19 +51,17 @@ export type GetIndexBarsRequest$Outbound = {
 export const GetIndexBarsRequest$outboundSchema: z.ZodMiniType<
   GetIndexBarsRequest$Outbound,
   GetIndexBarsRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    identifier: z.string(),
-    identifierType: z._default(
-      models.IndicesIdentifierType$outboundSchema,
-      "Symbol",
-    ),
-    startTime: z.string(),
-    endTime: z.string(),
-    precision: z.optional(models.BarPrecision$outboundSchema),
-    period: z.optional(z.int()),
-  })
-);
+> = z.object({
+  identifier: z.string(),
+  identifierType: z._default(
+    models.IndicesIdentifierType$outboundSchema,
+    "Symbol",
+  ),
+  startTime: z.string(),
+  endTime: z.string(),
+  precision: z.optional(models.BarPrecision$outboundSchema),
+  period: z.optional(z.int()),
+});
 
 export function getIndexBarsRequestToJSON(
   getIndexBarsRequest: GetIndexBarsRequest,

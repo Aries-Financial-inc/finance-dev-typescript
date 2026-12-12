@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -44,13 +44,11 @@ export type ListPredictionMassCancelsRequest$Outbound = {
 export const ListPredictionMassCancelsRequest$outboundSchema: z.ZodMiniType<
   ListPredictionMassCancelsRequest$Outbound,
   ListPredictionMassCancelsRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    accountId: z.string(),
-    limit: z._default(z.int(), 50),
-    cursor: z.optional(z.string()),
-  })
-);
+> = z.object({
+  accountId: z.string(),
+  limit: z._default(z.int(), 50),
+  cursor: z.optional(z.string()),
+});
 
 export function listPredictionMassCancelsRequestToJSON(
   listPredictionMassCancelsRequest: ListPredictionMassCancelsRequest,
@@ -66,12 +64,10 @@ export function listPredictionMassCancelsRequestToJSON(
 export const ListPredictionMassCancelsResponse$inboundSchema: z.ZodMiniType<
   ListPredictionMassCancelsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(models.PredOrdersMassCancelPage$inboundSchema),
-    success: types.boolean(),
-  })
-);
+> = z.object({
+  data: types.optional(models.PredOrdersMassCancelPage$inboundSchema),
+  success: types.boolean(),
+});
 
 export function listPredictionMassCancelsResponseFromJSON(
   jsonString: string,

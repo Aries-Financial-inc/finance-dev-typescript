@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -95,30 +95,26 @@ export type AccountPosition = {
 export const AccountPositionSecurityType$inboundSchema: z.ZodMiniType<
   AccountPositionSecurityType,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(AccountPositionSecurityType)
-);
+> = openEnums.inboundSchema(AccountPositionSecurityType);
 
 /** @internal */
 export const AccountPosition$inboundSchema: z.ZodMiniType<
   AccountPosition,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    accountId: types.optional(types.string()),
-    averagePrice: types.optional(types.string()),
-    costBasis: types.optional(types.string()),
-    createdAt: types.optional(types.date()),
-    marketValue: types.optional(types.string()),
-    price: types.optional(types.string()),
-    quantity: types.optional(types.string()),
-    securityType: types.optional(AccountPositionSecurityType$inboundSchema),
-    symbol: types.optional(types.string()),
-    todayPl: types.optional(types.string()),
-    todayRealizedPnL: types.optional(types.string()),
-    unrealizedPl: types.optional(types.string()),
-  })
-);
+> = z.object({
+  accountId: types.optional(types.string()),
+  averagePrice: types.optional(types.string()),
+  costBasis: types.optional(types.string()),
+  createdAt: types.optional(types.date()),
+  marketValue: types.optional(types.string()),
+  price: types.optional(types.string()),
+  quantity: types.optional(types.string()),
+  securityType: types.optional(AccountPositionSecurityType$inboundSchema),
+  symbol: types.optional(types.string()),
+  todayPl: types.optional(types.string()),
+  todayRealizedPnL: types.optional(types.string()),
+  unrealizedPl: types.optional(types.string()),
+});
 
 export function accountPositionFromJSON(
   jsonString: string,

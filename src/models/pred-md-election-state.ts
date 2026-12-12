@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -35,16 +35,14 @@ export type PredMdElectionState = {
 export const PredMdElectionState$inboundSchema: z.ZodMiniType<
   PredMdElectionState,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    code: types.string(),
-    governor: z.array(PredMdElectionRace$inboundSchema),
-    house: z.array(PredMdElectionRace$inboundSchema),
-    houseSeats: types.number(),
-    name: types.string(),
-    senate: z.array(PredMdElectionRace$inboundSchema),
-  })
-);
+> = z.object({
+  code: types.string(),
+  governor: z.array(PredMdElectionRace$inboundSchema),
+  house: z.array(PredMdElectionRace$inboundSchema),
+  houseSeats: types.number(),
+  name: types.string(),
+  senate: z.array(PredMdElectionRace$inboundSchema),
+});
 
 export function predMdElectionStateFromJSON(
   jsonString: string,

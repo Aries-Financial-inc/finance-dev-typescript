@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -110,30 +110,28 @@ export type UsaSpendingResponse = {
 export const UsaSpendingResponseData$inboundSchema: z.ZodMiniType<
   UsaSpendingResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    actionDate: types.optional(types.string()),
-    awardDescription: types.optional(types.string()),
-    awardingAgencyName: types.optional(types.string()),
-    awardingOfficeName: types.optional(types.string()),
-    awardingSubAgencyName: types.optional(types.string()),
-    country: types.optional(types.string()),
-    naicsCode: types.optional(types.string()),
-    performanceCity: types.optional(types.string()),
-    performanceCongressionalDistrict: types.optional(types.string()),
-    performanceCountry: types.optional(types.string()),
-    performanceCounty: types.optional(types.string()),
-    performanceEndDate: types.optional(types.string()),
-    performanceStartDate: types.optional(types.string()),
-    performanceState: types.optional(types.string()),
-    performanceZipCode: types.optional(types.string()),
-    permalink: types.optional(types.string()),
-    recipientName: types.optional(types.string()),
-    recipientParentName: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-    totalValue: types.optional(types.number()),
-  })
-);
+> = z.object({
+  actionDate: types.optional(types.string()),
+  awardDescription: types.optional(types.string()),
+  awardingAgencyName: types.optional(types.string()),
+  awardingOfficeName: types.optional(types.string()),
+  awardingSubAgencyName: types.optional(types.string()),
+  country: types.optional(types.string()),
+  naicsCode: types.optional(types.string()),
+  performanceCity: types.optional(types.string()),
+  performanceCongressionalDistrict: types.optional(types.string()),
+  performanceCountry: types.optional(types.string()),
+  performanceCounty: types.optional(types.string()),
+  performanceEndDate: types.optional(types.string()),
+  performanceStartDate: types.optional(types.string()),
+  performanceState: types.optional(types.string()),
+  performanceZipCode: types.optional(types.string()),
+  permalink: types.optional(types.string()),
+  recipientName: types.optional(types.string()),
+  recipientParentName: types.optional(types.string()),
+  symbol: types.optional(types.string()),
+  totalValue: types.optional(types.number()),
+});
 
 export function usaSpendingResponseDataFromJSON(
   jsonString: string,
@@ -149,14 +147,12 @@ export function usaSpendingResponseDataFromJSON(
 export const UsaSpendingResponse$inboundSchema: z.ZodMiniType<
   UsaSpendingResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => UsaSpendingResponseData$inboundSchema)),
-    ),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => UsaSpendingResponseData$inboundSchema)),
+  ),
+  symbol: types.optional(types.string()),
+});
 
 export function usaSpendingResponseFromJSON(
   jsonString: string,

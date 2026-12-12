@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -155,44 +155,42 @@ export type IncomeStatement = {
 export const IncomeStatement$inboundSchema: z.ZodMiniType<
   IncomeStatement,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    basicEarningsPerShare: types.optional(types.number()),
-    basicSharesOutstanding: types.optional(types.number()),
-    cik: types.optional(types.string()),
-    consolidatedNetIncomeLoss: types.optional(types.number()),
-    costOfRevenue: types.optional(types.number()),
-    depreciationDepletionAmortization: types.optional(types.number()),
-    dilutedEarningsPerShare: types.optional(types.number()),
-    dilutedSharesOutstanding: types.optional(types.number()),
-    discontinuedOperations: types.optional(types.number()),
-    ebitda: types.optional(types.number()),
-    equityInAffiliates: types.optional(types.number()),
-    extraordinaryItems: types.optional(types.number()),
-    filingDate: types.optional(types.string()),
-    fiscalQuarter: types.optional(types.number()),
-    fiscalYear: types.optional(types.number()),
-    grossProfit: types.optional(types.number()),
-    incomeBeforeIncomeTaxes: types.optional(types.number()),
-    incomeTaxes: types.optional(types.number()),
-    interestExpense: types.optional(types.number()),
-    interestIncome: types.optional(types.number()),
-    netIncomeLossAttributableCommonShareholders: types.optional(types.number()),
-    noncontrollingInterest: types.optional(types.number()),
-    operatingIncome: types.optional(types.number()),
-    otherIncomeExpense: types.optional(types.number()),
-    otherOperatingExpenses: types.optional(types.number()),
-    periodEnd: types.optional(types.string()),
-    preferredStockDividendsDeclared: types.optional(types.number()),
-    researchDevelopment: types.optional(types.number()),
-    revenue: types.optional(types.number()),
-    sellingGeneralAdministrative: types.optional(types.number()),
-    tickers: types.optional(z.array(types.string())),
-    timeframe: types.optional(types.string()),
-    totalOperatingExpenses: types.optional(types.number()),
-    totalOtherIncomeExpense: types.optional(types.number()),
-  })
-);
+> = z.object({
+  basicEarningsPerShare: types.optional(types.number()),
+  basicSharesOutstanding: types.optional(types.number()),
+  cik: types.optional(types.string()),
+  consolidatedNetIncomeLoss: types.optional(types.number()),
+  costOfRevenue: types.optional(types.number()),
+  depreciationDepletionAmortization: types.optional(types.number()),
+  dilutedEarningsPerShare: types.optional(types.number()),
+  dilutedSharesOutstanding: types.optional(types.number()),
+  discontinuedOperations: types.optional(types.number()),
+  ebitda: types.optional(types.number()),
+  equityInAffiliates: types.optional(types.number()),
+  extraordinaryItems: types.optional(types.number()),
+  filingDate: types.optional(types.string()),
+  fiscalQuarter: types.optional(types.number()),
+  fiscalYear: types.optional(types.number()),
+  grossProfit: types.optional(types.number()),
+  incomeBeforeIncomeTaxes: types.optional(types.number()),
+  incomeTaxes: types.optional(types.number()),
+  interestExpense: types.optional(types.number()),
+  interestIncome: types.optional(types.number()),
+  netIncomeLossAttributableCommonShareholders: types.optional(types.number()),
+  noncontrollingInterest: types.optional(types.number()),
+  operatingIncome: types.optional(types.number()),
+  otherIncomeExpense: types.optional(types.number()),
+  otherOperatingExpenses: types.optional(types.number()),
+  periodEnd: types.optional(types.string()),
+  preferredStockDividendsDeclared: types.optional(types.number()),
+  researchDevelopment: types.optional(types.number()),
+  revenue: types.optional(types.number()),
+  sellingGeneralAdministrative: types.optional(types.number()),
+  tickers: types.optional(z.array(types.string())),
+  timeframe: types.optional(types.string()),
+  totalOperatingExpenses: types.optional(types.number()),
+  totalOtherIncomeExpense: types.optional(types.number()),
+});
 
 export function incomeStatementFromJSON(
   jsonString: string,

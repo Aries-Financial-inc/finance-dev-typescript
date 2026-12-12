@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -31,13 +31,11 @@ export type IndexGroupsResponse = {
 };
 
 /** @internal */
-export const IndexGroup$inboundSchema: z.ZodMiniType<IndexGroup, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      description: types.optional(types.string()),
-      name: types.optional(types.string()),
-    })
-  );
+export const IndexGroup$inboundSchema: z.ZodMiniType<IndexGroup, unknown> = z
+  .object({
+    description: types.optional(types.string()),
+    name: types.optional(types.string()),
+  });
 
 export function indexGroupFromJSON(
   jsonString: string,
@@ -53,13 +51,9 @@ export function indexGroupFromJSON(
 export const IndexGroupsResponse$inboundSchema: z.ZodMiniType<
   IndexGroupsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    indexGroups: types.optional(
-      z.array(z.lazy(() => IndexGroup$inboundSchema)),
-    ),
-  })
-);
+> = z.object({
+  indexGroups: types.optional(z.array(z.lazy(() => IndexGroup$inboundSchema))),
+});
 
 export function indexGroupsResponseFromJSON(
   jsonString: string,

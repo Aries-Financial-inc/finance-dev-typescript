@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -125,52 +125,42 @@ export type TradeOrderLegV2 = {
 export const TradeOrderLegV2PositionEffect$inboundSchema: z.ZodMiniType<
   TradeOrderLegV2PositionEffect,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(TradeOrderLegV2PositionEffect)
-);
+> = openEnums.inboundSchema(TradeOrderLegV2PositionEffect);
 
 /** @internal */
 export const TradeOrderLegV2PutCall$inboundSchema: z.ZodMiniType<
   TradeOrderLegV2PutCall,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(TradeOrderLegV2PutCall)
-);
+> = openEnums.inboundSchema(TradeOrderLegV2PutCall);
 
 /** @internal */
 export const TradeOrderLegV2SecurityType$inboundSchema: z.ZodMiniType<
   TradeOrderLegV2SecurityType,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(TradeOrderLegV2SecurityType)
-);
+> = openEnums.inboundSchema(TradeOrderLegV2SecurityType);
 
 /** @internal */
 export const TradeOrderLegV2Side$inboundSchema: z.ZodMiniType<
   TradeOrderLegV2Side,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(TradeOrderLegV2Side)
-);
+> = openEnums.inboundSchema(TradeOrderLegV2Side);
 
 /** @internal */
 export const TradeOrderLegV2$inboundSchema: z.ZodMiniType<
   TradeOrderLegV2,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    avgPrice: types.optional(types.string()),
-    maturity: types.string(),
-    positionEffect: TradeOrderLegV2PositionEffect$inboundSchema,
-    putCall: TradeOrderLegV2PutCall$inboundSchema,
-    ratioQty: types.string(),
-    securityType: TradeOrderLegV2SecurityType$inboundSchema,
-    side: TradeOrderLegV2Side$inboundSchema,
-    strikePrice: types.string(),
-    symbol: types.string(),
-    tickerSymbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  avgPrice: types.optional(types.string()),
+  maturity: types.string(),
+  positionEffect: TradeOrderLegV2PositionEffect$inboundSchema,
+  putCall: TradeOrderLegV2PutCall$inboundSchema,
+  ratioQty: types.string(),
+  securityType: TradeOrderLegV2SecurityType$inboundSchema,
+  side: TradeOrderLegV2Side$inboundSchema,
+  strikePrice: types.string(),
+  symbol: types.string(),
+  tickerSymbol: types.optional(types.string()),
+});
 
 export function tradeOrderLegV2FromJSON(
   jsonString: string,

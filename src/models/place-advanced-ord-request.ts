@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { smartUnion } from "../types/smart-union.js";
@@ -53,9 +52,7 @@ export type PlaceAdvancedOrdRequest = {
 export const PlaceAdvancedOrdRequestType$outboundSchema: z.ZodMiniType<
   string,
   PlaceAdvancedOrdRequestType
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(PlaceAdvancedOrdRequestType)
-);
+> = openEnums.outboundSchema(PlaceAdvancedOrdRequestType);
 
 /** @internal */
 export type Payload$Outbound =
@@ -66,14 +63,12 @@ export type Payload$Outbound =
 
 /** @internal */
 export const Payload$outboundSchema: z.ZodMiniType<Payload$Outbound, Payload> =
-  /* @__PURE__ */ lazySchema$(() =>
-    smartUnion([
-      BracketPayload$outboundSchema,
-      OTOPayload$outboundSchema,
-      OTOCOPayload$outboundSchema,
-      OCOPayload$outboundSchema,
-    ])
-  );
+  smartUnion([
+    BracketPayload$outboundSchema,
+    OTOPayload$outboundSchema,
+    OTOCOPayload$outboundSchema,
+    OCOPayload$outboundSchema,
+  ]);
 
 export function payloadToJSON(payload: Payload): string {
   return JSON.stringify(Payload$outboundSchema.parse(payload));
@@ -93,17 +88,15 @@ export type PlaceAdvancedOrdRequest$Outbound = {
 export const PlaceAdvancedOrdRequest$outboundSchema: z.ZodMiniType<
   PlaceAdvancedOrdRequest$Outbound,
   PlaceAdvancedOrdRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    type: PlaceAdvancedOrdRequestType$outboundSchema,
-    payload: smartUnion([
-      BracketPayload$outboundSchema,
-      OTOPayload$outboundSchema,
-      OTOCOPayload$outboundSchema,
-      OCOPayload$outboundSchema,
-    ]),
-  })
-);
+> = z.object({
+  type: PlaceAdvancedOrdRequestType$outboundSchema,
+  payload: smartUnion([
+    BracketPayload$outboundSchema,
+    OTOPayload$outboundSchema,
+    OTOCOPayload$outboundSchema,
+    OCOPayload$outboundSchema,
+  ]),
+});
 
 export function placeAdvancedOrdRequestToJSON(
   placeAdvancedOrdRequest: PlaceAdvancedOrdRequest,

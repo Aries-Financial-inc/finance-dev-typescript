@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -90,25 +90,23 @@ export type LobbyingResponse = {
 export const LobbyingResponseData$inboundSchema: z.ZodMiniType<
   LobbyingResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    clientId: types.optional(types.string()),
-    country: types.optional(types.string()),
-    date: types.optional(types.string()),
-    description: types.optional(types.string()),
-    documentUrl: types.optional(types.string()),
-    expenses: types.optional(types.number()),
-    houseregistrantId: types.optional(types.string()),
-    income: types.optional(types.number()),
-    name: types.optional(types.string()),
-    period: types.optional(types.string()),
-    postedName: types.optional(types.string()),
-    registrantId: types.optional(types.string()),
-    senateId: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-    year: types.optional(types.number()),
-  })
-);
+> = z.object({
+  clientId: types.optional(types.string()),
+  country: types.optional(types.string()),
+  date: types.optional(types.string()),
+  description: types.optional(types.string()),
+  documentUrl: types.optional(types.string()),
+  expenses: types.optional(types.number()),
+  houseregistrantId: types.optional(types.string()),
+  income: types.optional(types.number()),
+  name: types.optional(types.string()),
+  period: types.optional(types.string()),
+  postedName: types.optional(types.string()),
+  registrantId: types.optional(types.string()),
+  senateId: types.optional(types.string()),
+  symbol: types.optional(types.string()),
+  year: types.optional(types.number()),
+});
 
 export function lobbyingResponseDataFromJSON(
   jsonString: string,
@@ -124,14 +122,12 @@ export function lobbyingResponseDataFromJSON(
 export const LobbyingResponse$inboundSchema: z.ZodMiniType<
   LobbyingResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => LobbyingResponseData$inboundSchema)),
-    ),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => LobbyingResponseData$inboundSchema)),
+  ),
+  symbol: types.optional(types.string()),
+});
 
 export function lobbyingResponseFromJSON(
   jsonString: string,

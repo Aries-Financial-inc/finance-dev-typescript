@@ -5,7 +5,6 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { smartUnion } from "../types/smart-union.js";
 
 export type UpdateWatchlistRequest3 = {
@@ -72,20 +71,18 @@ export type UpdateWatchlistRequest3$Outbound = {
 export const UpdateWatchlistRequest3$outboundSchema: z.ZodMiniType<
   UpdateWatchlistRequest3$Outbound,
   UpdateWatchlistRequest3
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      removeSymbols: z.array(z.string()),
-      addSymbols: z.optional(z.array(z.string())),
-      name: z.optional(z.string()),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        removeSymbols: "remove_symbols",
-        addSymbols: "add_symbols",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    removeSymbols: z.array(z.string()),
+    addSymbols: z.optional(z.array(z.string())),
+    name: z.optional(z.string()),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      removeSymbols: "remove_symbols",
+      addSymbols: "add_symbols",
+    });
+  }),
 );
 
 export function updateWatchlistRequest3ToJSON(
@@ -107,20 +104,18 @@ export type UpdateWatchlistRequest2$Outbound = {
 export const UpdateWatchlistRequest2$outboundSchema: z.ZodMiniType<
   UpdateWatchlistRequest2$Outbound,
   UpdateWatchlistRequest2
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      addSymbols: z.array(z.string()),
-      name: z.optional(z.string()),
-      removeSymbols: z.optional(z.array(z.string())),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        addSymbols: "add_symbols",
-        removeSymbols: "remove_symbols",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    addSymbols: z.array(z.string()),
+    name: z.optional(z.string()),
+    removeSymbols: z.optional(z.array(z.string())),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      addSymbols: "add_symbols",
+      removeSymbols: "remove_symbols",
+    });
+  }),
 );
 
 export function updateWatchlistRequest2ToJSON(
@@ -142,20 +137,18 @@ export type UpdateWatchlistRequest1$Outbound = {
 export const UpdateWatchlistRequest1$outboundSchema: z.ZodMiniType<
   UpdateWatchlistRequest1$Outbound,
   UpdateWatchlistRequest1
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      addSymbols: z.optional(z.array(z.string())),
-      name: z.string(),
-      removeSymbols: z.optional(z.array(z.string())),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        addSymbols: "add_symbols",
-        removeSymbols: "remove_symbols",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    addSymbols: z.optional(z.array(z.string())),
+    name: z.string(),
+    removeSymbols: z.optional(z.array(z.string())),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      addSymbols: "add_symbols",
+      removeSymbols: "remove_symbols",
+    });
+  }),
 );
 
 export function updateWatchlistRequest1ToJSON(
@@ -176,13 +169,11 @@ export type UpdateWatchlistRequestUnion$Outbound =
 export const UpdateWatchlistRequestUnion$outboundSchema: z.ZodMiniType<
   UpdateWatchlistRequestUnion$Outbound,
   UpdateWatchlistRequestUnion
-> = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([
-    z.lazy(() => UpdateWatchlistRequest1$outboundSchema),
-    z.lazy(() => UpdateWatchlistRequest2$outboundSchema),
-    z.lazy(() => UpdateWatchlistRequest3$outboundSchema),
-  ])
-);
+> = smartUnion([
+  z.lazy(() => UpdateWatchlistRequest1$outboundSchema),
+  z.lazy(() => UpdateWatchlistRequest2$outboundSchema),
+  z.lazy(() => UpdateWatchlistRequest3$outboundSchema),
+]);
 
 export function updateWatchlistRequestUnionToJSON(
   updateWatchlistRequestUnion: UpdateWatchlistRequestUnion,

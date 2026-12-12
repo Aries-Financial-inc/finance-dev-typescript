@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -89,15 +89,13 @@ export type AnalystInsightItem = {
 export const AnalystInsightItemSecurity$inboundSchema: z.ZodMiniType<
   AnalystInsightItemSecurity,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    cik: types.optional(types.string()),
-    exchange: types.optional(types.string()),
-    isin: types.optional(types.string()),
-    name: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  cik: types.optional(types.string()),
+  exchange: types.optional(types.string()),
+  isin: types.optional(types.string()),
+  name: types.optional(types.string()),
+  symbol: types.optional(types.string()),
+});
 
 export function analystInsightItemSecurityFromJSON(
   jsonString: string,
@@ -113,23 +111,21 @@ export function analystInsightItemSecurityFromJSON(
 export const AnalystInsightItem$inboundSchema: z.ZodMiniType<
   AnalystInsightItem,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    action: types.optional(types.string()),
-    analystInsights: types.optional(types.string()),
-    date: types.optional(types.string()),
-    firm: types.optional(types.string()),
-    firmId: types.optional(types.string()),
-    id: types.optional(types.string()),
-    pt: types.optional(types.string()),
-    rating: types.optional(types.string()),
-    ratingId: types.optional(types.string()),
-    security: types.optional(
-      z.lazy(() => AnalystInsightItemSecurity$inboundSchema),
-    ),
-    updated: types.optional(types.number()),
-  })
-);
+> = z.object({
+  action: types.optional(types.string()),
+  analystInsights: types.optional(types.string()),
+  date: types.optional(types.string()),
+  firm: types.optional(types.string()),
+  firmId: types.optional(types.string()),
+  id: types.optional(types.string()),
+  pt: types.optional(types.string()),
+  rating: types.optional(types.string()),
+  ratingId: types.optional(types.string()),
+  security: types.optional(
+    z.lazy(() => AnalystInsightItemSecurity$inboundSchema),
+  ),
+  updated: types.optional(types.number()),
+});
 
 export function analystInsightItemFromJSON(
   jsonString: string,

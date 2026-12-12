@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import {
@@ -104,19 +103,17 @@ export type OrdLeg = {
 export const OrdLegPositionEffect$outboundSchema: z.ZodMiniType<
   string,
   OrdLegPositionEffect
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(OrdLegPositionEffect)
-);
+> = openEnums.outboundSchema(OrdLegPositionEffect);
 
 /** @internal */
 export const OrdLegPutCall$outboundSchema: z.ZodMiniType<
   string,
   OrdLegPutCall
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(OrdLegPutCall));
+> = openEnums.outboundSchema(OrdLegPutCall);
 
 /** @internal */
 export const OrdLegSide$outboundSchema: z.ZodMiniType<string, OrdLegSide> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(OrdLegSide));
+  openEnums.outboundSchema(OrdLegSide);
 
 /** @internal */
 export type OrdLeg$Outbound = {
@@ -132,23 +129,23 @@ export type OrdLeg$Outbound = {
 };
 
 /** @internal */
-export const OrdLeg$outboundSchema: z.ZodMiniType<OrdLeg$Outbound, OrdLeg> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      cfiCode: z.optional(z.string()),
-      maturity: z.optional(z.pipe(
+export const OrdLeg$outboundSchema: z.ZodMiniType<OrdLeg$Outbound, OrdLeg> = z
+  .object({
+    cfiCode: z.optional(z.string()),
+    maturity: z.optional(
+      z.pipe(
         z.date(),
         z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-      )),
-      positionEffect: OrdLegPositionEffect$outboundSchema,
-      putCall: z.optional(OrdLegPutCall$outboundSchema),
-      ratioQty: z.string(),
-      securityType: SecurityTypeEnum$outboundSchema,
-      side: OrdLegSide$outboundSchema,
-      strikePrice: z.optional(z.string()),
-      symbol: z.optional(z.string()),
-    })
-  );
+      ),
+    ),
+    positionEffect: OrdLegPositionEffect$outboundSchema,
+    putCall: z.optional(OrdLegPutCall$outboundSchema),
+    ratioQty: z.string(),
+    securityType: SecurityTypeEnum$outboundSchema,
+    side: OrdLegSide$outboundSchema,
+    strikePrice: z.optional(z.string()),
+    symbol: z.optional(z.string()),
+  });
 
 export function ordLegToJSON(ordLeg: OrdLeg): string {
   return JSON.stringify(OrdLeg$outboundSchema.parse(ordLeg));

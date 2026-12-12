@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -54,29 +54,25 @@ export type PredOrdersAppError = {
 export const PredOrdersAppErrorType$inboundSchema: z.ZodMiniType<
   PredOrdersAppErrorType,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(PredOrdersAppErrorType)
-);
+> = openEnums.inboundSchema(PredOrdersAppErrorType);
 
 /** @internal */
 export const PredOrdersAppError$inboundSchema: z.ZodMiniType<
   PredOrdersAppError,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      code: types.string(),
-      details: types.optional(z.record(z.string(), z.any())),
-      message: types.string(),
-      request_id: types.optional(types.string()),
-      type: PredOrdersAppErrorType$inboundSchema,
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "request_id": "requestId",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    code: types.string(),
+    details: types.optional(z.record(z.string(), z.any())),
+    message: types.string(),
+    request_id: types.optional(types.string()),
+    type: PredOrdersAppErrorType$inboundSchema,
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "request_id": "requestId",
+    });
+  }),
 );
 
 export function predOrdersAppErrorFromJSON(

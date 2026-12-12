@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -76,14 +76,12 @@ export type LogoSearchResponse = {
 export const LogoSearchResponseFiles$inboundSchema: z.ZodMiniType<
   LogoSearchResponseFiles,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    logoDark: types.optional(types.string()),
-    logoLight: types.optional(types.string()),
-    markDark: types.optional(types.string()),
-    markLight: types.optional(types.string()),
-  })
-);
+> = z.object({
+  logoDark: types.optional(types.string()),
+  logoLight: types.optional(types.string()),
+  markDark: types.optional(types.string()),
+  markLight: types.optional(types.string()),
+});
 
 export function logoSearchResponseFilesFromJSON(
   jsonString: string,
@@ -99,16 +97,14 @@ export function logoSearchResponseFilesFromJSON(
 export const LogoSearchResponseData$inboundSchema: z.ZodMiniType<
   LogoSearchResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    colors: types.optional(z.record(z.string(), z.any())),
-    createdAt: types.optional(types.string()),
-    files: types.optional(z.lazy(() => LogoSearchResponseFiles$inboundSchema)),
-    id: types.optional(types.string()),
-    searchKey: types.optional(types.string()),
-    updatedAt: types.optional(types.string()),
-  })
-);
+> = z.object({
+  colors: types.optional(z.record(z.string(), z.any())),
+  createdAt: types.optional(types.string()),
+  files: types.optional(z.lazy(() => LogoSearchResponseFiles$inboundSchema)),
+  id: types.optional(types.string()),
+  searchKey: types.optional(types.string()),
+  updatedAt: types.optional(types.string()),
+});
 
 export function logoSearchResponseDataFromJSON(
   jsonString: string,
@@ -124,14 +120,12 @@ export function logoSearchResponseDataFromJSON(
 export const LogoSearchResponse$inboundSchema: z.ZodMiniType<
   LogoSearchResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => LogoSearchResponseData$inboundSchema)),
-    ),
-    ok: types.optional(types.boolean()),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => LogoSearchResponseData$inboundSchema)),
+  ),
+  ok: types.optional(types.boolean()),
+});
 
 export function logoSearchResponseFromJSON(
   jsonString: string,

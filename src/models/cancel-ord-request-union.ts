@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { smartUnion } from "../types/smart-union.js";
@@ -156,9 +155,7 @@ export type CancelOrdRequestUnion = CancelOrdRequest1 | CancelOrdRequest2;
 export const CancelOrdRequestPutCall2$outboundSchema: z.ZodMiniType<
   string,
   CancelOrdRequestPutCall2
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(CancelOrdRequestPutCall2)
-);
+> = openEnums.outboundSchema(CancelOrdRequestPutCall2);
 
 /** @internal */
 export type CancelOrdRequest2$Outbound = {
@@ -177,22 +174,22 @@ export type CancelOrdRequest2$Outbound = {
 export const CancelOrdRequest2$outboundSchema: z.ZodMiniType<
   CancelOrdRequest2$Outbound,
   CancelOrdRequest2
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    accountId: z.optional(z.string()),
-    maturity: z.optional(z.pipe(
+> = z.object({
+  accountId: z.optional(z.string()),
+  maturity: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    origClOrdId: z.string(),
-    putCall: z.optional(CancelOrdRequestPutCall2$outboundSchema),
-    securityType: z.optional(SecurityTypeEnum$outboundSchema),
-    side: OrderSideEnum$outboundSchema,
-    strikePrice: z.optional(z.string()),
-    symbol: z.string(),
-    tradingAccountId: z.string(),
-  })
-);
+    ),
+  ),
+  origClOrdId: z.string(),
+  putCall: z.optional(CancelOrdRequestPutCall2$outboundSchema),
+  securityType: z.optional(SecurityTypeEnum$outboundSchema),
+  side: OrderSideEnum$outboundSchema,
+  strikePrice: z.optional(z.string()),
+  symbol: z.string(),
+  tradingAccountId: z.string(),
+});
 
 export function cancelOrdRequest2ToJSON(
   cancelOrdRequest2: CancelOrdRequest2,
@@ -206,9 +203,7 @@ export function cancelOrdRequest2ToJSON(
 export const CancelOrdRequestPutCall1$outboundSchema: z.ZodMiniType<
   string,
   CancelOrdRequestPutCall1
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(CancelOrdRequestPutCall1)
-);
+> = openEnums.outboundSchema(CancelOrdRequestPutCall1);
 
 /** @internal */
 export type CancelOrdRequest1$Outbound = {
@@ -227,22 +222,22 @@ export type CancelOrdRequest1$Outbound = {
 export const CancelOrdRequest1$outboundSchema: z.ZodMiniType<
   CancelOrdRequest1$Outbound,
   CancelOrdRequest1
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    accountId: z.string(),
-    maturity: z.optional(z.pipe(
+> = z.object({
+  accountId: z.string(),
+  maturity: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    origClOrdId: z.string(),
-    putCall: z.optional(CancelOrdRequestPutCall1$outboundSchema),
-    securityType: z.optional(SecurityTypeEnum$outboundSchema),
-    side: OrderSideEnum$outboundSchema,
-    strikePrice: z.optional(z.string()),
-    symbol: z.string(),
-    tradingAccountId: z.optional(z.string()),
-  })
-);
+    ),
+  ),
+  origClOrdId: z.string(),
+  putCall: z.optional(CancelOrdRequestPutCall1$outboundSchema),
+  securityType: z.optional(SecurityTypeEnum$outboundSchema),
+  side: OrderSideEnum$outboundSchema,
+  strikePrice: z.optional(z.string()),
+  symbol: z.string(),
+  tradingAccountId: z.optional(z.string()),
+});
 
 export function cancelOrdRequest1ToJSON(
   cancelOrdRequest1: CancelOrdRequest1,
@@ -261,12 +256,10 @@ export type CancelOrdRequestUnion$Outbound =
 export const CancelOrdRequestUnion$outboundSchema: z.ZodMiniType<
   CancelOrdRequestUnion$Outbound,
   CancelOrdRequestUnion
-> = /* @__PURE__ */ lazySchema$(() =>
-  smartUnion([
-    z.lazy(() => CancelOrdRequest1$outboundSchema),
-    z.lazy(() => CancelOrdRequest2$outboundSchema),
-  ])
-);
+> = smartUnion([
+  z.lazy(() => CancelOrdRequest1$outboundSchema),
+  z.lazy(() => CancelOrdRequest2$outboundSchema),
+]);
 
 export function cancelOrdRequestUnionToJSON(
   cancelOrdRequestUnion: CancelOrdRequestUnion,

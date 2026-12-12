@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -70,18 +70,16 @@ export type InflationExpectationsResponse = {
 export const InflationExpectationsResponseResult$inboundSchema: z.ZodMiniType<
   InflationExpectationsResponseResult,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    date: types.optional(types.string()),
-    forwardYears5To10: types.optional(types.number()),
-    market10Year: types.optional(types.number()),
-    market5Year: types.optional(types.number()),
-    model10Year: types.optional(types.number()),
-    model1Year: types.optional(types.number()),
-    model30Year: types.optional(types.number()),
-    model5Year: types.optional(types.number()),
-  })
-);
+> = z.object({
+  date: types.optional(types.string()),
+  forwardYears5To10: types.optional(types.number()),
+  market10Year: types.optional(types.number()),
+  market5Year: types.optional(types.number()),
+  model10Year: types.optional(types.number()),
+  model1Year: types.optional(types.number()),
+  model30Year: types.optional(types.number()),
+  model5Year: types.optional(types.number()),
+});
 
 export function inflationExpectationsResponseResultFromJSON(
   jsonString: string,
@@ -98,16 +96,14 @@ export function inflationExpectationsResponseResultFromJSON(
 export const InflationExpectationsResponse$inboundSchema: z.ZodMiniType<
   InflationExpectationsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    nextUrl: types.optional(types.string()),
-    requestId: types.optional(types.string()),
-    results: types.optional(
-      z.array(z.lazy(() => InflationExpectationsResponseResult$inboundSchema)),
-    ),
-    status: types.optional(types.string()),
-  })
-);
+> = z.object({
+  nextUrl: types.optional(types.string()),
+  requestId: types.optional(types.string()),
+  results: types.optional(
+    z.array(z.lazy(() => InflationExpectationsResponseResult$inboundSchema)),
+  ),
+  status: types.optional(types.string()),
+});
 
 export function inflationExpectationsResponseFromJSON(
   jsonString: string,

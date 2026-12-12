@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -95,29 +95,27 @@ export type EconomicsCalendarEvent = {
 export const EconomicsCalendarEvent$inboundSchema: z.ZodMiniType<
   EconomicsCalendarEvent,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    actual: types.optional(types.string()),
-    calendarID: types.optional(types.string()),
-    category: types.optional(types.string()),
-    country: types.optional(types.string()),
-    date: types.optional(types.date()),
-    event: types.optional(types.string()),
-    forecast: types.optional(types.string()),
-    importance: types.optional(types.number()),
-    lastUpdate: types.optional(types.string()),
-    previous: types.optional(types.string()),
-    reference: types.optional(types.string()),
-    referenceDate: types.optional(types.string()),
-    source: types.optional(types.string()),
-    sourceUrl: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-    teForecast: types.optional(types.string()),
-    ticker: types.optional(types.string()),
-    time: types.optional(types.string()),
-    unit: types.optional(types.string()),
-  })
-);
+> = z.object({
+  actual: types.optional(types.string()),
+  calendarID: types.optional(types.string()),
+  category: types.optional(types.string()),
+  country: types.optional(types.string()),
+  date: types.optional(types.date()),
+  event: types.optional(types.string()),
+  forecast: types.optional(types.string()),
+  importance: types.optional(types.number()),
+  lastUpdate: types.optional(types.string()),
+  previous: types.optional(types.string()),
+  reference: types.optional(types.string()),
+  referenceDate: types.optional(types.string()),
+  source: types.optional(types.string()),
+  sourceUrl: types.optional(types.string()),
+  symbol: types.optional(types.string()),
+  teForecast: types.optional(types.string()),
+  ticker: types.optional(types.string()),
+  time: types.optional(types.string()),
+  unit: types.optional(types.string()),
+});
 
 export function economicsCalendarEventFromJSON(
   jsonString: string,

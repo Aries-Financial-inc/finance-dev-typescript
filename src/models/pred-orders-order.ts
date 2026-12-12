@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -214,34 +214,32 @@ export type PredOrdersOrder = {
 
 /** @internal */
 export const Certainty$inboundSchema: z.ZodMiniType<Certainty, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Certainty));
+  openEnums.inboundSchema(Certainty);
 
 /** @internal */
 export const ResultOutcome$inboundSchema: z.ZodMiniType<
   ResultOutcome,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ResultOutcome));
+> = openEnums.inboundSchema(ResultOutcome);
 
 /** @internal */
 export const ContractState$inboundSchema: z.ZodMiniType<
   ContractState,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ContractState));
+> = openEnums.inboundSchema(ContractState);
 
 /** @internal */
-export const Contract$inboundSchema: z.ZodMiniType<Contract, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      description: types.string(),
-      eventDisplayName: types.string(),
-      eventId: types.string(),
-      question: types.string(),
-      resultOutcome: types.optional(ResultOutcome$inboundSchema),
-      settledAt: types.optional(types.date()),
-      settlementValue: types.optional(types.string()),
-      state: ContractState$inboundSchema,
-    })
-  );
+export const Contract$inboundSchema: z.ZodMiniType<Contract, unknown> = z
+  .object({
+    description: types.string(),
+    eventDisplayName: types.string(),
+    eventId: types.string(),
+    question: types.string(),
+    resultOutcome: types.optional(ResultOutcome$inboundSchema),
+    settledAt: types.optional(types.date()),
+    settlementValue: types.optional(types.string()),
+    state: ContractState$inboundSchema,
+  });
 
 export function contractFromJSON(
   jsonString: string,
@@ -257,62 +255,58 @@ export function contractFromJSON(
 export const PredOrdersOrderOutcome$inboundSchema: z.ZodMiniType<
   PredOrdersOrderOutcome,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(PredOrdersOrderOutcome)
-);
+> = openEnums.inboundSchema(PredOrdersOrderOutcome);
 
 /** @internal */
 export const PendingAction$inboundSchema: z.ZodMiniType<
   PendingAction,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PendingAction));
+> = openEnums.inboundSchema(PendingAction);
 
 /** @internal */
-export const State$inboundSchema: z.ZodMiniType<State, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(State));
+export const State$inboundSchema: z.ZodMiniType<State, unknown> = openEnums
+  .inboundSchema(State);
 
 /** @internal */
 export const PredOrdersOrder$inboundSchema: z.ZodMiniType<
   PredOrdersOrder,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    accountId: types.string(),
-    avgPx: types.string(),
-    certainty: types.optional(Certainty$inboundSchema),
-    certaintyReason: types.optional(types.string()),
-    clOrdId: types.optional(types.string()),
-    clientOrderRef: types.optional(types.string()),
-    closedAt: types.optional(types.date()),
-    contract: types.nullable(z.lazy(() => Contract$inboundSchema)),
-    createdAt: types.date(),
-    cumQty: types.string(),
-    expireTime: types.optional(types.date()),
-    firstAckAt: types.optional(types.date()),
-    leavesQty: types.string(),
-    orderId: types.string(),
-    orderType: types.string(),
-    outcome: PredOrdersOrderOutcome$inboundSchema,
-    pendingAction: types.optional(PendingAction$inboundSchema),
-    placedBy: types.optional(types.string()),
-    price: types.optional(types.string()),
-    quantity: types.string(),
-    rejectReason: types.optional(types.string()),
-    rejectText: types.optional(types.string()),
-    sentAt: types.optional(types.date()),
-    side: types.string(),
-    state: State$inboundSchema,
-    stopPx: types.optional(types.string()),
-    symbol: types.string(),
-    timeInForce: types.string(),
-    updatedAt: types.date(),
-    venueOrderId: types.optional(types.string()),
-    version: types.optional(types.number()),
-    workingOrderType: types.optional(types.string()),
-    workingPrice: types.optional(types.string()),
-    workingQuantity: types.string(),
-  })
-);
+> = z.object({
+  accountId: types.string(),
+  avgPx: types.string(),
+  certainty: types.optional(Certainty$inboundSchema),
+  certaintyReason: types.optional(types.string()),
+  clOrdId: types.optional(types.string()),
+  clientOrderRef: types.optional(types.string()),
+  closedAt: types.optional(types.date()),
+  contract: types.nullable(z.lazy(() => Contract$inboundSchema)),
+  createdAt: types.date(),
+  cumQty: types.string(),
+  expireTime: types.optional(types.date()),
+  firstAckAt: types.optional(types.date()),
+  leavesQty: types.string(),
+  orderId: types.string(),
+  orderType: types.string(),
+  outcome: PredOrdersOrderOutcome$inboundSchema,
+  pendingAction: types.optional(PendingAction$inboundSchema),
+  placedBy: types.optional(types.string()),
+  price: types.optional(types.string()),
+  quantity: types.string(),
+  rejectReason: types.optional(types.string()),
+  rejectText: types.optional(types.string()),
+  sentAt: types.optional(types.date()),
+  side: types.string(),
+  state: State$inboundSchema,
+  stopPx: types.optional(types.string()),
+  symbol: types.string(),
+  timeInForce: types.string(),
+  updatedAt: types.date(),
+  venueOrderId: types.optional(types.string()),
+  version: types.optional(types.number()),
+  workingOrderType: types.optional(types.string()),
+  workingPrice: types.optional(types.string()),
+  workingQuantity: types.string(),
+});
 
 export function predOrdersOrderFromJSON(
   jsonString: string,

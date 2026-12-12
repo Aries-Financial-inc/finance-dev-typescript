@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -67,22 +67,20 @@ export type FilingSimilarityRecord = {
 export const FilingSimilarityRecord$inboundSchema: z.ZodMiniType<
   FilingSimilarityRecord,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    acceptedDate: types.optional(types.string()),
-    accessNumber: types.optional(types.string()),
-    cik: types.optional(types.string()),
-    filedDate: types.optional(types.string()),
-    filingUrl: types.optional(types.string()),
-    form: types.optional(types.string()),
-    item1: types.optional(types.number()),
-    item1a: types.optional(types.number()),
-    item2: types.optional(types.number()),
-    item7: types.optional(types.number()),
-    item7a: types.optional(types.number()),
-    reportUrl: types.optional(types.string()),
-  })
-);
+> = z.object({
+  acceptedDate: types.optional(types.string()),
+  accessNumber: types.optional(types.string()),
+  cik: types.optional(types.string()),
+  filedDate: types.optional(types.string()),
+  filingUrl: types.optional(types.string()),
+  form: types.optional(types.string()),
+  item1: types.optional(types.number()),
+  item1a: types.optional(types.number()),
+  item2: types.optional(types.number()),
+  item7: types.optional(types.number()),
+  item7a: types.optional(types.number()),
+  reportUrl: types.optional(types.string()),
+});
 
 export function filingSimilarityRecordFromJSON(
   jsonString: string,

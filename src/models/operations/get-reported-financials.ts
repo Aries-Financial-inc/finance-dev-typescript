@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetReportedFinancialsRequest = {
@@ -48,22 +47,24 @@ export type GetReportedFinancialsRequest$Outbound = {
 export const GetReportedFinancialsRequest$outboundSchema: z.ZodMiniType<
   GetReportedFinancialsRequest$Outbound,
   GetReportedFinancialsRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    symbol: z.optional(z.string()),
-    cik: z.optional(z.string()),
-    accessNumber: z.optional(z.string()),
-    freq: z.optional(models.ReportingFrequency$outboundSchema),
-    from: z.optional(z.pipe(
+> = z.object({
+  symbol: z.optional(z.string()),
+  cik: z.optional(z.string()),
+  accessNumber: z.optional(z.string()),
+  freq: z.optional(models.ReportingFrequency$outboundSchema),
+  from: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    to: z.optional(z.pipe(
+    ),
+  ),
+  to: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-  })
-);
+    ),
+  ),
+});
 
 export function getReportedFinancialsRequestToJSON(
   getReportedFinancialsRequest: GetReportedFinancialsRequest,

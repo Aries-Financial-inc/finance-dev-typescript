@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -100,7 +100,7 @@ export type GetStockSplitsResponse = {
 export const AdjustmentType$outboundSchema: z.ZodMiniType<
   string,
   AdjustmentType
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(AdjustmentType));
+> = openEnums.outboundSchema(AdjustmentType);
 
 /** @internal */
 export type GetStockSplitsRequest$Outbound = {
@@ -126,41 +126,49 @@ export type GetStockSplitsRequest$Outbound = {
 export const GetStockSplitsRequest$outboundSchema: z.ZodMiniType<
   GetStockSplitsRequest$Outbound,
   GetStockSplitsRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ticker: z.optional(z.string()),
-    tickersAnyOf: z.optional(z.string()),
-    tickerFrom: z.optional(z.string()),
-    tickerAfter: z.optional(z.string()),
-    tickerTo: z.optional(z.string()),
-    tickerBefore: z.optional(z.string()),
-    executionDate: z.optional(z.pipe(
+> = z.object({
+  ticker: z.optional(z.string()),
+  tickersAnyOf: z.optional(z.string()),
+  tickerFrom: z.optional(z.string()),
+  tickerAfter: z.optional(z.string()),
+  tickerTo: z.optional(z.string()),
+  tickerBefore: z.optional(z.string()),
+  executionDate: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    executionDateFrom: z.optional(z.pipe(
+    ),
+  ),
+  executionDateFrom: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    executionDateAfter: z.optional(z.pipe(
+    ),
+  ),
+  executionDateAfter: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    executionDateTo: z.optional(z.pipe(
+    ),
+  ),
+  executionDateTo: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    executionDateBefore: z.optional(z.pipe(
+    ),
+  ),
+  executionDateBefore: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    adjustmentType: z.optional(AdjustmentType$outboundSchema),
-    adjustmentTypes: z.optional(z.string()),
-    limit: z.optional(z.int()),
-    sort: z.optional(z.string()),
-    next: z.optional(z.string()),
-  })
-);
+    ),
+  ),
+  adjustmentType: z.optional(AdjustmentType$outboundSchema),
+  adjustmentTypes: z.optional(z.string()),
+  limit: z.optional(z.int()),
+  sort: z.optional(z.string()),
+  next: z.optional(z.string()),
+});
 
 export function getStockSplitsRequestToJSON(
   getStockSplitsRequest: GetStockSplitsRequest,
@@ -174,17 +182,15 @@ export function getStockSplitsRequestToJSON(
 export const GetStockSplitsResponse$inboundSchema: z.ZodMiniType<
   GetStockSplitsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      Result: models.StockSplitsResponse$inboundSchema,
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "Result": "result",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    Result: models.StockSplitsResponse$inboundSchema,
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  }),
 );
 
 export function getStockSplitsResponseFromJSON(

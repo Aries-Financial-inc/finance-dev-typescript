@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -48,19 +48,17 @@ export type SecFiling = {
 };
 
 /** @internal */
-export const SecFiling$inboundSchema: z.ZodMiniType<SecFiling, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      acceptedDate: types.optional(types.string()),
-      accessNumber: types.optional(types.string()),
-      cik: types.optional(types.string()),
-      filedDate: types.optional(types.string()),
-      filingUrl: types.optional(types.string()),
-      form: types.optional(types.string()),
-      reportUrl: types.optional(types.string()),
-      symbol: types.optional(types.string()),
-    })
-  );
+export const SecFiling$inboundSchema: z.ZodMiniType<SecFiling, unknown> = z
+  .object({
+    acceptedDate: types.optional(types.string()),
+    accessNumber: types.optional(types.string()),
+    cik: types.optional(types.string()),
+    filedDate: types.optional(types.string()),
+    filingUrl: types.optional(types.string()),
+    form: types.optional(types.string()),
+    reportUrl: types.optional(types.string()),
+    symbol: types.optional(types.string()),
+  });
 
 export function secFilingFromJSON(
   jsonString: string,

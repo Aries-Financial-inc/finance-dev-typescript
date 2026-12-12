@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -139,20 +139,18 @@ export type LogoSyncResponse = {
 export const LogoSyncResponseFiles$inboundSchema: z.ZodMiniType<
   LogoSyncResponseFiles,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    logoDark: types.optional(types.string()),
-    logoLight: types.optional(types.string()),
-    logoVectorDark: types.optional(types.string()),
-    logoVectorLight: types.optional(types.string()),
-    markCompositeDark: types.optional(types.string()),
-    markCompositeLight: types.optional(types.string()),
-    markDark: types.optional(types.string()),
-    markLight: types.optional(types.string()),
-    markVectorDark: types.optional(types.string()),
-    markVectorLight: types.optional(types.string()),
-  })
-);
+> = z.object({
+  logoDark: types.optional(types.string()),
+  logoLight: types.optional(types.string()),
+  logoVectorDark: types.optional(types.string()),
+  logoVectorLight: types.optional(types.string()),
+  markCompositeDark: types.optional(types.string()),
+  markCompositeLight: types.optional(types.string()),
+  markDark: types.optional(types.string()),
+  markLight: types.optional(types.string()),
+  markVectorDark: types.optional(types.string()),
+  markVectorLight: types.optional(types.string()),
+});
 
 export function logoSyncResponseFilesFromJSON(
   jsonString: string,
@@ -168,16 +166,14 @@ export function logoSyncResponseFilesFromJSON(
 export const LogoSyncResponseSecurity$inboundSchema: z.ZodMiniType<
   LogoSyncResponseSecurity,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    cik: types.optional(types.string()),
-    cusip: types.optional(types.string()),
-    exchange: types.optional(types.string()),
-    isin: types.optional(types.string()),
-    name: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-  })
-);
+> = z.object({
+  cik: types.optional(types.string()),
+  cusip: types.optional(types.string()),
+  exchange: types.optional(types.string()),
+  isin: types.optional(types.string()),
+  name: types.optional(types.string()),
+  symbol: types.optional(types.string()),
+});
 
 export function logoSyncResponseSecurityFromJSON(
   jsonString: string,
@@ -193,18 +189,16 @@ export function logoSyncResponseSecurityFromJSON(
 export const LogoSyncResponseData$inboundSchema: z.ZodMiniType<
   LogoSyncResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    colors: types.optional(z.record(z.string(), z.any())),
-    createdAt: types.optional(types.string()),
-    files: types.optional(z.lazy(() => LogoSyncResponseFiles$inboundSchema)),
-    id: types.optional(types.string()),
-    securities: types.optional(
-      z.array(z.lazy(() => LogoSyncResponseSecurity$inboundSchema)),
-    ),
-    updatedAt: types.optional(types.string()),
-  })
-);
+> = z.object({
+  colors: types.optional(z.record(z.string(), z.any())),
+  createdAt: types.optional(types.string()),
+  files: types.optional(z.lazy(() => LogoSyncResponseFiles$inboundSchema)),
+  id: types.optional(types.string()),
+  securities: types.optional(
+    z.array(z.lazy(() => LogoSyncResponseSecurity$inboundSchema)),
+  ),
+  updatedAt: types.optional(types.string()),
+});
 
 export function logoSyncResponseDataFromJSON(
   jsonString: string,
@@ -220,17 +214,15 @@ export function logoSyncResponseDataFromJSON(
 export const LogoSyncResponse$inboundSchema: z.ZodMiniType<
   LogoSyncResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => LogoSyncResponseData$inboundSchema)),
-    ),
-    hasMore: types.optional(types.boolean()),
-    ok: types.optional(types.boolean()),
-    page: types.optional(types.number()),
-    pageSize: types.optional(types.number()),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.array(z.lazy(() => LogoSyncResponseData$inboundSchema)),
+  ),
+  hasMore: types.optional(types.boolean()),
+  ok: types.optional(types.boolean()),
+  page: types.optional(types.number()),
+  pageSize: types.optional(types.number()),
+});
 
 export function logoSyncResponseFromJSON(
   jsonString: string,

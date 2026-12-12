@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -46,9 +45,7 @@ export type ScreenClause = {
 export const ScreenClauseOperator$outboundSchema: z.ZodMiniType<
   string,
   ScreenClauseOperator
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(ScreenClauseOperator)
-);
+> = openEnums.outboundSchema(ScreenClauseOperator);
 
 /** @internal */
 export type ScreenClause$Outbound = {
@@ -61,13 +58,11 @@ export type ScreenClause$Outbound = {
 export const ScreenClause$outboundSchema: z.ZodMiniType<
   ScreenClause$Outbound,
   ScreenClause
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    field: z.optional(z.string()),
-    operator: z.optional(ScreenClauseOperator$outboundSchema),
-    value: z.optional(z.string()),
-  })
-);
+> = z.object({
+  field: z.optional(z.string()),
+  operator: z.optional(ScreenClauseOperator$outboundSchema),
+  value: z.optional(z.string()),
+});
 
 export function screenClauseToJSON(screenClause: ScreenClause): string {
   return JSON.stringify(ScreenClause$outboundSchema.parse(screenClause));

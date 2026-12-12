@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -73,23 +73,21 @@ export type GetElectionMapRequest$Outbound = {
 export const GetElectionMapRequest$outboundSchema: z.ZodMiniType<
   GetElectionMapRequest$Outbound,
   GetElectionMapRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      cycle: z.int(),
-      state: z.optional(z.string()),
-      office: z.optional(z.string()),
-      raceType: z.optional(z.string()),
-      includeResolved: z._default(z.boolean(), true),
-      includeNonFrontRunners: z._default(z.boolean(), false),
-      ifNoneMatch: z.optional(z.string()),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        ifNoneMatch: "If-None-Match",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    cycle: z.int(),
+    state: z.optional(z.string()),
+    office: z.optional(z.string()),
+    raceType: z.optional(z.string()),
+    includeResolved: z._default(z.boolean(), true),
+    includeNonFrontRunners: z._default(z.boolean(), false),
+    ifNoneMatch: z.optional(z.string()),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      ifNoneMatch: "If-None-Match",
+    });
+  }),
 );
 
 export function getElectionMapRequestToJSON(
@@ -104,12 +102,10 @@ export function getElectionMapRequestToJSON(
 export const GetElectionMapResponseBody$inboundSchema: z.ZodMiniType<
   GetElectionMapResponseBody,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(models.PredMdElectionMap$inboundSchema),
-    success: types.boolean(),
-  })
-);
+> = z.object({
+  data: types.optional(models.PredMdElectionMap$inboundSchema),
+  success: types.boolean(),
+});
 
 export function getElectionMapResponseBodyFromJSON(
   jsonString: string,
@@ -125,21 +121,19 @@ export function getElectionMapResponseBodyFromJSON(
 export const GetElectionMapResponse$inboundSchema: z.ZodMiniType<
   GetElectionMapResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      Headers: z._default(z.record(z.string(), z.array(z.string())), {}),
-      Result: types.optional(
-        z.lazy(() => GetElectionMapResponseBody$inboundSchema),
-      ),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "Headers": "headers",
-        "Result": "result",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    Headers: z._default(z.record(z.string(), z.array(z.string())), {}),
+    Result: types.optional(
+      z.lazy(() => GetElectionMapResponseBody$inboundSchema),
+    ),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  }),
 );
 
 export function getElectionMapResponseFromJSON(

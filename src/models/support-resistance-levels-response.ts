@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -33,11 +33,9 @@ export type SupportResistanceLevelsResponse = {
 export const SupportResistanceLevelsResponseData$inboundSchema: z.ZodMiniType<
   SupportResistanceLevelsResponseData,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    levels: types.optional(z.array(types.number())),
-  })
-);
+> = z.object({
+  levels: types.optional(z.array(types.number())),
+});
 
 export function supportResistanceLevelsResponseDataFromJSON(
   jsonString: string,
@@ -54,13 +52,11 @@ export function supportResistanceLevelsResponseDataFromJSON(
 export const SupportResistanceLevelsResponse$inboundSchema: z.ZodMiniType<
   SupportResistanceLevelsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: types.optional(
-      z.lazy(() => SupportResistanceLevelsResponseData$inboundSchema),
-    ),
-  })
-);
+> = z.object({
+  data: types.optional(
+    z.lazy(() => SupportResistanceLevelsResponseData$inboundSchema),
+  ),
+});
 
 export function supportResistanceLevelsResponseFromJSON(
   jsonString: string,

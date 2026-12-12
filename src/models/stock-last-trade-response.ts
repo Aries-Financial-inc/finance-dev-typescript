@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -89,23 +89,21 @@ export type StockLastTradeResponse = {
 export const StockLastTradeResponseResults$inboundSchema: z.ZodMiniType<
   StockLastTradeResponseResults,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    conditions: types.optional(z.array(types.number())),
-    correction: types.optional(types.number()),
-    exchange: types.optional(types.number()),
-    id: types.optional(types.string()),
-    participantTimestamp: types.optional(types.number()),
-    price: types.optional(types.number()),
-    sequenceNumber: types.optional(types.number()),
-    sipTimestamp: types.optional(types.number()),
-    size: types.optional(types.number()),
-    tape: types.optional(types.number()),
-    ticker: types.optional(types.string()),
-    trfId: types.optional(types.number()),
-    trfTimestamp: types.optional(types.number()),
-  })
-);
+> = z.object({
+  conditions: types.optional(z.array(types.number())),
+  correction: types.optional(types.number()),
+  exchange: types.optional(types.number()),
+  id: types.optional(types.string()),
+  participantTimestamp: types.optional(types.number()),
+  price: types.optional(types.number()),
+  sequenceNumber: types.optional(types.number()),
+  sipTimestamp: types.optional(types.number()),
+  size: types.optional(types.number()),
+  tape: types.optional(types.number()),
+  ticker: types.optional(types.string()),
+  trfId: types.optional(types.number()),
+  trfTimestamp: types.optional(types.number()),
+});
 
 export function stockLastTradeResponseResultsFromJSON(
   jsonString: string,
@@ -121,15 +119,13 @@ export function stockLastTradeResponseResultsFromJSON(
 export const StockLastTradeResponse$inboundSchema: z.ZodMiniType<
   StockLastTradeResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    requestId: types.optional(types.string()),
-    results: types.optional(
-      z.lazy(() => StockLastTradeResponseResults$inboundSchema),
-    ),
-    status: types.optional(types.string()),
-  })
-);
+> = z.object({
+  requestId: types.optional(types.string()),
+  results: types.optional(
+    z.lazy(() => StockLastTradeResponseResults$inboundSchema),
+  ),
+  status: types.optional(types.string()),
+});
 
 export function stockLastTradeResponseFromJSON(
   jsonString: string,

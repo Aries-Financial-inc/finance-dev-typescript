@@ -4,7 +4,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -48,10 +47,8 @@ export type PredOrdersReplaceOrderRequest = {
 
 /** @internal */
 export const PredOrdersReplaceOrderRequestTimeInForce$outboundSchema:
-  z.ZodMiniType<string, PredOrdersReplaceOrderRequestTimeInForce> =
-    /* @__PURE__ */ lazySchema$(() =>
-      openEnums.outboundSchema(PredOrdersReplaceOrderRequestTimeInForce)
-    );
+  z.ZodMiniType<string, PredOrdersReplaceOrderRequestTimeInForce> = openEnums
+    .outboundSchema(PredOrdersReplaceOrderRequestTimeInForce);
 
 /** @internal */
 export type PredOrdersReplaceOrderRequest$Outbound = {
@@ -67,18 +64,16 @@ export type PredOrdersReplaceOrderRequest$Outbound = {
 export const PredOrdersReplaceOrderRequest$outboundSchema: z.ZodMiniType<
   PredOrdersReplaceOrderRequest$Outbound,
   PredOrdersReplaceOrderRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    accountId: z.string(),
-    expireTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-    price: z.optional(z.string()),
-    quantity: z.optional(z.string()),
-    stopPx: z.optional(z.string()),
-    timeInForce: z.optional(
-      PredOrdersReplaceOrderRequestTimeInForce$outboundSchema,
-    ),
-  })
-);
+> = z.object({
+  accountId: z.string(),
+  expireTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+  price: z.optional(z.string()),
+  quantity: z.optional(z.string()),
+  stopPx: z.optional(z.string()),
+  timeInForce: z.optional(
+    PredOrdersReplaceOrderRequestTimeInForce$outboundSchema,
+  ),
+});
 
 export function predOrdersReplaceOrderRequestToJSON(
   predOrdersReplaceOrderRequest: PredOrdersReplaceOrderRequest,

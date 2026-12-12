@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -54,26 +54,23 @@ export type NewsItem = {
 };
 
 /** @internal */
-export const NewsItem$inboundSchema: z.ZodMiniType<NewsItem, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.pipe(
-      z.object({
-        action: types.optional(types.string()),
-        authors: types.optional(z.array(types.string())),
-        body: types.optional(types.string()),
-        id: types.optional(types.number()),
-        news_type: types.optional(NewsTypeEnum$inboundSchema),
-        symbols: types.optional(z.array(types.string())),
-        timestamp: types.optional(types.date()),
-        title: types.optional(types.string()),
-      }),
-      z.transform((v) => {
-        return remap$(v, {
-          "news_type": "newsType",
-        });
-      }),
-    )
-  );
+export const NewsItem$inboundSchema: z.ZodMiniType<NewsItem, unknown> = z.pipe(
+  z.object({
+    action: types.optional(types.string()),
+    authors: types.optional(z.array(types.string())),
+    body: types.optional(types.string()),
+    id: types.optional(types.number()),
+    news_type: types.optional(NewsTypeEnum$inboundSchema),
+    symbols: types.optional(z.array(types.string())),
+    timestamp: types.optional(types.date()),
+    title: types.optional(types.string()),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "news_type": "newsType",
+    });
+  }),
+);
 
 export function newsItemFromJSON(
   jsonString: string,

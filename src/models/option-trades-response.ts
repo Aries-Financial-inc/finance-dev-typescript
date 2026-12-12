@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -66,17 +66,15 @@ export type OptionTradesResponse = {
 export const OptionTradesResponseResult$inboundSchema: z.ZodMiniType<
   OptionTradesResponseResult,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    conditions: types.optional(z.array(types.number())),
-    correction: types.optional(types.number()),
-    exchange: types.optional(types.number()),
-    participantTimestamp: types.optional(types.number()),
-    price: types.optional(types.number()),
-    sipTimestamp: types.optional(types.number()),
-    size: types.optional(types.number()),
-  })
-);
+> = z.object({
+  conditions: types.optional(z.array(types.number())),
+  correction: types.optional(types.number()),
+  exchange: types.optional(types.number()),
+  participantTimestamp: types.optional(types.number()),
+  price: types.optional(types.number()),
+  sipTimestamp: types.optional(types.number()),
+  size: types.optional(types.number()),
+});
 
 export function optionTradesResponseResultFromJSON(
   jsonString: string,
@@ -92,16 +90,14 @@ export function optionTradesResponseResultFromJSON(
 export const OptionTradesResponse$inboundSchema: z.ZodMiniType<
   OptionTradesResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    nextUrl: types.optional(types.string()),
-    requestId: types.optional(types.string()),
-    results: types.optional(
-      z.array(z.lazy(() => OptionTradesResponseResult$inboundSchema)),
-    ),
-    status: types.optional(types.string()),
-  })
-);
+> = z.object({
+  nextUrl: types.optional(types.string()),
+  requestId: types.optional(types.string()),
+  results: types.optional(
+    z.array(z.lazy(() => OptionTradesResponseResult$inboundSchema)),
+  ),
+  status: types.optional(types.string()),
+});
 
 export function optionTradesResponseFromJSON(
   jsonString: string,

@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -75,9 +75,7 @@ export type GetOptionQuotesResponse = {
 export const GetOptionQuotesOrder$outboundSchema: z.ZodMiniType<
   string,
   GetOptionQuotesOrder
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(GetOptionQuotesOrder)
-);
+> = openEnums.outboundSchema(GetOptionQuotesOrder);
 
 /** @internal */
 export type GetOptionQuotesRequest$Outbound = {
@@ -97,20 +95,18 @@ export type GetOptionQuotesRequest$Outbound = {
 export const GetOptionQuotesRequest$outboundSchema: z.ZodMiniType<
   GetOptionQuotesRequest$Outbound,
   GetOptionQuotesRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    ticker: z.string(),
-    timestamp: z.optional(z.string()),
-    timestampFrom: z.optional(z.string()),
-    timestampAfter: z.optional(z.string()),
-    timestampTo: z.optional(z.string()),
-    timestampBefore: z.optional(z.string()),
-    order: z._default(GetOptionQuotesOrder$outboundSchema, "desc"),
-    limit: z.optional(z.int()),
-    sort: z.optional(z.string()),
-    next: z.optional(z.string()),
-  })
-);
+> = z.object({
+  ticker: z.string(),
+  timestamp: z.optional(z.string()),
+  timestampFrom: z.optional(z.string()),
+  timestampAfter: z.optional(z.string()),
+  timestampTo: z.optional(z.string()),
+  timestampBefore: z.optional(z.string()),
+  order: z._default(GetOptionQuotesOrder$outboundSchema, "desc"),
+  limit: z.optional(z.int()),
+  sort: z.optional(z.string()),
+  next: z.optional(z.string()),
+});
 
 export function getOptionQuotesRequestToJSON(
   getOptionQuotesRequest: GetOptionQuotesRequest,
@@ -124,17 +120,15 @@ export function getOptionQuotesRequestToJSON(
 export const GetOptionQuotesResponse$inboundSchema: z.ZodMiniType<
   GetOptionQuotesResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      Result: models.OptionQuotesResponse$inboundSchema,
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "Result": "result",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    Result: models.OptionQuotesResponse$inboundSchema,
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  }),
 );
 
 export function getOptionQuotesResponseFromJSON(

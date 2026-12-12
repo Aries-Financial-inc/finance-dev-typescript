@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -75,29 +75,33 @@ export type GetRatingsRequest$Outbound = {
 export const GetRatingsRequest$outboundSchema: z.ZodMiniType<
   GetRatingsRequest$Outbound,
   GetRatingsRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    tickers: z.optional(z.string()),
-    page: z._default(z.int(), 0),
-    pageSize: z._default(z.int(), 100),
-    date: z.optional(z.pipe(
+> = z.object({
+  tickers: z.optional(z.string()),
+  page: z._default(z.int(), 0),
+  pageSize: z._default(z.int(), 100),
+  date: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    dateFrom: z.optional(z.pipe(
+    ),
+  ),
+  dateFrom: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    dateTo: z.optional(z.pipe(
+    ),
+  ),
+  dateTo: z.optional(
+    z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    importance: z.optional(z.int()),
-    action: z.optional(z.string()),
-    analystId: z.optional(z.string()),
-    firmId: z.optional(z.string()),
-  })
-);
+    ),
+  ),
+  importance: z.optional(z.int()),
+  action: z.optional(z.string()),
+  analystId: z.optional(z.string()),
+  firmId: z.optional(z.string()),
+});
 
 export function getRatingsRequestToJSON(
   getRatingsRequest: GetRatingsRequest,
@@ -111,17 +115,15 @@ export function getRatingsRequestToJSON(
 export const GetRatingsResponse$inboundSchema: z.ZodMiniType<
   GetRatingsResponse,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.pipe(
-    z.object({
-      Result: models.GetRatingsResponse$inboundSchema,
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "Result": "result",
-      });
-    }),
-  )
+> = z.pipe(
+  z.object({
+    Result: models.GetRatingsResponse$inboundSchema,
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  }),
 );
 
 export function getRatingsResponseFromJSON(
