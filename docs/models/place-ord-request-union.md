@@ -10,7 +10,6 @@ Request body for placing a live order through the core trading API. Use Preview 
 ```typescript
 const value: models.PlaceOrdRequest1 = {
   accountId: "<id>",
-  clientId: "CLIENT-001",
   currency: "USD",
   legs: [
     {
@@ -39,7 +38,6 @@ const value: models.PlaceOrdRequest1 = {
 
 ```typescript
 const value: models.PlaceOrdRequest2 = {
-  clientId: "CLIENT-001",
   currency: "USD",
   legs: [
     {

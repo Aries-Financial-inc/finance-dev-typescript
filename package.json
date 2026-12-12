@@ -1,6 +1,6 @@
 {
   "name": "@ariesdotcom/finance-dev",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": "Aries Financial",
   "description": "Official TypeScript SDK for the finance.dev API by Aries Financial.",
   "homepage": "https://finance.dev",
@@ -13,10 +13,10 @@
       "default": "./esm/index.js"
     },
     "./package.json": "./package.json",
-    "./websocket": {
-      "source": "./src/websocket/index.ts",
-      "types": "./esm/websocket/index.d.ts",
-      "default": "./esm/websocket/index.js"
+    "./node": {
+      "source": "./src/node.ts",
+      "types": "./esm/node.d.ts",
+      "default": "./esm/node.js"
     },
     "./types": {
       "source": "./src/types/index.ts",
@@ -37,6 +37,11 @@
       "source": "./src/models/operations/index.ts",
       "types": "./esm/models/operations/index.d.ts",
       "default": "./esm/models/operations/index.js"
+    },
+    "./websocket": {
+      "source": "./src/websocket/index.ts",
+      "types": "./esm/websocket/index.d.ts",
+      "default": "./esm/websocket/index.js"
     },
     "./*.js": {
       "source": "./src/*.ts",
@@ -60,10 +65,10 @@
     "lint": "oxlint --max-warnings=0 --deny-warnings --no-error-on-unmatched-pattern src",
     "build": "tsgo",
     "prepublishOnly": "npm run build",
-    "test:websocket": "node --test tests/websocket/*.test.mjs",
     "test:contract": "speakeasy test",
     "test:generated": "vitest run",
-    "test:types": "tsgo --project tests/types/tsconfig.json"
+    "test:types": "tsgo --project tests/types/tsconfig.json",
+    "test:websocket": "node --test tests/websocket/*.test.mjs"
   },
   "peerDependencies": {
     
@@ -78,6 +83,6 @@
   },
   "dependencies": {
     "decimal.js": "^10.4.3",
-    "zod": "^3.25.65 || ^4.0.0"
+    "zod": "^3.25.65 || ^4.6.6"
   }
 }

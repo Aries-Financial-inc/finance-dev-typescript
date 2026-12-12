@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetCompanyEsgRequest = {
   /**
@@ -21,9 +22,11 @@ export type GetCompanyEsgRequest$Outbound = {
 export const GetCompanyEsgRequest$outboundSchema: z.ZodMiniType<
   GetCompanyEsgRequest$Outbound,
   GetCompanyEsgRequest
-> = z.object({
-  symbol: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.string(),
+  })
+);
 
 export function getCompanyEsgRequestToJSON(
   getCompanyEsgRequest: GetCompanyEsgRequest,

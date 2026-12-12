@@ -31,7 +31,8 @@ test("Stocks Get Stock Aggregates", async () => {
     limit: 1000,
   });
   expect(result).toBeDefined();
-  expect(result).toEqual({});
+  expect(result!.result).toBeDefined();
+  expect(result!.result).toEqual({});
 });
 
 test("Stocks Get Daily Market Summary", async () => {
@@ -47,7 +48,7 @@ test("Stocks Get Daily Market Summary", async () => {
     },
   });
 
-  const result = await financeDev.stocks.getDailySummary({
+  const result = await financeDev.stocks.getMarketSummary({
     date: new Date("2024-01-15"),
     adjusted: true,
     includeOtc: false,
@@ -131,7 +132,7 @@ test("Stocks Get Stock Previous Day", async () => {
     },
   });
 
-  const result = await financeDev.stocks.getPrevDay({
+  const result = await financeDev.stocks.getPreviousDay({
     ticker: "AAPL",
     adjusted: true,
   });

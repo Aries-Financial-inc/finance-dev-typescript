@@ -6,15 +6,15 @@
 
 * [getActivity](#getactivity) - Get Options Activity
 * [getLastTrade](#getlasttrade) - Get Options Last Trade
-* [getOpenCloseData](#getopenclosedata) - Get Option Open/Close Data
+* [getOpenClose](#getopenclose) - Get Option Open/Close Data
 * [getPreviousDay](#getpreviousday) - Get Previous Day Option Data
 * [getQuotes](#getquotes) - Get Options Quotes
 * [getChainSnapshot](#getchainsnapshot) - Get option chain snapshot
-* [getSnapshot](#getsnapshot) - Get option contract snapshot
+* [getContractSnapshot](#getcontractsnapshot) - Get option contract snapshot
 * [getTrades](#gettrades) - Get Options Trades
 * [getUnusualActivity](#getunusualactivity) - Get Options Unusual Activity by Symbol
-* [getContracts](#getcontracts) - Get Options Contract Symbols
-* [getExpiryDates](#getexpirydates) - Get Options Expiry Dates
+* [listContracts](#listcontracts) - Get Options Contract Symbols
+* [listExpiryDates](#listexpirydates) - Get Options Expiry Dates
 
 ## getActivity
 
@@ -194,7 +194,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getOpenCloseData
+## getOpenClose
 
 Retrieve option contract opening and closing prices with intraday trading ranges for specific option contracts.
 
@@ -212,7 +212,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.options.getOpenCloseData({
+  const result = await financeDev.options.getOpenClose({
     ticker: "<value>",
     date: new Date("2024-10-03"),
   });
@@ -229,7 +229,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { optionsGetOpenCloseData } from "@ariesdotcom/finance-dev/funcs/options-get-open-close-data.js";
+import { optionsGetOpenClose } from "@ariesdotcom/finance-dev/funcs/options-get-open-close.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -241,7 +241,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await optionsGetOpenCloseData(financeDev, {
+  const res = await optionsGetOpenClose(financeDev, {
     ticker: "<value>",
     date: new Date("2024-10-03"),
   });
@@ -249,7 +249,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("optionsGetOpenCloseData failed:", res.error);
+    console.log("optionsGetOpenClose failed:", res.error);
   }
 }
 
@@ -635,7 +635,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getSnapshot
+## getContractSnapshot
 
 Returns a point-in-time snapshot for a single option contract: details, day bar, last quote, last trade, Greeks, implied volatility, and underlying context when available. This endpoint does not paginate. Responses may be cached for approximately five minutes. Uses the upstream contract snapshot data source.
 
@@ -653,7 +653,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.options.getSnapshot({
+  const result = await financeDev.options.getContractSnapshot({
     underlyingAsset: "AAPL",
     optionContract: "O:AAPL260410C00110000",
   });
@@ -670,7 +670,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { optionsGetSnapshot } from "@ariesdotcom/finance-dev/funcs/options-get-snapshot.js";
+import { optionsGetContractSnapshot } from "@ariesdotcom/finance-dev/funcs/options-get-contract-snapshot.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -682,7 +682,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await optionsGetSnapshot(financeDev, {
+  const res = await optionsGetContractSnapshot(financeDev, {
     underlyingAsset: "AAPL",
     optionContract: "O:AAPL260410C00110000",
   });
@@ -690,7 +690,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("optionsGetSnapshot failed:", res.error);
+    console.log("optionsGetContractSnapshot failed:", res.error);
   }
 }
 
@@ -920,7 +920,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getContracts
+## listContracts
 
 Retrieve all option contract symbols (OCC symbols) for a specific underlying ticker and expiration date. Returns the complete list of available call and put contracts with their strike prices.
 
@@ -938,7 +938,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.options.getContracts({
+  const result = await financeDev.options.listContracts({
     symbol: "<value>",
     expiryDate: new Date("2024-11-10"),
   });
@@ -955,7 +955,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { optionsGetContracts } from "@ariesdotcom/finance-dev/funcs/options-get-contracts.js";
+import { optionsListContracts } from "@ariesdotcom/finance-dev/funcs/options-list-contracts.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -967,7 +967,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await optionsGetContracts(financeDev, {
+  const res = await optionsListContracts(financeDev, {
     symbol: "<value>",
     expiryDate: new Date("2024-11-10"),
   });
@@ -975,7 +975,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("optionsGetContracts failed:", res.error);
+    console.log("optionsListContracts failed:", res.error);
   }
 }
 
@@ -1011,7 +1011,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getExpiryDates
+## listExpiryDates
 
 Retrieve all available expiration dates for options contracts of a specific underlying symbol. Returns a list of dates when options for the specified ticker expire.
 
@@ -1029,7 +1029,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.options.getExpiryDates({
+  const result = await financeDev.options.listExpiryDates({
     symbol: "<value>",
   });
 
@@ -1045,7 +1045,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { optionsGetExpiryDates } from "@ariesdotcom/finance-dev/funcs/options-get-expiry-dates.js";
+import { optionsListExpiryDates } from "@ariesdotcom/finance-dev/funcs/options-list-expiry-dates.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1057,14 +1057,14 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await optionsGetExpiryDates(financeDev, {
+  const res = await optionsListExpiryDates(financeDev, {
     symbol: "<value>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("optionsGetExpiryDates failed:", res.error);
+    console.log("optionsListExpiryDates failed:", res.error);
   }
 }
 

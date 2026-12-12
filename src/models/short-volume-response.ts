@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -98,23 +98,25 @@ export type ShortVolumeResponse = {
 export const ShortVolumeResponseResult$inboundSchema: z.ZodMiniType<
   ShortVolumeResponseResult,
   unknown
-> = z.object({
-  adfShortVolume: types.optional(types.number()),
-  adfShortVolumeExempt: types.optional(types.number()),
-  date: types.optional(types.string()),
-  exemptVolume: types.optional(types.number()),
-  nasdaqCarteretShortVolume: types.optional(types.number()),
-  nasdaqCarteretShortVolumeExempt: types.optional(types.number()),
-  nasdaqChicagoShortVolume: types.optional(types.number()),
-  nasdaqChicagoShortVolumeExempt: types.optional(types.number()),
-  nonExemptVolume: types.optional(types.number()),
-  nyseShortVolume: types.optional(types.number()),
-  nyseShortVolumeExempt: types.optional(types.number()),
-  shortVolume: types.optional(types.number()),
-  shortVolumeRatio: types.optional(types.number()),
-  ticker: types.optional(types.string()),
-  totalVolume: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    adfShortVolume: types.optional(types.number()),
+    adfShortVolumeExempt: types.optional(types.number()),
+    date: types.optional(types.string()),
+    exemptVolume: types.optional(types.number()),
+    nasdaqCarteretShortVolume: types.optional(types.number()),
+    nasdaqCarteretShortVolumeExempt: types.optional(types.number()),
+    nasdaqChicagoShortVolume: types.optional(types.number()),
+    nasdaqChicagoShortVolumeExempt: types.optional(types.number()),
+    nonExemptVolume: types.optional(types.number()),
+    nyseShortVolume: types.optional(types.number()),
+    nyseShortVolumeExempt: types.optional(types.number()),
+    shortVolume: types.optional(types.number()),
+    shortVolumeRatio: types.optional(types.number()),
+    ticker: types.optional(types.string()),
+    totalVolume: types.optional(types.number()),
+  })
+);
 
 export function shortVolumeResponseResultFromJSON(
   jsonString: string,
@@ -130,14 +132,16 @@ export function shortVolumeResponseResultFromJSON(
 export const ShortVolumeResponse$inboundSchema: z.ZodMiniType<
   ShortVolumeResponse,
   unknown
-> = z.object({
-  nextUrl: types.optional(types.string()),
-  requestId: types.optional(types.string()),
-  results: types.optional(
-    z.array(z.lazy(() => ShortVolumeResponseResult$inboundSchema)),
-  ),
-  status: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    nextUrl: types.optional(types.string()),
+    requestId: types.optional(types.string()),
+    results: types.optional(
+      z.array(z.lazy(() => ShortVolumeResponseResult$inboundSchema)),
+    ),
+    status: types.optional(types.string()),
+  })
+);
 
 export function shortVolumeResponseFromJSON(
   jsonString: string,

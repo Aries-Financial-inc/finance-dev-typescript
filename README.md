@@ -178,6 +178,26 @@ yarn add @ariesdotcom/finance-dev
 ## Requirements
 
 For supported JavaScript runtimes, please consult [RUNTIMES.md](RUNTIMES.md).
+
+### Lazy operation loading in Node.js
+
+The `/node` entry point and its lazy SDK classes are generated for every SDK. No `gen.yaml` flag is needed; Node.js applications opt in to loading operation functions on first use by changing their import:
+
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev/node";
+
+const sdk = new FinanceDev();
+```
+
+The `/node` entry point keeps the same method signatures, pagination behaviour, and response helpers. Operation modules load through dynamic imports when a method is called. Models and error classes are shared with the standard entry points, rather than bundled into separate copies.
+
+The standard package entry point and SDK subpaths retain their static imports. Keep using those entry points in browser bundles, including IIFE and UMD builds, to avoid dynamic-import chunks. Custom root exports may still load additional modules.
+
+The Node SDK classes live in `src/sdk/*.lazy.ts`. Custom code regions in the standard SDK classes are not copied to these classes; apply any required customisations to their separate regions. Accept-header enums have the same values, but their enum objects are specific to each entry point.
+
+Generated model schemas are constructed synchronously and cached on first use with either entry point. Importing a model does not construct its schema; parsing or inspecting a schema does. This does not require changing the configured Zod version.
+
+`Object.freeze`, `Object.seal`, and `Object.preventExtensions` construct the schema and apply to the cached Zod object. Zod's own restrictions on frozen schemas still apply, including methods that install properties on first access.
 <!-- End Requirements [requirements] -->
 
 <!-- Start SDK Example Usage [usage] -->
@@ -253,56 +273,68 @@ run();
 
 * [getPositions](docs/sdks/accounts/README.md#getpositions) - Get Account Positions
 * [getBalance](docs/sdks/accounts/README.md#getbalance) - Get Account Balance
+* [get](docs/sdks/accounts/README.md#get) - Get User Accounts
 
-#### [Accounts.Orders](docs/sdks/accountsorders/README.md)
+### [AlternativeData](docs/sdks/alternativedata/README.md)
 
-* [listActive](docs/sdks/accountsorders/README.md#listactive) - List active orders (v2)
+* [getBankBranches](docs/sdks/alternativedata/README.md#getbankbranches) - Get Bank Branch
+* [getCongressionalTrading](docs/sdks/alternativedata/README.md#getcongressionaltrading) - Get Congressional Trading
+* [getCovid19US](docs/sdks/alternativedata/README.md#getcovid19us) - Get COVID-19 US
+* [getEarningsCallLive](docs/sdks/alternativedata/README.md#getearningscalllive) - Get Earnings Call Live
+* [getEarningsQualityScore](docs/sdks/alternativedata/README.md#getearningsqualityscore) - Get Earnings Quality Score
+* [getCompanyEsg](docs/sdks/alternativedata/README.md#getcompanyesg) - Get Company ESG
+* [getFdaAdvisory](docs/sdks/alternativedata/README.md#getfdaadvisory) - Get FDA Advisory Committee Calendar
+* [getHistoricalEsg](docs/sdks/alternativedata/README.md#gethistoricalesg) - Get Historical ESG
+* [getInvestmentTheme](docs/sdks/alternativedata/README.md#getinvestmenttheme) - Get Investment Theme
+* [getLobbying](docs/sdks/alternativedata/README.md#getlobbying) - Get Lobbying
+* [getPresentation](docs/sdks/alternativedata/README.md#getpresentation) - Get Company Presentation
+* [getSocialSentiment](docs/sdks/alternativedata/README.md#getsocialsentiment) - Get Social Sentiment
+* [getSupplyChain](docs/sdks/alternativedata/README.md#getsupplychain) - Get Supply Chain
+* [getTranscripts](docs/sdks/alternativedata/README.md#gettranscripts) - Get Transcript by ID
+* [listTranscripts](docs/sdks/alternativedata/README.md#listtranscripts) - Get Transcripts List
+* [getUsaSpending](docs/sdks/alternativedata/README.md#getusaspending) - Get USA Spending
+* [getUsptoPatents](docs/sdks/alternativedata/README.md#getusptopatents) - Get USPTO Patent
+* [getVisaApplications](docs/sdks/alternativedata/README.md#getvisaapplications) - Get Visa Application (H1-B)
 
 ### [Analytics](docs/sdks/analytics/README.md)
 
 * [getInsights](docs/sdks/analytics/README.md#getinsights) - Get Analyst Insights
 * [getMarketBreadth](docs/sdks/analytics/README.md#getmarketbreadth) - Get Market Breadth
 * [getNetInflow](docs/sdks/analytics/README.md#getnetinflow) - Get Net Inflow
-* [get](docs/sdks/analytics/README.md#get) - Get Analyst Ratings
+* [getRatings](docs/sdks/analytics/README.md#getratings) - Get Analyst Ratings
 * [getSectorTickers](docs/sdks/analytics/README.md#getsectortickers) - Get Sector Tickers
 * [getSectorWiseChange](docs/sdks/analytics/README.md#getsectorwisechange) - Get Sector-wise Change
 * [getTopGainers](docs/sdks/analytics/README.md#gettopgainers) - Get Top Gaining Stocks
 * [getTopLosers](docs/sdks/analytics/README.md#gettoplosers) - Get Top Losing Stocks
+* [getTopActive](docs/sdks/analytics/README.md#gettopactive) - Get Most Active Stocks
 * [getOptionsEtfsTopVolume](docs/sdks/analytics/README.md#getoptionsetfstopvolume) - Get Top ETF Options by Volume
 * [getOptionsStocksTopGainers](docs/sdks/analytics/README.md#getoptionsstockstopgainers) - Get Top Stock Options by Gains
 * [getTopVolumeOptions](docs/sdks/analytics/README.md#gettopvolumeoptions) - Get Top Stock Options by Volume
-* [stockScreener](docs/sdks/analytics/README.md#stockscreener) - Stock Screener
+* [screenStocks](docs/sdks/analytics/README.md#screenstocks) - Stock Screener
 
-#### [Analytics.TopMostActive](docs/sdks/topmostactive/README.md)
+### [Calendar](docs/sdks/calendar/README.md)
 
-* [list](docs/sdks/topmostactive/README.md#list) - Get Most Active Stocks
-
-### [Calendars](docs/sdks/calendars/README.md)
-
-* [getConferenceCalls](docs/sdks/calendars/README.md#getconferencecalls) - Get Conference Calls
-* [getEarnings](docs/sdks/calendars/README.md#getearnings) - Get Earnings Calendar
-* [getEconomics](docs/sdks/calendars/README.md#geteconomics) - Get Economics Calendar
-* [getHistoricalData](docs/sdks/calendars/README.md#gethistoricaldata) - Get Historical Economic Data
-* [getMergersAndAcquisitions](docs/sdks/calendars/README.md#getmergersandacquisitions) - Get Mergers & Acquisitions
+* [getConferenceCalls](docs/sdks/calendar/README.md#getconferencecalls) - Get Conference Calls
+* [getEarnings](docs/sdks/calendar/README.md#getearnings) - Get Earnings Calendar
+* [getEconomics](docs/sdks/calendar/README.md#geteconomics) - Get Economics Calendar
+* [getHistorical](docs/sdks/calendar/README.md#gethistorical) - Get Historical Economic Data
+* [getMergersAndAcquisitions](docs/sdks/calendar/README.md#getmergersandacquisitions) - Get Mergers & Acquisitions
 
 ### [Chart](docs/sdks/chart/README.md)
 
 * [getConfig](docs/sdks/chart/README.md#getconfig) - Get Chart Configuration
 * [getHistory](docs/sdks/chart/README.md#gethistory) - Get Historical Chart Data
 * [getQuotes](docs/sdks/chart/README.md#getquotes) - Get Real-Time Quotes
-* [searchSymbols](docs/sdks/chart/README.md#searchsymbols) - Search Symbols
-* [getSymbols](docs/sdks/chart/README.md#getsymbols) - Get Symbol Information
+* [search](docs/sdks/chart/README.md#search) - Search Symbols
+* [getSymbolInfo](docs/sdks/chart/README.md#getsymbolinfo) - Get Symbol Information
 * [getTickBased](docs/sdks/chart/README.md#gettickbased) - Get Tick-Based Chart Data
 * [getTime](docs/sdks/chart/README.md#gettime) - Get Server Time
 
-### [Companies](docs/sdks/companies/README.md)
-
-* [getPeers](docs/sdks/companies/README.md#getpeers) - Get Company Peers
-
 ### [Company](docs/sdks/company/README.md)
 
-* [getExecutive](docs/sdks/company/README.md#getexecutive) - Get Company Executives
-* [getFinancialMetrics](docs/sdks/company/README.md#getfinancialmetrics) - Get Company Financial Metrics
+* [getExecutives](docs/sdks/company/README.md#getexecutives) - Get Company Executives
+* [getMetrics](docs/sdks/company/README.md#getmetrics) - Get Company Financial Metrics
+* [getPeers](docs/sdks/company/README.md#getpeers) - Get Company Peers
 * [getProfile](docs/sdks/company/README.md#getprofile) - Get Company Profile
 
 ### [CorporateActions](docs/sdks/corporateactions/README.md)
@@ -311,7 +343,7 @@ run();
 * [getIpoCalendar](docs/sdks/corporateactions/README.md#getipocalendar) - Get IPO Calendar
 * [getSpinoffs](docs/sdks/corporateactions/README.md#getspinoffs) - Get Corporate Spinoffs
 * [getTenderOffers](docs/sdks/corporateactions/README.md#gettenderoffers) - Get Tender Offers
-* [getStockSplit](docs/sdks/corporateactions/README.md#getstocksplit) - Get Stock Split History
+* [getSplits](docs/sdks/corporateactions/README.md#getsplits) - Get Stock Split History
 
 ### [Economy](docs/sdks/economy/README.md)
 
@@ -319,15 +351,22 @@ run();
 * [getInflationExpectations](docs/sdks/economy/README.md#getinflationexpectations) - Get Latest Inflation Expectations
 * [getTreasuryYields](docs/sdks/economy/README.md#gettreasuryyields) - Get Latest Treasury Yields
 
+### [Estimates](docs/sdks/estimates/README.md)
+
+* [getEarningsSurprises](docs/sdks/estimates/README.md#getearningssurprises) - Get Earnings Surprises
+* [getEbit](docs/sdks/estimates/README.md#getebit) - Get EBIT Estimates
+* [getEbitda](docs/sdks/estimates/README.md#getebitda) - Get EBITDA Estimates
+* [getEps](docs/sdks/estimates/README.md#geteps) - Get EPS Estimates
+* [getPriceTarget](docs/sdks/estimates/README.md#getpricetarget) - Get Analyst Price Targets
+* [getRevenue](docs/sdks/estimates/README.md#getrevenue) - Get Revenue Estimates
+* [getUpgradesDowngrades](docs/sdks/estimates/README.md#getupgradesdowngrades) - Get Analyst Upgrades & Downgrades
+
 ### [Etf](docs/sdks/etf/README.md)
 
+* [getCountryAllocation](docs/sdks/etf/README.md#getcountryallocation) - Get ETF Country Allocation
 * [getHoldings](docs/sdks/etf/README.md#getholdings) - Get ETF Holdings
 * [getProfile](docs/sdks/etf/README.md#getprofile) - Get ETF Profile
-* [getSector](docs/sdks/etf/README.md#getsector) - Get ETF Sector Allocation
-
-### [Etfs](docs/sdks/etfs/README.md)
-
-* [getCountryAllocation](docs/sdks/etfs/README.md#getcountryallocation) - Get ETF Country Allocation
+* [getSectorAllocation](docs/sdks/etf/README.md#getsectorallocation) - Get ETF Sector Allocation
 
 ### [Filings](docs/sdks/filings/README.md)
 
@@ -336,6 +375,7 @@ run();
 
 ### [Financials](docs/sdks/financials/README.md)
 
+* [getCashFlowStatements](docs/sdks/financials/README.md#getcashflowstatements) - Get Cash Flow Statements
 * [getIncomeStatements](docs/sdks/financials/README.md#getincomestatements) - Get Income Statements
 * [getRatios](docs/sdks/financials/README.md#getratios) - Get Financial Ratios
 * [getReported](docs/sdks/financials/README.md#getreported) - Get Reported Financials
@@ -344,15 +384,11 @@ run();
 * [getShortVolume](docs/sdks/financials/README.md#getshortvolume) - Get Short Volume Data
 * [getStatements](docs/sdks/financials/README.md#getstatements) - Get Financial Statements
 
-#### [Financials.CashFlowStatements](docs/sdks/cashflowstatements/README.md)
-
-* [get](docs/sdks/cashflowstatements/README.md#get) - Get Cash Flow Statements
-
 ### [Indices](docs/sdks/indices/README.md)
 
 * [getBar](docs/sdks/indices/README.md#getbar) - Get Index Bar Data
 * [getBars](docs/sdks/indices/README.md#getbars) - Get Index Bars Data
-* [getByGroup](docs/sdks/indices/README.md#getbygroup) - Get Indices By Group
+* [listByGroup](docs/sdks/indices/README.md#listbygroup) - Get Indices By Group
 * [getChartBars](docs/sdks/indices/README.md#getchartbars) - Get Index Chart Data
 * [getGroups](docs/sdks/indices/README.md#getgroups) - Get Index Groups
 * [list](docs/sdks/indices/README.md#list) - Get Index List
@@ -367,22 +403,16 @@ run();
 ### [Market](docs/sdks/market/README.md)
 
 * [getEtbList](docs/sdks/market/README.md#getetblist) - Get Easy-to-Borrow List
+* [searchEtbSymbols](docs/sdks/market/README.md#searchetbsymbols) - Search Easy-to-Borrow Symbols
 * [getHolidays](docs/sdks/market/README.md#getholidays) - Get Market Holidays
 * [getStatus](docs/sdks/market/README.md#getstatus) - Get Market Status
-
-#### [Market.Equities](docs/sdks/equities/README.md)
-
-* [getDetails](docs/sdks/equities/README.md#getdetails) - Get equity details
-
-### [MarketData](docs/sdks/marketdata/README.md)
-
-* [searchEtbSymbols](docs/sdks/marketdata/README.md#searchetbsymbols) - Search Easy-to-Borrow Symbols
-* [getOptionDetails](docs/sdks/marketdata/README.md#getoptiondetails) - Get option details
-* [searchSymbols](docs/sdks/marketdata/README.md#searchsymbols) - Search Symbols
+* [getEquityDetails](docs/sdks/market/README.md#getequitydetails) - Get equity details
+* [getOptionDetails](docs/sdks/market/README.md#getoptiondetails) - Get option details
+* [search](docs/sdks/market/README.md#search) - Search Symbols
 
 ### [News](docs/sdks/news/README.md)
 
-* [list](docs/sdks/news/README.md#list) - Get Market News
+* [get](docs/sdks/news/README.md#get) - Get Market News
 * [getSentiment](docs/sdks/news/README.md#getsentiment) - Get News Sentiment
 * [getById](docs/sdks/news/README.md#getbyid) - Get News by ID
 
@@ -390,118 +420,71 @@ run();
 
 * [getActivity](docs/sdks/options/README.md#getactivity) - Get Options Activity
 * [getLastTrade](docs/sdks/options/README.md#getlasttrade) - Get Options Last Trade
-* [getOpenCloseData](docs/sdks/options/README.md#getopenclosedata) - Get Option Open/Close Data
+* [getOpenClose](docs/sdks/options/README.md#getopenclose) - Get Option Open/Close Data
 * [getPreviousDay](docs/sdks/options/README.md#getpreviousday) - Get Previous Day Option Data
 * [getQuotes](docs/sdks/options/README.md#getquotes) - Get Options Quotes
 * [getChainSnapshot](docs/sdks/options/README.md#getchainsnapshot) - Get option chain snapshot
-* [getSnapshot](docs/sdks/options/README.md#getsnapshot) - Get option contract snapshot
+* [getContractSnapshot](docs/sdks/options/README.md#getcontractsnapshot) - Get option contract snapshot
 * [getTrades](docs/sdks/options/README.md#gettrades) - Get Options Trades
 * [getUnusualActivity](docs/sdks/options/README.md#getunusualactivity) - Get Options Unusual Activity by Symbol
-* [getContracts](docs/sdks/options/README.md#getcontracts) - Get Options Contract Symbols
-* [getExpiryDates](docs/sdks/options/README.md#getexpirydates) - Get Options Expiry Dates
+* [listContracts](docs/sdks/options/README.md#listcontracts) - Get Options Contract Symbols
+* [listExpiryDates](docs/sdks/options/README.md#listexpirydates) - Get Options Expiry Dates
 
 ### [Orders](docs/sdks/orders/README.md)
 
-* [create](docs/sdks/orders/README.md#create) - Place an order
+* [place](docs/sdks/orders/README.md#place) - Place an order
 * [cancel](docs/sdks/orders/README.md#cancel) - Cancel an order
 * [preview](docs/sdks/orders/README.md#preview) - Preview order
 * [replace](docs/sdks/orders/README.md#replace) - Replace an order
-* [getHistory](docs/sdks/orders/README.md#gethistory) - List order history (v2)
+* [listActive](docs/sdks/orders/README.md#listactive) - List active orders (v2)
+* [listHistory](docs/sdks/orders/README.md#listhistory) - List order history (v2)
+* [placeAdvancedOrder](docs/sdks/orders/README.md#placeadvancedorder) - Place an advanced order
 
 ### [Ownership](docs/sdks/ownership/README.md)
 
-* [getInstitutional](docs/sdks/ownership/README.md#getinstitutional) - Get Institutional Ownership
-* [getPortfolio](docs/sdks/ownership/README.md#getportfolio) - Get Institutional Portfolio
+* [get](docs/sdks/ownership/README.md#get) - Get Institutional Ownership
+* [getInstitutionalPortfolio](docs/sdks/ownership/README.md#getinstitutionalportfolio) - Get Institutional Portfolio
 * [getData](docs/sdks/ownership/README.md#getdata) - Get Company Ownership Data
-* [getFundData](docs/sdks/ownership/README.md#getfunddata) - Get Fund Ownership Data
+* [getFund](docs/sdks/ownership/README.md#getfund) - Get Fund Ownership Data
 * [getInsiderTransactions](docs/sdks/ownership/README.md#getinsidertransactions) - Get Insider Transactions
 
-### [PredictionHistoricalData](docs/sdks/predictionhistoricaldata/README.md)
+### [Predictions.History](docs/sdks/history/README.md)
 
-* [get](docs/sdks/predictionhistoricaldata/README.md#get) - Get historical ticks for a single symbol
+* [get](docs/sdks/history/README.md#get) - Get historical ticks for a single symbol
+* [batchGet](docs/sdks/history/README.md#batchget) - Batch historical ticks for up to 5 symbols
 
-### [PredictionMarketCategories](docs/sdks/predictionmarketcategories/README.md)
+### [Predictions.Markets](docs/sdks/markets/README.md)
 
-* [list](docs/sdks/predictionmarketcategories/README.md#list) - List prediction market categories
-
-### [PredictionMarkets](docs/sdks/predictionmarkets/README.md)
-
-* [getBaseEvent](docs/sdks/predictionmarkets/README.md#getbaseevent) - Get a base event with its events and each event's contracts
-* [getEventContracts](docs/sdks/predictionmarkets/README.md#geteventcontracts) - Get an event and all contracts under it
-
-### [PredictionOrders](docs/sdks/predictionorders/README.md)
-
-* [create](docs/sdks/predictionorders/README.md#create) - Place prediction order
-* [get](docs/sdks/predictionorders/README.md#get) - Get prediction order
-
-### [Predictions](docs/sdks/predictions/README.md)
-
-* [batchGet](docs/sdks/predictions/README.md#batchget) - Batch historical ticks for up to 5 symbols
-* [listOrders](docs/sdks/predictions/README.md#listorders) - List current prediction orders
-
-#### [Predictions.Markets](docs/sdks/markets/README.md)
-
+* [getBaseEvent](docs/sdks/markets/README.md#getbaseevent) - Get a base event with its events and each event's contracts
+* [listCategories](docs/sdks/markets/README.md#listcategories) - List prediction market categories
 * [getElectionMap](docs/sdks/markets/README.md#getelectionmap) - Get every race of an election cycle with its candidates' prices
+* [getEventContracts](docs/sdks/markets/README.md#geteventcontracts) - Get an event and all contracts under it
+* [search](docs/sdks/markets/README.md#search) - Search contracts, events or base events
 
-#### [Predictions.Orders](docs/sdks/predictionsorders/README.md)
+### [Predictions.Orders](docs/sdks/predictionsorders/README.md)
 
-* [listPredictionOrderHistory](docs/sdks/predictionsorders/README.md#listpredictionorderhistory) - List prediction order history
-* [listPredictionMassCancels](docs/sdks/predictionsorders/README.md#listpredictionmasscancels) - List prediction mass cancels
-* [massCancelPredictionOrders](docs/sdks/predictionsorders/README.md#masscancelpredictionorders) - Mass cancel prediction orders
-* [getPredictionMassCancel](docs/sdks/predictionsorders/README.md#getpredictionmasscancel) - Get prediction mass cancel
-* [replacePredictionOrder](docs/sdks/predictionsorders/README.md#replacepredictionorder) - Replace prediction order
-* [cancelPredictionOrder](docs/sdks/predictionsorders/README.md#cancelpredictionorder) - Cancel prediction order
-
-### [PredictionsMarkets](docs/sdks/predictionsmarkets/README.md)
-
-* [search](docs/sdks/predictionsmarkets/README.md#search) - Search contracts, events or base events
+* [list](docs/sdks/predictionsorders/README.md#list) - List current prediction orders
+* [place](docs/sdks/predictionsorders/README.md#place) - Place prediction order
+* [listHistory](docs/sdks/predictionsorders/README.md#listhistory) - List prediction order history
+* [listMassCancels](docs/sdks/predictionsorders/README.md#listmasscancels) - List prediction mass cancels
+* [massCancel](docs/sdks/predictionsorders/README.md#masscancel) - Mass cancel prediction orders
+* [getMassCancel](docs/sdks/predictionsorders/README.md#getmasscancel) - Get prediction mass cancel
+* [getOrder](docs/sdks/predictionsorders/README.md#getorder) - Get prediction order
+* [replace](docs/sdks/predictionsorders/README.md#replace) - Replace prediction order
+* [cancel](docs/sdks/predictionsorders/README.md#cancel) - Cancel prediction order
 
 ### [Signals](docs/sdks/signals/README.md)
 
 * [getBullBear](docs/sdks/signals/README.md#getbullbear) - Get Bull & Bear Analysis
 
-### [StockAlternative](docs/sdks/stockalternative/README.md)
-
-* [getBankBranch](docs/sdks/stockalternative/README.md#getbankbranch) - Get Bank Branch
-* [getCongressionalTrading](docs/sdks/stockalternative/README.md#getcongressionaltrading) - Get Congressional Trading
-* [getCovid19US](docs/sdks/stockalternative/README.md#getcovid19us) - Get COVID-19 US
-* [getEarningsCallLive](docs/sdks/stockalternative/README.md#getearningscalllive) - Get Earnings Call Live
-* [getEarningsQualityScore](docs/sdks/stockalternative/README.md#getearningsqualityscore) - Get Earnings Quality Score
-* [getEsg](docs/sdks/stockalternative/README.md#getesg) - Get Company ESG
-* [getFDAAdvisoryCommitteeCalendar](docs/sdks/stockalternative/README.md#getfdaadvisorycommitteecalendar) - Get FDA Advisory Committee Calendar
-* [getHistoricalESG](docs/sdks/stockalternative/README.md#gethistoricalesg) - Get Historical ESG
-* [getInvestmentTheme](docs/sdks/stockalternative/README.md#getinvestmenttheme) - Get Investment Theme
-* [getPresentation](docs/sdks/stockalternative/README.md#getpresentation) - Get Company Presentation
-* [getSocialSentiment](docs/sdks/stockalternative/README.md#getsocialsentiment) - Get Social Sentiment
-* [getSupplyChain](docs/sdks/stockalternative/README.md#getsupplychain) - Get Supply Chain
-* [getTranscriptsList](docs/sdks/stockalternative/README.md#gettranscriptslist) - Get Transcripts List
-* [getUsaSpending](docs/sdks/stockalternative/README.md#getusaspending) - Get USA Spending
-* [getUsptoPatent](docs/sdks/stockalternative/README.md#getusptopatent) - Get USPTO Patent
-* [getVisaApplication](docs/sdks/stockalternative/README.md#getvisaapplication) - Get Visa Application (H1-B)
-
-### [StockAlternatives](docs/sdks/stockalternatives/README.md)
-
-* [getLobbying](docs/sdks/stockalternatives/README.md#getlobbying) - Get Lobbying
-* [getTranscripts](docs/sdks/stockalternatives/README.md#gettranscripts) - Get Transcript by ID
-
-### [StockEstimates](docs/sdks/stockestimates/README.md)
-
-* [getEarnings](docs/sdks/stockestimates/README.md#getearnings) - Get Earnings Surprises
-* [getEBITEstimate](docs/sdks/stockestimates/README.md#getebitestimate) - Get EBIT Estimates
-* [getEbitdaEstimate](docs/sdks/stockestimates/README.md#getebitdaestimate) - Get EBITDA Estimates
-* [getEpsEstimate](docs/sdks/stockestimates/README.md#getepsestimate) - Get EPS Estimates
-* [getPriceTarget](docs/sdks/stockestimates/README.md#getpricetarget) - Get Analyst Price Targets
-* [getRevenueEstimate](docs/sdks/stockestimates/README.md#getrevenueestimate) - Get Revenue Estimates
-* [getUpgradeDowngrade](docs/sdks/stockestimates/README.md#getupgradedowngrade) - Get Analyst Upgrades & Downgrades
-
 ### [Stocks](docs/sdks/stocks/README.md)
 
 * [getAggregates](docs/sdks/stocks/README.md#getaggregates) - Get Aggregate Bars
-* [getDailySummary](docs/sdks/stocks/README.md#getdailysummary) - Get Daily Market Summary
+* [getMarketSummary](docs/sdks/stocks/README.md#getmarketsummary) - Get Daily Market Summary
 * [getLastQuote](docs/sdks/stocks/README.md#getlastquote) - Get Last Quote (NBBO)
 * [getLastTrade](docs/sdks/stocks/README.md#getlasttrade) - Get Last Trade
 * [getOpenClose](docs/sdks/stocks/README.md#getopenclose) - Get Daily Ticker Summary
-* [getPrevDay](docs/sdks/stocks/README.md#getprevday) - Get Previous Day Bar
+* [getPreviousDay](docs/sdks/stocks/README.md#getpreviousday) - Get Previous Day Bar
 * [getQuotes](docs/sdks/stocks/README.md#getquotes) - Get Stock Quotes (NBBO)
 * [getSnapshot](docs/sdks/stocks/README.md#getsnapshot) - Get Full Market Snapshot
 * [getTrades](docs/sdks/stocks/README.md#gettrades) - Get Stock Trades
@@ -510,26 +493,22 @@ run();
 ### [TechnicalAnalysis](docs/sdks/technicalanalysis/README.md)
 
 * [getIndicator](docs/sdks/technicalanalysis/README.md#getindicator) - Get Technical Indicator Data
-* [getPattern](docs/sdks/technicalanalysis/README.md#getpattern) - Get Technical Patterns
+* [getPatterns](docs/sdks/technicalanalysis/README.md#getpatterns) - Get Technical Patterns
 * [getSupportResistance](docs/sdks/technicalanalysis/README.md#getsupportresistance) - Get Support & Resistance Levels
-* [getTechnicalIndicator](docs/sdks/technicalanalysis/README.md#gettechnicalindicator) - Get Aggregate Technical Indicators
+* [getAggregateIndicators](docs/sdks/technicalanalysis/README.md#getaggregateindicators) - Get Aggregate Technical Indicators
 
 ### [Users](docs/sdks/users/README.md)
 
-* [getUserInfo](docs/sdks/users/README.md#getuserinfo) - Get User Info
+* [getInfo](docs/sdks/users/README.md#getinfo) - Get User Info
 
-### [Users.Accounts](docs/sdks/usersaccounts/README.md)
+### [Watchlist](docs/sdks/watchlist/README.md)
 
-* [list](docs/sdks/usersaccounts/README.md#list) - Get User Accounts
-
-### [Watchlists](docs/sdks/watchlists/README.md)
-
-* [list](docs/sdks/watchlists/README.md#list) - List Watchlists
-* [create](docs/sdks/watchlists/README.md#create) - Create Watchlist
-* [replaceAll](docs/sdks/watchlists/README.md#replaceall) - Replace All Watchlists
-* [delete](docs/sdks/watchlists/README.md#delete) - Delete Watchlist
-* [get](docs/sdks/watchlists/README.md#get) - Get Watchlist
-* [update](docs/sdks/watchlists/README.md#update) - Update Watchlist
+* [list](docs/sdks/watchlist/README.md#list) - List Watchlists
+* [create](docs/sdks/watchlist/README.md#create) - Create Watchlist
+* [replaceAll](docs/sdks/watchlist/README.md#replaceall) - Replace All Watchlists
+* [delete](docs/sdks/watchlist/README.md#delete) - Delete Watchlist
+* [get](docs/sdks/watchlist/README.md#get) - Get Watchlist
+* [updateWatchlist](docs/sdks/watchlist/README.md#updatewatchlist) - Update Watchlist
 
 </details>
 <!-- End Available Resources and Operations [operations] -->
@@ -549,53 +528,78 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 
 <summary>Available standalone functions</summary>
 
+- [`accountsGet`](docs/sdks/accounts/README.md#get) - Get User Accounts
 - [`accountsGetBalance`](docs/sdks/accounts/README.md#getbalance) - Get Account Balance
 - [`accountsGetPositions`](docs/sdks/accounts/README.md#getpositions) - Get Account Positions
-- [`accountsOrdersListActive`](docs/sdks/accountsorders/README.md#listactive) - List active orders (v2)
-- [`analyticsGet`](docs/sdks/analytics/README.md#get) - Get Analyst Ratings
+- [`alternativeDataGetBankBranches`](docs/sdks/alternativedata/README.md#getbankbranches) - Get Bank Branch
+- [`alternativeDataGetCompanyEsg`](docs/sdks/alternativedata/README.md#getcompanyesg) - Get Company ESG
+- [`alternativeDataGetCongressionalTrading`](docs/sdks/alternativedata/README.md#getcongressionaltrading) - Get Congressional Trading
+- [`alternativeDataGetCovid19US`](docs/sdks/alternativedata/README.md#getcovid19us) - Get COVID-19 US
+- [`alternativeDataGetEarningsCallLive`](docs/sdks/alternativedata/README.md#getearningscalllive) - Get Earnings Call Live
+- [`alternativeDataGetEarningsQualityScore`](docs/sdks/alternativedata/README.md#getearningsqualityscore) - Get Earnings Quality Score
+- [`alternativeDataGetFdaAdvisory`](docs/sdks/alternativedata/README.md#getfdaadvisory) - Get FDA Advisory Committee Calendar
+- [`alternativeDataGetHistoricalEsg`](docs/sdks/alternativedata/README.md#gethistoricalesg) - Get Historical ESG
+- [`alternativeDataGetInvestmentTheme`](docs/sdks/alternativedata/README.md#getinvestmenttheme) - Get Investment Theme
+- [`alternativeDataGetLobbying`](docs/sdks/alternativedata/README.md#getlobbying) - Get Lobbying
+- [`alternativeDataGetPresentation`](docs/sdks/alternativedata/README.md#getpresentation) - Get Company Presentation
+- [`alternativeDataGetSocialSentiment`](docs/sdks/alternativedata/README.md#getsocialsentiment) - Get Social Sentiment
+- [`alternativeDataGetSupplyChain`](docs/sdks/alternativedata/README.md#getsupplychain) - Get Supply Chain
+- [`alternativeDataGetTranscripts`](docs/sdks/alternativedata/README.md#gettranscripts) - Get Transcript by ID
+- [`alternativeDataGetUsaSpending`](docs/sdks/alternativedata/README.md#getusaspending) - Get USA Spending
+- [`alternativeDataGetUsptoPatents`](docs/sdks/alternativedata/README.md#getusptopatents) - Get USPTO Patent
+- [`alternativeDataGetVisaApplications`](docs/sdks/alternativedata/README.md#getvisaapplications) - Get Visa Application (H1-B)
+- [`alternativeDataListTranscripts`](docs/sdks/alternativedata/README.md#listtranscripts) - Get Transcripts List
 - [`analyticsGetInsights`](docs/sdks/analytics/README.md#getinsights) - Get Analyst Insights
 - [`analyticsGetMarketBreadth`](docs/sdks/analytics/README.md#getmarketbreadth) - Get Market Breadth
 - [`analyticsGetNetInflow`](docs/sdks/analytics/README.md#getnetinflow) - Get Net Inflow
 - [`analyticsGetOptionsEtfsTopVolume`](docs/sdks/analytics/README.md#getoptionsetfstopvolume) - Get Top ETF Options by Volume
 - [`analyticsGetOptionsStocksTopGainers`](docs/sdks/analytics/README.md#getoptionsstockstopgainers) - Get Top Stock Options by Gains
+- [`analyticsGetRatings`](docs/sdks/analytics/README.md#getratings) - Get Analyst Ratings
 - [`analyticsGetSectorTickers`](docs/sdks/analytics/README.md#getsectortickers) - Get Sector Tickers
 - [`analyticsGetSectorWiseChange`](docs/sdks/analytics/README.md#getsectorwisechange) - Get Sector-wise Change
+- [`analyticsGetTopActive`](docs/sdks/analytics/README.md#gettopactive) - Get Most Active Stocks
 - [`analyticsGetTopGainers`](docs/sdks/analytics/README.md#gettopgainers) - Get Top Gaining Stocks
 - [`analyticsGetTopLosers`](docs/sdks/analytics/README.md#gettoplosers) - Get Top Losing Stocks
 - [`analyticsGetTopVolumeOptions`](docs/sdks/analytics/README.md#gettopvolumeoptions) - Get Top Stock Options by Volume
-- [`analyticsStockScreener`](docs/sdks/analytics/README.md#stockscreener) - Stock Screener
-- [`analyticsTopMostActiveList`](docs/sdks/topmostactive/README.md#list) - Get Most Active Stocks
-- [`calendarsGetConferenceCalls`](docs/sdks/calendars/README.md#getconferencecalls) - Get Conference Calls
-- [`calendarsGetEarnings`](docs/sdks/calendars/README.md#getearnings) - Get Earnings Calendar
-- [`calendarsGetEconomics`](docs/sdks/calendars/README.md#geteconomics) - Get Economics Calendar
-- [`calendarsGetHistoricalData`](docs/sdks/calendars/README.md#gethistoricaldata) - Get Historical Economic Data
-- [`calendarsGetMergersAndAcquisitions`](docs/sdks/calendars/README.md#getmergersandacquisitions) - Get Mergers & Acquisitions
+- [`analyticsScreenStocks`](docs/sdks/analytics/README.md#screenstocks) - Stock Screener
+- [`calendarGetConferenceCalls`](docs/sdks/calendar/README.md#getconferencecalls) - Get Conference Calls
+- [`calendarGetEarnings`](docs/sdks/calendar/README.md#getearnings) - Get Earnings Calendar
+- [`calendarGetEconomics`](docs/sdks/calendar/README.md#geteconomics) - Get Economics Calendar
+- [`calendarGetHistorical`](docs/sdks/calendar/README.md#gethistorical) - Get Historical Economic Data
+- [`calendarGetMergersAndAcquisitions`](docs/sdks/calendar/README.md#getmergersandacquisitions) - Get Mergers & Acquisitions
 - [`chartGetConfig`](docs/sdks/chart/README.md#getconfig) - Get Chart Configuration
 - [`chartGetHistory`](docs/sdks/chart/README.md#gethistory) - Get Historical Chart Data
 - [`chartGetQuotes`](docs/sdks/chart/README.md#getquotes) - Get Real-Time Quotes
-- [`chartGetSymbols`](docs/sdks/chart/README.md#getsymbols) - Get Symbol Information
+- [`chartGetSymbolInfo`](docs/sdks/chart/README.md#getsymbolinfo) - Get Symbol Information
 - [`chartGetTickBased`](docs/sdks/chart/README.md#gettickbased) - Get Tick-Based Chart Data
 - [`chartGetTime`](docs/sdks/chart/README.md#gettime) - Get Server Time
-- [`chartSearchSymbols`](docs/sdks/chart/README.md#searchsymbols) - Search Symbols
-- [`companiesGetPeers`](docs/sdks/companies/README.md#getpeers) - Get Company Peers
-- [`companyGetExecutive`](docs/sdks/company/README.md#getexecutive) - Get Company Executives
-- [`companyGetFinancialMetrics`](docs/sdks/company/README.md#getfinancialmetrics) - Get Company Financial Metrics
+- [`chartSearch`](docs/sdks/chart/README.md#search) - Search Symbols
+- [`companyGetExecutives`](docs/sdks/company/README.md#getexecutives) - Get Company Executives
+- [`companyGetMetrics`](docs/sdks/company/README.md#getmetrics) - Get Company Financial Metrics
+- [`companyGetPeers`](docs/sdks/company/README.md#getpeers) - Get Company Peers
 - [`companyGetProfile`](docs/sdks/company/README.md#getprofile) - Get Company Profile
 - [`corporateActionsGetDividends`](docs/sdks/corporateactions/README.md#getdividends) - Get Dividend History
 - [`corporateActionsGetIpoCalendar`](docs/sdks/corporateactions/README.md#getipocalendar) - Get IPO Calendar
 - [`corporateActionsGetSpinoffs`](docs/sdks/corporateactions/README.md#getspinoffs) - Get Corporate Spinoffs
-- [`corporateActionsGetStockSplit`](docs/sdks/corporateactions/README.md#getstocksplit) - Get Stock Split History
+- [`corporateActionsGetSplits`](docs/sdks/corporateactions/README.md#getsplits) - Get Stock Split History
 - [`corporateActionsGetTenderOffers`](docs/sdks/corporateactions/README.md#gettenderoffers) - Get Tender Offers
 - [`economyGetInflation`](docs/sdks/economy/README.md#getinflation) - Get Latest Inflation Data
 - [`economyGetInflationExpectations`](docs/sdks/economy/README.md#getinflationexpectations) - Get Latest Inflation Expectations
 - [`economyGetTreasuryYields`](docs/sdks/economy/README.md#gettreasuryyields) - Get Latest Treasury Yields
+- [`estimatesGetEarningsSurprises`](docs/sdks/estimates/README.md#getearningssurprises) - Get Earnings Surprises
+- [`estimatesGetEbit`](docs/sdks/estimates/README.md#getebit) - Get EBIT Estimates
+- [`estimatesGetEbitda`](docs/sdks/estimates/README.md#getebitda) - Get EBITDA Estimates
+- [`estimatesGetEps`](docs/sdks/estimates/README.md#geteps) - Get EPS Estimates
+- [`estimatesGetPriceTarget`](docs/sdks/estimates/README.md#getpricetarget) - Get Analyst Price Targets
+- [`estimatesGetRevenue`](docs/sdks/estimates/README.md#getrevenue) - Get Revenue Estimates
+- [`estimatesGetUpgradesDowngrades`](docs/sdks/estimates/README.md#getupgradesdowngrades) - Get Analyst Upgrades & Downgrades
+- [`etfGetCountryAllocation`](docs/sdks/etf/README.md#getcountryallocation) - Get ETF Country Allocation
 - [`etfGetHoldings`](docs/sdks/etf/README.md#getholdings) - Get ETF Holdings
 - [`etfGetProfile`](docs/sdks/etf/README.md#getprofile) - Get ETF Profile
-- [`etfGetSector`](docs/sdks/etf/README.md#getsector) - Get ETF Sector Allocation
-- [`etfsGetCountryAllocation`](docs/sdks/etfs/README.md#getcountryallocation) - Get ETF Country Allocation
+- [`etfGetSectorAllocation`](docs/sdks/etf/README.md#getsectorallocation) - Get ETF Sector Allocation
 - [`filingsGetSec`](docs/sdks/filings/README.md#getsec) - Get SEC Filings
 - [`filingsGetSimilarityIndex`](docs/sdks/filings/README.md#getsimilarityindex) - Get Filings Similarity Index
-- [`financialsCashFlowStatementsGet`](docs/sdks/cashflowstatements/README.md#get) - Get Cash Flow Statements
+- [`financialsGetCashFlowStatements`](docs/sdks/financials/README.md#getcashflowstatements) - Get Cash Flow Statements
 - [`financialsGetIncomeStatements`](docs/sdks/financials/README.md#getincomestatements) - Get Income Statements
 - [`financialsGetRatios`](docs/sdks/financials/README.md#getratios) - Get Financial Ratios
 - [`financialsGetReported`](docs/sdks/financials/README.md#getreported) - Get Reported Financials
@@ -605,109 +609,85 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`financialsGetStatements`](docs/sdks/financials/README.md#getstatements) - Get Financial Statements
 - [`indicesGetBar`](docs/sdks/indices/README.md#getbar) - Get Index Bar Data
 - [`indicesGetBars`](docs/sdks/indices/README.md#getbars) - Get Index Bars Data
-- [`indicesGetByGroup`](docs/sdks/indices/README.md#getbygroup) - Get Indices By Group
 - [`indicesGetChartBars`](docs/sdks/indices/README.md#getchartbars) - Get Index Chart Data
 - [`indicesGetGroups`](docs/sdks/indices/README.md#getgroups) - Get Index Groups
 - [`indicesGetRealtimeValues`](docs/sdks/indices/README.md#getrealtimevalues) - Get Realtime Indices Values
 - [`indicesList`](docs/sdks/indices/README.md#list) - Get Index List
+- [`indicesListByGroup`](docs/sdks/indices/README.md#listbygroup) - Get Indices By Group
 - [`indicesSearch`](docs/sdks/indices/README.md#search) - Search Indices
 - [`logosSearch`](docs/sdks/logos/README.md#search) - Search Company Logos
 - [`logosSync`](docs/sdks/logos/README.md#sync) - Sync Company Logos
-- [`marketDataGetOptionDetails`](docs/sdks/marketdata/README.md#getoptiondetails) - Get option details
-- [`marketDataSearchEtbSymbols`](docs/sdks/marketdata/README.md#searchetbsymbols) - Search Easy-to-Borrow Symbols
-- [`marketDataSearchSymbols`](docs/sdks/marketdata/README.md#searchsymbols) - Search Symbols
-- [`marketEquitiesGetDetails`](docs/sdks/equities/README.md#getdetails) - Get equity details
+- [`marketGetEquityDetails`](docs/sdks/market/README.md#getequitydetails) - Get equity details
 - [`marketGetEtbList`](docs/sdks/market/README.md#getetblist) - Get Easy-to-Borrow List
 - [`marketGetHolidays`](docs/sdks/market/README.md#getholidays) - Get Market Holidays
+- [`marketGetOptionDetails`](docs/sdks/market/README.md#getoptiondetails) - Get option details
 - [`marketGetStatus`](docs/sdks/market/README.md#getstatus) - Get Market Status
+- [`marketSearch`](docs/sdks/market/README.md#search) - Search Symbols
+- [`marketSearchEtbSymbols`](docs/sdks/market/README.md#searchetbsymbols) - Search Easy-to-Borrow Symbols
+- [`newsGet`](docs/sdks/news/README.md#get) - Get Market News
 - [`newsGetById`](docs/sdks/news/README.md#getbyid) - Get News by ID
 - [`newsGetSentiment`](docs/sdks/news/README.md#getsentiment) - Get News Sentiment
-- [`newsList`](docs/sdks/news/README.md#list) - Get Market News
 - [`optionsGetActivity`](docs/sdks/options/README.md#getactivity) - Get Options Activity
 - [`optionsGetChainSnapshot`](docs/sdks/options/README.md#getchainsnapshot) - Get option chain snapshot
-- [`optionsGetContracts`](docs/sdks/options/README.md#getcontracts) - Get Options Contract Symbols
-- [`optionsGetExpiryDates`](docs/sdks/options/README.md#getexpirydates) - Get Options Expiry Dates
+- [`optionsGetContractSnapshot`](docs/sdks/options/README.md#getcontractsnapshot) - Get option contract snapshot
 - [`optionsGetLastTrade`](docs/sdks/options/README.md#getlasttrade) - Get Options Last Trade
-- [`optionsGetOpenCloseData`](docs/sdks/options/README.md#getopenclosedata) - Get Option Open/Close Data
+- [`optionsGetOpenClose`](docs/sdks/options/README.md#getopenclose) - Get Option Open/Close Data
 - [`optionsGetPreviousDay`](docs/sdks/options/README.md#getpreviousday) - Get Previous Day Option Data
 - [`optionsGetQuotes`](docs/sdks/options/README.md#getquotes) - Get Options Quotes
-- [`optionsGetSnapshot`](docs/sdks/options/README.md#getsnapshot) - Get option contract snapshot
 - [`optionsGetTrades`](docs/sdks/options/README.md#gettrades) - Get Options Trades
 - [`optionsGetUnusualActivity`](docs/sdks/options/README.md#getunusualactivity) - Get Options Unusual Activity by Symbol
+- [`optionsListContracts`](docs/sdks/options/README.md#listcontracts) - Get Options Contract Symbols
+- [`optionsListExpiryDates`](docs/sdks/options/README.md#listexpirydates) - Get Options Expiry Dates
 - [`ordersCancel`](docs/sdks/orders/README.md#cancel) - Cancel an order
-- [`ordersCreate`](docs/sdks/orders/README.md#create) - Place an order
-- [`ordersGetHistory`](docs/sdks/orders/README.md#gethistory) - List order history (v2)
+- [`ordersListActive`](docs/sdks/orders/README.md#listactive) - List active orders (v2)
+- [`ordersListHistory`](docs/sdks/orders/README.md#listhistory) - List order history (v2)
+- [`ordersPlace`](docs/sdks/orders/README.md#place) - Place an order
+- [`ordersPlaceAdvancedOrder`](docs/sdks/orders/README.md#placeadvancedorder) - Place an advanced order
 - [`ordersPreview`](docs/sdks/orders/README.md#preview) - Preview order
 - [`ordersReplace`](docs/sdks/orders/README.md#replace) - Replace an order
+- [`ownershipGet`](docs/sdks/ownership/README.md#get) - Get Institutional Ownership
 - [`ownershipGetData`](docs/sdks/ownership/README.md#getdata) - Get Company Ownership Data
-- [`ownershipGetFundData`](docs/sdks/ownership/README.md#getfunddata) - Get Fund Ownership Data
+- [`ownershipGetFund`](docs/sdks/ownership/README.md#getfund) - Get Fund Ownership Data
 - [`ownershipGetInsiderTransactions`](docs/sdks/ownership/README.md#getinsidertransactions) - Get Insider Transactions
-- [`ownershipGetInstitutional`](docs/sdks/ownership/README.md#getinstitutional) - Get Institutional Ownership
-- [`ownershipGetPortfolio`](docs/sdks/ownership/README.md#getportfolio) - Get Institutional Portfolio
-- [`predictionHistoricalDataGet`](docs/sdks/predictionhistoricaldata/README.md#get) - Get historical ticks for a single symbol
-- [`predictionMarketCategoriesList`](docs/sdks/predictionmarketcategories/README.md#list) - List prediction market categories
-- [`predictionMarketsGetBaseEvent`](docs/sdks/predictionmarkets/README.md#getbaseevent) - Get a base event with its events and each event's contracts
-- [`predictionMarketsGetEventContracts`](docs/sdks/predictionmarkets/README.md#geteventcontracts) - Get an event and all contracts under it
-- [`predictionOrdersCreate`](docs/sdks/predictionorders/README.md#create) - Place prediction order
-- [`predictionOrdersGet`](docs/sdks/predictionorders/README.md#get) - Get prediction order
-- [`predictionsBatchGet`](docs/sdks/predictions/README.md#batchget) - Batch historical ticks for up to 5 symbols
-- [`predictionsListOrders`](docs/sdks/predictions/README.md#listorders) - List current prediction orders
+- [`ownershipGetInstitutionalPortfolio`](docs/sdks/ownership/README.md#getinstitutionalportfolio) - Get Institutional Portfolio
+- [`predictionsHistoryBatchGet`](docs/sdks/history/README.md#batchget) - Batch historical ticks for up to 5 symbols
+- [`predictionsHistoryGet`](docs/sdks/history/README.md#get) - Get historical ticks for a single symbol
+- [`predictionsMarketsGetBaseEvent`](docs/sdks/markets/README.md#getbaseevent) - Get a base event with its events and each event's contracts
 - [`predictionsMarketsGetElectionMap`](docs/sdks/markets/README.md#getelectionmap) - Get every race of an election cycle with its candidates' prices
-- [`predictionsMarketsSearch`](docs/sdks/predictionsmarkets/README.md#search) - Search contracts, events or base events
-- [`predictionsOrdersCancelPredictionOrder`](docs/sdks/predictionsorders/README.md#cancelpredictionorder) - Cancel prediction order
-- [`predictionsOrdersGetPredictionMassCancel`](docs/sdks/predictionsorders/README.md#getpredictionmasscancel) - Get prediction mass cancel
-- [`predictionsOrdersListPredictionMassCancels`](docs/sdks/predictionsorders/README.md#listpredictionmasscancels) - List prediction mass cancels
-- [`predictionsOrdersListPredictionOrderHistory`](docs/sdks/predictionsorders/README.md#listpredictionorderhistory) - List prediction order history
-- [`predictionsOrdersMassCancelPredictionOrders`](docs/sdks/predictionsorders/README.md#masscancelpredictionorders) - Mass cancel prediction orders
-- [`predictionsOrdersReplacePredictionOrder`](docs/sdks/predictionsorders/README.md#replacepredictionorder) - Replace prediction order
+- [`predictionsMarketsGetEventContracts`](docs/sdks/markets/README.md#geteventcontracts) - Get an event and all contracts under it
+- [`predictionsMarketsListCategories`](docs/sdks/markets/README.md#listcategories) - List prediction market categories
+- [`predictionsMarketsSearch`](docs/sdks/markets/README.md#search) - Search contracts, events or base events
+- [`predictionsOrdersCancel`](docs/sdks/predictionsorders/README.md#cancel) - Cancel prediction order
+- [`predictionsOrdersGetMassCancel`](docs/sdks/predictionsorders/README.md#getmasscancel) - Get prediction mass cancel
+- [`predictionsOrdersGetOrder`](docs/sdks/predictionsorders/README.md#getorder) - Get prediction order
+- [`predictionsOrdersList`](docs/sdks/predictionsorders/README.md#list) - List current prediction orders
+- [`predictionsOrdersListHistory`](docs/sdks/predictionsorders/README.md#listhistory) - List prediction order history
+- [`predictionsOrdersListMassCancels`](docs/sdks/predictionsorders/README.md#listmasscancels) - List prediction mass cancels
+- [`predictionsOrdersMassCancel`](docs/sdks/predictionsorders/README.md#masscancel) - Mass cancel prediction orders
+- [`predictionsOrdersPlace`](docs/sdks/predictionsorders/README.md#place) - Place prediction order
+- [`predictionsOrdersReplace`](docs/sdks/predictionsorders/README.md#replace) - Replace prediction order
 - [`signalsGetBullBear`](docs/sdks/signals/README.md#getbullbear) - Get Bull & Bear Analysis
-- [`stockAlternativeGetBankBranch`](docs/sdks/stockalternative/README.md#getbankbranch) - Get Bank Branch
-- [`stockAlternativeGetCongressionalTrading`](docs/sdks/stockalternative/README.md#getcongressionaltrading) - Get Congressional Trading
-- [`stockAlternativeGetCovid19US`](docs/sdks/stockalternative/README.md#getcovid19us) - Get COVID-19 US
-- [`stockAlternativeGetEarningsCallLive`](docs/sdks/stockalternative/README.md#getearningscalllive) - Get Earnings Call Live
-- [`stockAlternativeGetEarningsQualityScore`](docs/sdks/stockalternative/README.md#getearningsqualityscore) - Get Earnings Quality Score
-- [`stockAlternativeGetEsg`](docs/sdks/stockalternative/README.md#getesg) - Get Company ESG
-- [`stockAlternativeGetFDAAdvisoryCommitteeCalendar`](docs/sdks/stockalternative/README.md#getfdaadvisorycommitteecalendar) - Get FDA Advisory Committee Calendar
-- [`stockAlternativeGetHistoricalESG`](docs/sdks/stockalternative/README.md#gethistoricalesg) - Get Historical ESG
-- [`stockAlternativeGetInvestmentTheme`](docs/sdks/stockalternative/README.md#getinvestmenttheme) - Get Investment Theme
-- [`stockAlternativeGetPresentation`](docs/sdks/stockalternative/README.md#getpresentation) - Get Company Presentation
-- [`stockAlternativeGetSocialSentiment`](docs/sdks/stockalternative/README.md#getsocialsentiment) - Get Social Sentiment
-- [`stockAlternativeGetSupplyChain`](docs/sdks/stockalternative/README.md#getsupplychain) - Get Supply Chain
-- [`stockAlternativeGetTranscriptsList`](docs/sdks/stockalternative/README.md#gettranscriptslist) - Get Transcripts List
-- [`stockAlternativeGetUsaSpending`](docs/sdks/stockalternative/README.md#getusaspending) - Get USA Spending
-- [`stockAlternativeGetUsptoPatent`](docs/sdks/stockalternative/README.md#getusptopatent) - Get USPTO Patent
-- [`stockAlternativeGetVisaApplication`](docs/sdks/stockalternative/README.md#getvisaapplication) - Get Visa Application (H1-B)
-- [`stockAlternativesGetLobbying`](docs/sdks/stockalternatives/README.md#getlobbying) - Get Lobbying
-- [`stockAlternativesGetTranscripts`](docs/sdks/stockalternatives/README.md#gettranscripts) - Get Transcript by ID
-- [`stockEstimatesGetEarnings`](docs/sdks/stockestimates/README.md#getearnings) - Get Earnings Surprises
-- [`stockEstimatesGetEbitdaEstimate`](docs/sdks/stockestimates/README.md#getebitdaestimate) - Get EBITDA Estimates
-- [`stockEstimatesGetEBITEstimate`](docs/sdks/stockestimates/README.md#getebitestimate) - Get EBIT Estimates
-- [`stockEstimatesGetEpsEstimate`](docs/sdks/stockestimates/README.md#getepsestimate) - Get EPS Estimates
-- [`stockEstimatesGetPriceTarget`](docs/sdks/stockestimates/README.md#getpricetarget) - Get Analyst Price Targets
-- [`stockEstimatesGetRevenueEstimate`](docs/sdks/stockestimates/README.md#getrevenueestimate) - Get Revenue Estimates
-- [`stockEstimatesGetUpgradeDowngrade`](docs/sdks/stockestimates/README.md#getupgradedowngrade) - Get Analyst Upgrades & Downgrades
 - [`stocksGetAggregates`](docs/sdks/stocks/README.md#getaggregates) - Get Aggregate Bars
-- [`stocksGetDailySummary`](docs/sdks/stocks/README.md#getdailysummary) - Get Daily Market Summary
 - [`stocksGetLastQuote`](docs/sdks/stocks/README.md#getlastquote) - Get Last Quote (NBBO)
 - [`stocksGetLastTrade`](docs/sdks/stocks/README.md#getlasttrade) - Get Last Trade
+- [`stocksGetMarketSummary`](docs/sdks/stocks/README.md#getmarketsummary) - Get Daily Market Summary
 - [`stocksGetOpenClose`](docs/sdks/stocks/README.md#getopenclose) - Get Daily Ticker Summary
-- [`stocksGetPrevDay`](docs/sdks/stocks/README.md#getprevday) - Get Previous Day Bar
+- [`stocksGetPreviousDay`](docs/sdks/stocks/README.md#getpreviousday) - Get Previous Day Bar
 - [`stocksGetQuotes`](docs/sdks/stocks/README.md#getquotes) - Get Stock Quotes (NBBO)
 - [`stocksGetSnapshot`](docs/sdks/stocks/README.md#getsnapshot) - Get Full Market Snapshot
 - [`stocksGetTrades`](docs/sdks/stocks/README.md#gettrades) - Get Stock Trades
 - [`stocksGetUnifiedSnapshot`](docs/sdks/stocks/README.md#getunifiedsnapshot) - Get Unified Snapshot
+- [`technicalAnalysisGetAggregateIndicators`](docs/sdks/technicalanalysis/README.md#getaggregateindicators) - Get Aggregate Technical Indicators
 - [`technicalAnalysisGetIndicator`](docs/sdks/technicalanalysis/README.md#getindicator) - Get Technical Indicator Data
-- [`technicalAnalysisGetPattern`](docs/sdks/technicalanalysis/README.md#getpattern) - Get Technical Patterns
+- [`technicalAnalysisGetPatterns`](docs/sdks/technicalanalysis/README.md#getpatterns) - Get Technical Patterns
 - [`technicalAnalysisGetSupportResistance`](docs/sdks/technicalanalysis/README.md#getsupportresistance) - Get Support & Resistance Levels
-- [`technicalAnalysisGetTechnicalIndicator`](docs/sdks/technicalanalysis/README.md#gettechnicalindicator) - Get Aggregate Technical Indicators
-- [`usersAccountsList`](docs/sdks/usersaccounts/README.md#list) - Get User Accounts
-- [`usersGetUserInfo`](docs/sdks/users/README.md#getuserinfo) - Get User Info
-- [`watchlistsCreate`](docs/sdks/watchlists/README.md#create) - Create Watchlist
-- [`watchlistsDelete`](docs/sdks/watchlists/README.md#delete) - Delete Watchlist
-- [`watchlistsGet`](docs/sdks/watchlists/README.md#get) - Get Watchlist
-- [`watchlistsList`](docs/sdks/watchlists/README.md#list) - List Watchlists
-- [`watchlistsReplaceAll`](docs/sdks/watchlists/README.md#replaceall) - Replace All Watchlists
-- [`watchlistsUpdate`](docs/sdks/watchlists/README.md#update) - Update Watchlist
+- [`usersGetInfo`](docs/sdks/users/README.md#getinfo) - Get User Info
+- [`watchlistCreate`](docs/sdks/watchlist/README.md#create) - Create Watchlist
+- [`watchlistDelete`](docs/sdks/watchlist/README.md#delete) - Delete Watchlist
+- [`watchlistGet`](docs/sdks/watchlist/README.md#get) - Get Watchlist
+- [`watchlistList`](docs/sdks/watchlist/README.md#list) - List Watchlists
+- [`watchlistReplaceAll`](docs/sdks/watchlist/README.md#replaceall) - Replace All Watchlists
+- [`watchlistUpdateWatchlist`](docs/sdks/watchlist/README.md#updatewatchlist) - Update Watchlist
 
 </details>
 <!-- End Standalone functions [standalone-funcs] -->
@@ -735,9 +715,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.accounts.orders.listActive({
-    id: "TEST-ACCOUNT-001",
-  });
+  const result = await financeDev.analytics.getInsights();
 
   for await (const page of result) {
     console.log(page);
@@ -879,8 +857,8 @@ run();
 ### Error Classes
 **Primary errors:**
 * [`FinanceDevAPIError`](./src/models/errors/finance-dev-api-error.ts): The base class for HTTP error responses.
-  * [`ErrorResponse`](./src/models/errors/error-response.ts): Flat error body: an `error` string, with optional structured `codes` and additional `metadata`. *
   * [`AuthenticationErrorEnvelope`](./src/models/errors/authentication-error-envelope.ts): JSON envelope where `error` is a nested object (`type`, `code`, `message`, …). Many services use this shape for 400, 401, 403, 404, and 5xx when using the shared HTTP error format. *
+  * [`ErrorResponse`](./src/models/errors/error-response.ts): Flat error body: an `error` string, with optional structured `codes` and additional `metadata`. *
 
 <details><summary>Less common errors (8)</summary>
 
@@ -895,8 +873,8 @@ run();
 
 
 **Inherit from [`FinanceDevAPIError`](./src/models/errors/finance-dev-api-error.ts)**:
-* [`PredOrdersErrorEnvelope`](./src/models/errors/pred-orders-error-envelope.ts): Invalid request. `INVALID_ORDER` carries the reason in `message`; on placement this includes refusals from order entry and the venue (price, tick size, account setup). Applicable to 9 of 159 methods.*
-* [`ErrorEnvelope`](./src/models/errors/error-envelope.ts): Prediction-market error envelope. Returned by historical-data and prediction-market reference endpoints on 400/404/500/502. Applicable to 7 of 159 methods.*
+* [`PredOrdersErrorEnvelope`](./src/models/errors/pred-orders-error-envelope.ts): Invalid request. `INVALID_ORDER` carries the reason in `message`; on placement this includes refusals from order entry and the venue (price, tick size, account setup). Applicable to 9 of 160 methods.*
+* [`ErrorEnvelope`](./src/models/errors/error-envelope.ts): Prediction-market error envelope. Returned by historical-data and prediction-market reference endpoints on 400/404/500/502. Applicable to 7 of 160 methods.*
 * [`ResponseValidationError`](./src/models/errors/response-validation-error.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>

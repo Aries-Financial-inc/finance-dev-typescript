@@ -6,10 +6,10 @@
 import { chartGetConfig } from "../funcs/chart-get-config.js";
 import { chartGetHistory } from "../funcs/chart-get-history.js";
 import { chartGetQuotes } from "../funcs/chart-get-quotes.js";
-import { chartGetSymbols } from "../funcs/chart-get-symbols.js";
+import { chartGetSymbolInfo } from "../funcs/chart-get-symbol-info.js";
 import { chartGetTickBased } from "../funcs/chart-get-tick-based.js";
 import { chartGetTime } from "../funcs/chart-get-time.js";
-import { chartSearchSymbols } from "../funcs/chart-search-symbols.js";
+import { chartSearch } from "../funcs/chart-search.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -71,11 +71,11 @@ export class Chart extends ClientSDK {
    * @remarks
    * Searches for trading symbols (stocks, indices, options, futures) based on a query string. Returns a list of matching symbols with symbol, ticker, description, exchange, and type. Supports equities, options (prefix query with '.'), and futures (prefix with '/'). Useful for symbol search autocomplete in charting UIs.
    */
-  async searchSymbols(
+  async search(
     request: operations.SearchSymbolsRequest,
     options?: RequestOptions,
   ): Promise<Array<models.SearchSymbolItem>> {
-    return unwrapAsync(chartSearchSymbols(
+    return unwrapAsync(chartSearch(
       this,
       request,
       options,
@@ -88,11 +88,11 @@ export class Chart extends ClientSDK {
    * @remarks
    * Retrieves detailed symbol information for charting: exchange, timezone, session, supported resolutions, price scale, format. Required for TradingView-style chart setup. For **futures**, symbol must start with '/' (e.g., /ES, /NQ).
    */
-  async getSymbols(
+  async getSymbolInfo(
     request: operations.GetSymbolInfoRequest,
     options?: RequestOptions,
   ): Promise<models.SymbolInfo> {
-    return unwrapAsync(chartGetSymbols(
+    return unwrapAsync(chartGetSymbolInfo(
       this,
       request,
       options,

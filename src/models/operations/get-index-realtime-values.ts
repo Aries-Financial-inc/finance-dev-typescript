@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetIndexRealtimeValuesRequest = {
@@ -27,13 +28,15 @@ export type GetIndexRealtimeValuesRequest$Outbound = {
 export const GetIndexRealtimeValuesRequest$outboundSchema: z.ZodMiniType<
   GetIndexRealtimeValuesRequest$Outbound,
   GetIndexRealtimeValuesRequest
-> = z.object({
-  identifiers: z.string(),
-  identifierType: z._default(
-    models.IndicesIdentifierType$outboundSchema,
-    "Symbol",
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifiers: z.string(),
+    identifierType: z._default(
+      models.IndicesIdentifierType$outboundSchema,
+      "Symbol",
+    ),
+  })
+);
 
 export function getIndexRealtimeValuesRequestToJSON(
   getIndexRealtimeValuesRequest: GetIndexRealtimeValuesRequest,

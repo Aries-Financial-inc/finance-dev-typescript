@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -40,19 +40,21 @@ export type AuthenticationErrorDetail = {
 export const AuthenticationErrorDetail$inboundSchema: z.ZodMiniType<
   AuthenticationErrorDetail,
   unknown
-> = z.pipe(
-  z.object({
-    code: types.optional(types.string()),
-    details: types.optional(z.record(z.string(), z.any())),
-    message: types.optional(types.string()),
-    request_id: types.optional(types.string()),
-    type: types.optional(types.string()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "request_id": "requestId",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      code: types.optional(types.string()),
+      details: types.optional(z.record(z.string(), z.any())),
+      message: types.optional(types.string()),
+      request_id: types.optional(types.string()),
+      type: types.optional(types.string()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "request_id": "requestId",
+      });
+    }),
+  )
 );
 
 export function authenticationErrorDetailFromJSON(

@@ -69,7 +69,7 @@ test("Technicalanalysis Get Technical Patterns Default", async () => {
     },
   });
 
-  const result = await financeDev.technicalAnalysis.getPattern({
+  const result = await financeDev.technicalAnalysis.getPatterns({
     symbol: "AAPL",
     resolution: "M",
   });
@@ -157,7 +157,7 @@ test("Technicalanalysis Get Aggregate Technical Indicators Default", async () =>
     },
   });
 
-  const result = await financeDev.technicalAnalysis.getTechnicalIndicator({
+  const result = await financeDev.technicalAnalysis.getAggregateIndicators({
     symbol: "AAPL",
     resolution: "D",
   });

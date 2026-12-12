@@ -6,7 +6,7 @@
 
 * [getBar](#getbar) - Get Index Bar Data
 * [getBars](#getbars) - Get Index Bars Data
-* [getByGroup](#getbygroup) - Get Indices By Group
+* [listByGroup](#listbygroup) - Get Indices By Group
 * [getChartBars](#getchartbars) - Get Index Chart Data
 * [getGroups](#getgroups) - Get Index Groups
 * [list](#list) - Get Index List
@@ -203,7 +203,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getByGroup
+## listByGroup
 
 Retrieve all market indices belonging to a specific group category. Returns detailed information about indices within groups like Technology, Healthcare, International, or Custom portfolios.
 
@@ -221,7 +221,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.indices.getByGroup({
+  const result = await financeDev.indices.listByGroup({
     indexGroup: "IND_CBOM",
   });
 
@@ -237,7 +237,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { indicesGetByGroup } from "@ariesdotcom/finance-dev/funcs/indices-get-by-group.js";
+import { indicesListByGroup } from "@ariesdotcom/finance-dev/funcs/indices-list-by-group.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -249,14 +249,14 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await indicesGetByGroup(financeDev, {
+  const res = await indicesListByGroup(financeDev, {
     indexGroup: "IND_CBOM",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("indicesGetByGroup failed:", res.error);
+    console.log("indicesListByGroup failed:", res.error);
   }
 }
 

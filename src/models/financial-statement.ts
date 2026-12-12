@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -91,26 +91,28 @@ export type FinancialStatement = {
 export const FinancialStatement$inboundSchema: z.ZodMiniType<
   FinancialStatement,
   unknown
-> = z.object({
-  costOfGoodsSold: types.optional(types.number()),
-  dilutedAverageSharesOutstanding: types.optional(types.number()),
-  dilutedEPS: types.optional(types.number()),
-  ebit: types.optional(types.number()),
-  grossIncome: types.optional(types.number()),
-  interestIncomeExpense: types.optional(types.number()),
-  netIncome: types.optional(types.number()),
-  netIncomeAfterTaxes: types.optional(types.number()),
-  nonRecurringItems: types.optional(types.number()),
-  period: types.optional(types.string()),
-  pretaxIncome: types.optional(types.number()),
-  provisionforIncomeTaxes: types.optional(types.number()),
-  researchDevelopment: types.optional(types.number()),
-  revenue: types.optional(types.number()),
-  sgaExpense: types.optional(types.number()),
-  totalOperatingExpense: types.optional(types.number()),
-  totalOtherIncomeExpenseNet: types.optional(types.number()),
-  year: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    costOfGoodsSold: types.optional(types.number()),
+    dilutedAverageSharesOutstanding: types.optional(types.number()),
+    dilutedEPS: types.optional(types.number()),
+    ebit: types.optional(types.number()),
+    grossIncome: types.optional(types.number()),
+    interestIncomeExpense: types.optional(types.number()),
+    netIncome: types.optional(types.number()),
+    netIncomeAfterTaxes: types.optional(types.number()),
+    nonRecurringItems: types.optional(types.number()),
+    period: types.optional(types.string()),
+    pretaxIncome: types.optional(types.number()),
+    provisionforIncomeTaxes: types.optional(types.number()),
+    researchDevelopment: types.optional(types.number()),
+    revenue: types.optional(types.number()),
+    sgaExpense: types.optional(types.number()),
+    totalOperatingExpense: types.optional(types.number()),
+    totalOtherIncomeExpenseNet: types.optional(types.number()),
+    year: types.optional(types.number()),
+  })
+);
 
 export function financialStatementFromJSON(
   jsonString: string,

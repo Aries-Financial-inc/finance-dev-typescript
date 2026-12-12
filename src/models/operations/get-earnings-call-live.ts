@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetEarningsCallLiveRequest = {
   /**
@@ -31,21 +32,19 @@ export type GetEarningsCallLiveRequest$Outbound = {
 export const GetEarningsCallLiveRequest$outboundSchema: z.ZodMiniType<
   GetEarningsCallLiveRequest$Outbound,
   GetEarningsCallLiveRequest
-> = z.object({
-  from: z.optional(
-    z.pipe(
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    from: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  to: z.optional(
-    z.pipe(
+    )),
+    to: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  symbol: z.optional(z.string()),
-});
+    )),
+    symbol: z.optional(z.string()),
+  })
+);
 
 export function getEarningsCallLiveRequestToJSON(
   getEarningsCallLiveRequest: GetEarningsCallLiveRequest,

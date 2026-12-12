@@ -3,15 +3,33 @@
  * @generated-id: 2194eec1bd9c
  */
 
+import { etfGetCountryAllocation } from "../funcs/etf-get-country-allocation.js";
 import { etfGetHoldings } from "../funcs/etf-get-holdings.js";
 import { etfGetProfile } from "../funcs/etf-get-profile.js";
-import { etfGetSector } from "../funcs/etf-get-sector.js";
+import { etfGetSectorAllocation } from "../funcs/etf-get-sector-allocation.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
 export class Etf extends ClientSDK {
+  /**
+   * Get ETF Country Allocation
+   *
+   * @remarks
+   * Retrieve ETF geographic allocation showing percentage exposure to different countries and regions for assessing international diversification.
+   */
+  async getCountryAllocation(
+    request: operations.GetEtfCountryAllocationRequest,
+    options?: RequestOptions,
+  ): Promise<models.EtfCountryAllocationResponse> {
+    return unwrapAsync(etfGetCountryAllocation(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * Get ETF Holdings
    *
@@ -54,11 +72,11 @@ export class Etf extends ClientSDK {
    * @remarks
    * Retrieve ETF sector allocation breakdown showing percentage exposure to different industries such as technology, healthcare, and financials.
    */
-  async getSector(
+  async getSectorAllocation(
     request: operations.GetEtfSectorAllocationRequest,
     options?: RequestOptions,
   ): Promise<models.EtfSectorAllocationResponse> {
-    return unwrapAsync(etfGetSector(
+    return unwrapAsync(etfGetSectorAllocation(
       this,
       request,
       options,

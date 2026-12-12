@@ -8,6 +8,153 @@ import { FinanceDev } from "../index.js";
 import { Decimal } from "../types/index.js";
 import { createTestHTTPClient } from "./test-client.js";
 
+test("Markets Get Base Event", async () => {
+  const testHttpClient = createTestHTTPClient("getBaseEvent");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+  });
+
+  const result = await financeDev.predictions.markets.getBaseEvent({
+    baseEventId: "UNR",
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    data: {
+      baseEvent: {
+        baseEventId: "<id>",
+        categoryLevels: [
+          "Economic Indicators",
+          "Labor",
+          "United States",
+        ],
+        displayName: "US Unemployment Rate",
+        firstSeenAt: new Date("2024-09-06T05:59:28.906Z"),
+        lastSyncedAt: new Date("2025-10-02T11:47:14.927Z"),
+      },
+      events: [],
+    },
+    success: true,
+  });
+});
+
+test("Markets Get Event Contracts", async () => {
+  const testHttpClient = createTestHTTPClient("getEventContracts");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+  });
+
+  const result = await financeDev.predictions.markets.getEventContracts({
+    eventId: "HORC_1126",
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    data: {
+      contracts: [
+        {
+          baseEventId: "<id>",
+          candidateStatus: "C",
+          eventId: "<id>",
+          frontRunner: true,
+          incumbent: false,
+          lastSyncedAt: new Date("2024-08-22T02:52:07.818Z"),
+          nonTradable: true,
+          party: "O",
+          photo: {
+            credit: "Gage Skidmore",
+            license: "CC BY-SA 4.0",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+            url: "https://grubby-fisherman.org",
+          },
+          state: "Pennsylvania",
+          symbol: "<value>",
+          symbolSubTypes: [],
+          tickSize: new Decimal("0.01"),
+          tradable: false,
+        },
+      ],
+      event: {
+        baseEventId: "<id>",
+        eventId: "<id>",
+        lastSyncedAt: new Date("2025-09-06T06:35:19.053Z"),
+        timeSpecifier: "2026.06",
+      },
+    },
+    success: true,
+  });
+});
+
+test("Markets Search", async () => {
+  const testHttpClient = createTestHTTPClient("search");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+  });
+
+  const result = await financeDev.predictions.markets.search({
+    q: "unemployment june",
+    state: "ACTIVE",
+    baseEventId: "UNR",
+    eventId: "UNR_0822",
+    category: "Elections > United States House",
+    page: 1,
+    perPage: 20,
+  });
+  expect(result).toBeDefined();
+  expect(result!.result).toBeDefined();
+  expect(result!.result).toEqual({
+    data: {
+      found: 161806,
+      hits: [
+        {
+          baseEventId: "<id>",
+          contracts: [],
+          contractsFound: 596463,
+          eventId: "<id>",
+        },
+      ],
+      page: 337360,
+      perPage: 440776,
+      type: "events",
+    },
+    success: true,
+  });
+});
+
+test("Markets List Categories", async () => {
+  const testHttpClient = createTestHTTPClient("listCategories");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+  });
+
+  const result = await financeDev.predictions.markets.listCategories();
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    data: {
+      categories: [
+        {
+          children: [
+            {
+              name: "United States House",
+              path: "Elections > United States House",
+            },
+          ],
+          name: "United States House",
+          path: "Elections > United States House",
+        },
+      ],
+    },
+    success: true,
+  });
+});
+
 test("Markets Get Election Map", async () => {
   const testHttpClient = createTestHTTPClient("getElectionMap");
 
@@ -85,6 +232,312 @@ test("Markets Get Election Map", async () => {
           ],
         },
       ],
+    },
+    success: true,
+  });
+});
+
+test("Markets Search Base Events", async () => {
+  const testHttpClient = createTestHTTPClient("search-base-events");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+  });
+
+  const result = await financeDev.predictions.markets.search({
+    q: "unemployment june",
+    state: "ACTIVE",
+    baseEventId: "UNR",
+    eventId: "UNR_0822",
+    category: "Elections > United States House",
+    page: 1,
+    perPage: 20,
+  });
+  expect(result).toBeDefined();
+  expect(result!.result).toBeDefined();
+  expect(result!.result).toEqual({
+    data: {
+      found: 1110,
+      hits: [
+        {
+          baseEventId: "HORC",
+          contracts: [
+            {
+              baseEventId: "HORC",
+              candidateStatus: "C",
+              evaluationType: "==",
+              eventDisplayName:
+                "US House of Representatives Control November 2026",
+              eventId: "HORC_1126",
+              eventQuestion:
+                "Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+              expirationDate: new Date("2027-01-04T00:00:00Z"),
+              frontRunner: true,
+              incumbent: false,
+              lastTradeDate: new Date("2027-01-04T00:00:00Z"),
+              openInterest: 1309471,
+              party: "R",
+              photo: {
+                credit: "Gage Skidmore",
+                license: "CC BY-SA 4.0",
+                licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+                sourceUrl:
+                  "https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+                url: "https://perfumed-godfather.net/",
+              },
+              question:
+                "Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+              startDate: new Date("2025-04-02T00:00:00Z"),
+              state: "ACTIVE",
+              strikeValue: "Republican",
+              symbol: "HORC_1126_Republican",
+              symbolSubTypes: [
+                "YES",
+                "NO",
+              ],
+              tickSize: new Decimal("0.01"),
+              timeSpecifier: "2026.11",
+              tradable: true,
+              underlyingSpec:
+                "The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+            },
+            {
+              baseEventId: "HORC",
+              candidateStatus: "C",
+              evaluationType: "==",
+              eventDisplayName:
+                "US House of Representatives Control November 2026",
+              eventId: "HORC_1126",
+              eventQuestion:
+                "Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+              expirationDate: new Date("2027-01-04T00:00:00Z"),
+              frontRunner: false,
+              incumbent: true,
+              lastTradeDate: new Date("2027-01-04T00:00:00Z"),
+              openInterest: 1204730,
+              party: "R",
+              photo: {
+                credit: "Gage Skidmore",
+                license: "CC BY-SA 4.0",
+                licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+                sourceUrl:
+                  "https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+                url: "https://perfumed-godfather.net/",
+              },
+              question:
+                "Will the Democratic Party win a majority in the United States House of Representatives in the 2026 general election?",
+              startDate: new Date("2024-11-27T00:00:00Z"),
+              state: "ACTIVE",
+              strikeValue: "Democratic",
+              symbol: "HORC_1126_Democratic",
+              symbolSubTypes: [
+                "YES",
+                "NO",
+              ],
+              tickSize: new Decimal("0.01"),
+              timeSpecifier: "2026.11",
+              tradable: true,
+              underlyingSpec:
+                "The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+            },
+          ],
+          contractsFound: 3,
+          openInterest: 2514201,
+          underlyingSpec:
+            "The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+        },
+      ],
+      page: 1,
+      perPage: 1,
+      type: "base-events",
+    },
+    success: true,
+  });
+});
+
+test("Markets Search Contracts", async () => {
+  const testHttpClient = createTestHTTPClient("search-contracts");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+  });
+
+  const result = await financeDev.predictions.markets.search({
+    q: "unemployment june",
+    state: "ACTIVE",
+    baseEventId: "UNR",
+    eventId: "UNR_0822",
+    category: "Elections > United States House",
+    page: 1,
+    perPage: 20,
+  });
+  expect(result).toBeDefined();
+  expect(result!.result).toBeDefined();
+  expect(result!.result).toEqual({
+    data: {
+      found: 35000,
+      hits: [
+        {
+          baseEventId: "HORC",
+          candidateStatus: "C",
+          evaluationType: "==",
+          eventDisplayName: "US House of Representatives Control November 2026",
+          eventId: "HORC_1126",
+          eventQuestion:
+            "Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+          expirationDate: new Date("2027-01-04T00:00:00Z"),
+          frontRunner: true,
+          incumbent: true,
+          lastTradeDate: new Date("2027-01-04T00:00:00Z"),
+          openInterest: 1309471,
+          party: "R",
+          photo: null,
+          question:
+            "Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+          startDate: new Date("2025-04-02T00:00:00Z"),
+          state: "ACTIVE",
+          strikeValue: "Republican",
+          symbol: "HORC_1126_Republican",
+          symbolSubTypes: [
+            "YES",
+            "NO",
+          ],
+          tickSize: new Decimal("0.01"),
+          timeSpecifier: "2026.11",
+          tradable: true,
+          underlyingSpec:
+            "The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+        },
+      ],
+      page: 1,
+      perPage: 1,
+      type: "contracts",
+    },
+    success: true,
+  });
+});
+
+test("Markets Search Events", async () => {
+  const testHttpClient = createTestHTTPClient("search-events");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+  });
+
+  const result = await financeDev.predictions.markets.search({
+    q: "unemployment june",
+    state: "ACTIVE",
+    baseEventId: "UNR",
+    eventId: "UNR_0822",
+    category: "Elections > United States House",
+    page: 1,
+    perPage: 20,
+  });
+  expect(result).toBeDefined();
+  expect(result!.result).toBeDefined();
+  expect(result!.result).toEqual({
+    data: {
+      found: 4005,
+      hits: [
+        {
+          baseEventId: "HORC",
+          contracts: [
+            {
+              baseEventId: "HORC",
+              candidateStatus: "C",
+              evaluationType: "==",
+              eventDisplayName:
+                "US House of Representatives Control November 2026",
+              eventId: "HORC_1126",
+              eventQuestion:
+                "Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+              expirationDate: new Date("2027-01-04T00:00:00Z"),
+              frontRunner: true,
+              incumbent: true,
+              lastTradeDate: new Date("2027-01-04T00:00:00Z"),
+              openInterest: 1309471,
+              party: "D",
+              photo: {
+                credit: "Gage Skidmore",
+                license: "CC BY-SA 4.0",
+                licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+                sourceUrl:
+                  "https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+                url: "https://perfumed-godfather.net/",
+              },
+              question:
+                "Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+              startDate: new Date("2025-04-02T00:00:00Z"),
+              state: "ACTIVE",
+              strikeValue: "Republican",
+              symbol: "HORC_1126_Republican",
+              symbolSubTypes: [
+                "YES",
+                "NO",
+              ],
+              tickSize: new Decimal("0.01"),
+              timeSpecifier: "2026.11",
+              tradable: true,
+              underlyingSpec:
+                "The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+            },
+            {
+              baseEventId: "HORC",
+              candidateStatus: "C",
+              evaluationType: "==",
+              eventDisplayName:
+                "US House of Representatives Control November 2026",
+              eventId: "HORC_1126",
+              eventQuestion:
+                "Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+              expirationDate: new Date("2027-01-04T00:00:00Z"),
+              frontRunner: true,
+              incumbent: true,
+              lastTradeDate: new Date("2027-01-04T00:00:00Z"),
+              openInterest: 1204730,
+              party: "R",
+              photo: {
+                credit: "Gage Skidmore",
+                license: "CC BY-SA 4.0",
+                licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+                sourceUrl:
+                  "https://commons.wikimedia.org/wiki/File:K_Paxton.jpg",
+                url: "https://perfumed-godfather.net/",
+              },
+              question:
+                "Will the Democratic Party win a majority in the United States House of Representatives in the 2026 general election?",
+              startDate: new Date("2024-11-27T00:00:00Z"),
+              state: "ACTIVE",
+              strikeValue: "Democratic",
+              symbol: "HORC_1126_Democratic",
+              symbolSubTypes: [
+                "YES",
+                "NO",
+              ],
+              tickSize: new Decimal("0.01"),
+              timeSpecifier: "2026.11",
+              tradable: true,
+              underlyingSpec:
+                "The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+            },
+          ],
+          contractsFound: 2,
+          eventDisplayName: "US House of Representatives Control November 2026",
+          eventId: "HORC_1126",
+          eventQuestion:
+            "Will the Republican Party win a majority in the United States House of Representatives in the 2026 general election?",
+          openInterest: 2514201,
+          timeSpecifier: "2026.11",
+          underlyingSpec:
+            "The underlying is the political party whose members control at least 218 seats in the US House of Representatives on January 3rd of the year following a Congressional election. The list of US Representatives at the convening of each Congress is published January 4th on Congress.gov.",
+        },
+      ],
+      page: 1,
+      perPage: 1,
+      type: "events",
     },
     success: true,
   });

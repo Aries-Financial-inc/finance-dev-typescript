@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -80,15 +80,17 @@ export type RevenueEstimatesResponse = {
 export const RevenueEstimatesResponseData$inboundSchema: z.ZodMiniType<
   RevenueEstimatesResponseData,
   unknown
-> = z.object({
-  numberAnalysts: types.optional(types.number()),
-  period: types.optional(types.string()),
-  quarter: types.optional(types.number()),
-  revenueAvg: types.optional(types.number()),
-  revenueHigh: types.optional(types.number()),
-  revenueLow: types.optional(types.number()),
-  year: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    numberAnalysts: types.optional(types.number()),
+    period: types.optional(types.string()),
+    quarter: types.optional(types.number()),
+    revenueAvg: types.optional(types.number()),
+    revenueHigh: types.optional(types.number()),
+    revenueLow: types.optional(types.number()),
+    year: types.optional(types.number()),
+  })
+);
 
 export function revenueEstimatesResponseDataFromJSON(
   jsonString: string,
@@ -104,13 +106,15 @@ export function revenueEstimatesResponseDataFromJSON(
 export const RevenueEstimates$inboundSchema: z.ZodMiniType<
   RevenueEstimates,
   unknown
-> = z.object({
-  data: types.optional(
-    z.array(z.lazy(() => RevenueEstimatesResponseData$inboundSchema)),
-  ),
-  freq: types.optional(ReportingFrequency$inboundSchema),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.array(z.lazy(() => RevenueEstimatesResponseData$inboundSchema)),
+    ),
+    freq: types.optional(ReportingFrequency$inboundSchema),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function revenueEstimatesFromJSON(
   jsonString: string,
@@ -126,11 +130,13 @@ export function revenueEstimatesFromJSON(
 export const RevenueEstimatesResponse$inboundSchema: z.ZodMiniType<
   RevenueEstimatesResponse,
   unknown
-> = z.object({
-  revenueEstimates: types.optional(
-    z.lazy(() => RevenueEstimates$inboundSchema),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    revenueEstimates: types.optional(
+      z.lazy(() => RevenueEstimates$inboundSchema),
+    ),
+  })
+);
 
 export function revenueEstimatesResponseFromJSON(
   jsonString: string,

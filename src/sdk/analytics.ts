@@ -8,26 +8,21 @@ import { analyticsGetMarketBreadth } from "../funcs/analytics-get-market-breadth
 import { analyticsGetNetInflow } from "../funcs/analytics-get-net-inflow.js";
 import { analyticsGetOptionsEtfsTopVolume } from "../funcs/analytics-get-options-etfs-top-volume.js";
 import { analyticsGetOptionsStocksTopGainers } from "../funcs/analytics-get-options-stocks-top-gainers.js";
+import { analyticsGetRatings } from "../funcs/analytics-get-ratings.js";
 import { analyticsGetSectorTickers } from "../funcs/analytics-get-sector-tickers.js";
 import { analyticsGetSectorWiseChange } from "../funcs/analytics-get-sector-wise-change.js";
+import { analyticsGetTopActive } from "../funcs/analytics-get-top-active.js";
 import { analyticsGetTopGainers } from "../funcs/analytics-get-top-gainers.js";
 import { analyticsGetTopLosers } from "../funcs/analytics-get-top-losers.js";
 import { analyticsGetTopVolumeOptions } from "../funcs/analytics-get-top-volume-options.js";
-import { analyticsGet } from "../funcs/analytics-get.js";
-import { analyticsStockScreener } from "../funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "../funcs/analytics-screen-stocks.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
-import { TopMostActive } from "./top-most-active.js";
 
 export class Analytics extends ClientSDK {
-  private _topMostActive?: TopMostActive;
-  get topMostActive(): TopMostActive {
-    return (this._topMostActive ??= new TopMostActive(this._options));
-  }
-
   /**
    * Get Analyst Insights
    *
@@ -83,11 +78,11 @@ export class Analytics extends ClientSDK {
    * @remarks
    * Retrieve analyst ratings for stocks. All query parameters are optional.
    */
-  async get(
+  async getRatings(
     request?: operations.GetRatingsRequest | undefined,
     options?: RequestOptions,
   ): Promise<PageIterator<operations.GetRatingsResponse, { page: number }>> {
-    return unwrapResultIterator(analyticsGet(
+    return unwrapResultIterator(analyticsGetRatings(
       this,
       request,
       options,
@@ -163,6 +158,23 @@ export class Analytics extends ClientSDK {
   }
 
   /**
+   * Get Most Active Stocks
+   *
+   * @remarks
+   * Retrieves stocks sorted by trading volume in descending order.
+   */
+  async getTopActive(
+    request?: operations.GetTopMostActiveRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<Array<models.SymbolDetails>> {
+    return unwrapAsync(analyticsGetTopActive(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Get Top ETF Options by Volume
    *
    * @remarks
@@ -219,11 +231,11 @@ export class Analytics extends ClientSDK {
    * @remarks
    * Screen securities by sending a JSON body with operator and clauses (and optional groups). At least one clause or group is required. Query params: page_size, order_column, order_direction, primary_only. **Required scope:** analytics:information
    */
-  async stockScreener(
+  async screenStocks(
     request: operations.StockScreenerRequest,
     options?: RequestOptions,
   ): Promise<Array<models.StockScreenerResponse>> {
-    return unwrapAsync(analyticsStockScreener(
+    return unwrapAsync(analyticsScreenStocks(
       this,
       request,
       options,

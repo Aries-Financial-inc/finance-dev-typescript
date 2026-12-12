@@ -5,11 +5,11 @@
 ### Available Operations
 
 * [getAggregates](#getaggregates) - Get Aggregate Bars
-* [getDailySummary](#getdailysummary) - Get Daily Market Summary
+* [getMarketSummary](#getmarketsummary) - Get Daily Market Summary
 * [getLastQuote](#getlastquote) - Get Last Quote (NBBO)
 * [getLastTrade](#getlasttrade) - Get Last Trade
 * [getOpenClose](#getopenclose) - Get Daily Ticker Summary
-* [getPrevDay](#getprevday) - Get Previous Day Bar
+* [getPreviousDay](#getpreviousday) - Get Previous Day Bar
 * [getQuotes](#getquotes) - Get Stock Quotes (NBBO)
 * [getSnapshot](#getsnapshot) - Get Full Market Snapshot
 * [getTrades](#gettrades) - Get Stock Trades
@@ -44,7 +44,9 @@ async function run() {
     limit: 1000,
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -80,7 +82,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("stocksGetAggregates failed:", res.error);
   }
@@ -100,7 +104,7 @@ run();
 
 ### Response
 
-**Promise\<[models.StockAggregatesResponse](../../models/stock-aggregates-response.md)\>**
+**Promise\<[operations.GetStockAggregatesResponse](../../models/operations/get-stock-aggregates-response.md)\>**
 
 ### Errors
 
@@ -118,7 +122,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getDailySummary
+## getMarketSummary
 
 Get the daily open, high, low, and close (OHLC) for the entire market on a specific date.
 
@@ -136,7 +140,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.stocks.getDailySummary({
+  const result = await financeDev.stocks.getMarketSummary({
     date: new Date("2024-01-15"),
     adjusted: true,
     includeOtc: false,
@@ -154,7 +158,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { stocksGetDailySummary } from "@ariesdotcom/finance-dev/funcs/stocks-get-daily-summary.js";
+import { stocksGetMarketSummary } from "@ariesdotcom/finance-dev/funcs/stocks-get-market-summary.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -166,7 +170,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await stocksGetDailySummary(financeDev, {
+  const res = await stocksGetMarketSummary(financeDev, {
     date: new Date("2024-01-15"),
     adjusted: true,
     includeOtc: false,
@@ -175,7 +179,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("stocksGetDailySummary failed:", res.error);
+    console.log("stocksGetMarketSummary failed:", res.error);
   }
 }
 
@@ -482,7 +486,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getPrevDay
+## getPreviousDay
 
 Get the previous day's OHLCV (Open, High, Low, Close, Volume) data for a stock.
 
@@ -500,7 +504,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.stocks.getPrevDay({
+  const result = await financeDev.stocks.getPreviousDay({
     ticker: "AAPL",
     adjusted: true,
   });
@@ -517,7 +521,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { stocksGetPrevDay } from "@ariesdotcom/finance-dev/funcs/stocks-get-prev-day.js";
+import { stocksGetPreviousDay } from "@ariesdotcom/finance-dev/funcs/stocks-get-previous-day.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -529,7 +533,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await stocksGetPrevDay(financeDev, {
+  const res = await stocksGetPreviousDay(financeDev, {
     ticker: "AAPL",
     adjusted: true,
   });
@@ -537,7 +541,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("stocksGetPrevDay failed:", res.error);
+    console.log("stocksGetPreviousDay failed:", res.error);
   }
 }
 

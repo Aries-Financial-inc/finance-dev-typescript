@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -35,12 +35,14 @@ export type ReportedBSItem = {
 export const ReportedBSItem$inboundSchema: z.ZodMiniType<
   ReportedBSItem,
   unknown
-> = z.object({
-  concept: types.optional(types.string()),
-  label: types.optional(types.string()),
-  unit: types.optional(types.string()),
-  value: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    concept: types.optional(types.string()),
+    label: types.optional(types.string()),
+    unit: types.optional(types.string()),
+    value: types.optional(types.number()),
+  })
+);
 
 export function reportedBSItemFromJSON(
   jsonString: string,

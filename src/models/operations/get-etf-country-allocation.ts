@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetEtfCountryAllocationRequest = {
   /**
@@ -26,10 +27,12 @@ export type GetEtfCountryAllocationRequest$Outbound = {
 export const GetEtfCountryAllocationRequest$outboundSchema: z.ZodMiniType<
   GetEtfCountryAllocationRequest$Outbound,
   GetEtfCountryAllocationRequest
-> = z.object({
-  symbol: z.string(),
-  isin: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.string(),
+    isin: z.optional(z.string()),
+  })
+);
 
 export function getEtfCountryAllocationRequestToJSON(
   getEtfCountryAllocationRequest: GetEtfCountryAllocationRequest,

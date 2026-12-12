@@ -19,6 +19,7 @@ generation:
     sharedNestedComponentsJan2026: true
     nameOverrideFeb2026: true
     openSingleValueEnumsOct2026: true
+    binaryContentMediaTypeDec2026: false
   auth:
     oAuth2ClientCredentialsEnabled: true
     oAuth2PasswordEnabled: true
@@ -37,7 +38,7 @@ generation:
     skipResponseBodyAssertions: false
   repoUrl: https://github.com/Aries-Financial-inc/finance-dev-typescript
 typescript:
-  version: 0.2.0
+  version: 0.3.0
   acceptHeaderEnum: false
   additionalDependencies:
     dependencies: {}

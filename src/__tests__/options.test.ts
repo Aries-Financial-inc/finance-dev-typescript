@@ -93,7 +93,7 @@ test("Options Get Option Open Close Success", async () => {
     },
   });
 
-  const result = await financeDev.options.getOpenCloseData({
+  const result = await financeDev.options.getOpenClose({
     ticker: "<value>",
     date: new Date("2024-10-03"),
   });
@@ -233,7 +233,7 @@ test("Options Get Option Contract Snapshot", async () => {
     },
   });
 
-  const result = await financeDev.options.getSnapshot({
+  const result = await financeDev.options.getContractSnapshot({
     underlyingAsset: "AAPL",
     optionContract: "O:AAPL260410C00110000",
   });
@@ -307,7 +307,7 @@ test("Options List Option Contracts Success", async () => {
     },
   });
 
-  const result = await financeDev.options.getContracts({
+  const result = await financeDev.options.listContracts({
     symbol: "<value>",
     expiryDate: new Date("2024-11-10"),
   });
@@ -343,7 +343,7 @@ test("Options List Option Expiry Dates Success", async () => {
     },
   });
 
-  const result = await financeDev.options.getExpiryDates({
+  const result = await financeDev.options.listExpiryDates({
     symbol: "<value>",
   });
   expect(result).toBeDefined();

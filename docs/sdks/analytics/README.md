@@ -7,15 +7,16 @@
 * [getInsights](#getinsights) - Get Analyst Insights
 * [getMarketBreadth](#getmarketbreadth) - Get Market Breadth
 * [getNetInflow](#getnetinflow) - Get Net Inflow
-* [get](#get) - Get Analyst Ratings
+* [getRatings](#getratings) - Get Analyst Ratings
 * [getSectorTickers](#getsectortickers) - Get Sector Tickers
 * [getSectorWiseChange](#getsectorwisechange) - Get Sector-wise Change
 * [getTopGainers](#gettopgainers) - Get Top Gaining Stocks
 * [getTopLosers](#gettoplosers) - Get Top Losing Stocks
+* [getTopActive](#gettopactive) - Get Most Active Stocks
 * [getOptionsEtfsTopVolume](#getoptionsetfstopvolume) - Get Top ETF Options by Volume
 * [getOptionsStocksTopGainers](#getoptionsstockstopgainers) - Get Top Stock Options by Gains
 * [getTopVolumeOptions](#gettopvolumeoptions) - Get Top Stock Options by Volume
-* [stockScreener](#stockscreener) - Stock Screener
+* [screenStocks](#screenstocks) - Stock Screener
 
 ## getInsights
 
@@ -274,7 +275,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## get
+## getRatings
 
 Retrieve analyst ratings for stocks. All query parameters are optional.
 
@@ -292,7 +293,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.get({
+  const result = await financeDev.analytics.getRatings({
     tickers: "AAPL,GOOGL",
   });
 
@@ -310,7 +311,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsGet } from "@ariesdotcom/finance-dev/funcs/analytics-get.js";
+import { analyticsGetRatings } from "@ariesdotcom/finance-dev/funcs/analytics-get-ratings.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -322,7 +323,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsGet(financeDev, {
+  const res = await analyticsGetRatings(financeDev, {
     tickers: "AAPL,GOOGL",
   });
   if (res.ok) {
@@ -331,7 +332,7 @@ async function run() {
     console.log(page);
   }
   } else {
-    console.log("analyticsGet failed:", res.error);
+    console.log("analyticsGetRatings failed:", res.error);
   }
 }
 
@@ -717,6 +718,91 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
+## getTopActive
+
+Retrieves stocks sorted by trading volume in descending order.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getTopMostActive" method="get" path="/v1/equity/top-most-active" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.analytics.getTopActive({});
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { analyticsGetTopActive } from "@ariesdotcom/finance-dev/funcs/analytics-get-top-active.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await analyticsGetTopActive(financeDev, {});
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("analyticsGetTopActive failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetTopMostActiveRequest](../../models/operations/get-top-most-active-request.md)                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.SymbolDetails[]](../../models/.md)\>**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.AuthenticationErrorEnvelope | 400                                | application/json                   |
+| errors.ErrorResponse               | 400                                | application/json                   |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.ErrorResponse               | 403                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 403                                | application/json                   |
+| errors.ErrorResponse               | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
+| errors.ErrorResponse               | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
+
 ## getOptionsEtfsTopVolume
 
 Retrieve ETF options with the highest trading volume showing the most actively traded contracts across all ETFs.
@@ -972,7 +1058,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## stockScreener
+## screenStocks
 
 Screen securities by sending a JSON body with operator and clauses (and optional groups). At least one clause or group is required. Query params: page_size, order_column, order_direction, primary_only. **Required scope:** analytics:information
 
@@ -990,7 +1076,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       clauses: [],
@@ -1010,7 +1096,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1022,7 +1108,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       clauses: [],
@@ -1033,7 +1119,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 
@@ -1053,7 +1139,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       clauses: [],
@@ -1073,7 +1159,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1085,7 +1171,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       clauses: [],
@@ -1096,7 +1182,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 
@@ -1116,7 +1202,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       clauses: [],
@@ -1136,7 +1222,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1148,7 +1234,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       clauses: [],
@@ -1159,7 +1245,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 
@@ -1179,7 +1265,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1199,7 +1285,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1211,7 +1297,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1222,7 +1308,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 
@@ -1242,7 +1328,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       clauses: [
@@ -1278,7 +1364,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1290,7 +1376,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       clauses: [
@@ -1317,7 +1403,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 
@@ -1337,7 +1423,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1357,7 +1443,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1369,7 +1455,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1380,7 +1466,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 
@@ -1400,7 +1486,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1420,7 +1506,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1432,7 +1518,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1443,7 +1529,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 
@@ -1463,7 +1549,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1483,7 +1569,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1495,7 +1581,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1506,7 +1592,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 
@@ -1526,7 +1612,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1546,7 +1632,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1558,7 +1644,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       groups: [],
@@ -1569,7 +1655,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 
@@ -1589,7 +1675,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.analytics.stockScreener({
+  const result = await financeDev.analytics.screenStocks({
     orderDirection: "asc",
     body: {
       clauses: [
@@ -1620,7 +1706,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { analyticsStockScreener } from "@ariesdotcom/finance-dev/funcs/analytics-stock-screener.js";
+import { analyticsScreenStocks } from "@ariesdotcom/finance-dev/funcs/analytics-screen-stocks.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1632,7 +1718,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await analyticsStockScreener(financeDev, {
+  const res = await analyticsScreenStocks(financeDev, {
     orderDirection: "asc",
     body: {
       clauses: [
@@ -1654,7 +1740,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("analyticsStockScreener failed:", res.error);
+    console.log("analyticsScreenStocks failed:", res.error);
   }
 }
 

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -88,19 +88,23 @@ export type CancelOrdResponse = {
 export const CancelOrdResponseStatus$inboundSchema: z.ZodMiniType<
   CancelOrdResponseStatus,
   unknown
-> = openEnums.inboundSchema(CancelOrdResponseStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CancelOrdResponseStatus)
+);
 
 /** @internal */
 export const CancelOrdResponse$inboundSchema: z.ZodMiniType<
   CancelOrdResponse,
   unknown
-> = z.object({
-  clOrdId: types.optional(types.string()),
-  origClOrdId: types.optional(types.string()),
-  status: types.optional(CancelOrdResponseStatus$inboundSchema),
-  success: types.optional(types.boolean()),
-  text: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clOrdId: types.optional(types.string()),
+    origClOrdId: types.optional(types.string()),
+    status: types.optional(CancelOrdResponseStatus$inboundSchema),
+    success: types.optional(types.boolean()),
+    text: types.optional(types.string()),
+  })
+);
 
 export function cancelOrdResponseFromJSON(
   jsonString: string,

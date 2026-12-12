@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetInvestmentThemeRequest = {
@@ -22,9 +23,11 @@ export type GetInvestmentThemeRequest$Outbound = {
 export const GetInvestmentThemeRequest$outboundSchema: z.ZodMiniType<
   GetInvestmentThemeRequest$Outbound,
   GetInvestmentThemeRequest
-> = z.object({
-  theme: models.InvestmentThemeId$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    theme: models.InvestmentThemeId$outboundSchema,
+  })
+);
 
 export function getInvestmentThemeRequestToJSON(
   getInvestmentThemeRequest: GetInvestmentThemeRequest,

@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetEconomicsCalendarRequest = {
   /**
@@ -31,26 +32,22 @@ export type GetEconomicsCalendarRequest$Outbound = {
 export const GetEconomicsCalendarRequest$outboundSchema: z.ZodMiniType<
   GetEconomicsCalendarRequest$Outbound,
   GetEconomicsCalendarRequest
-> = z.object({
-  date: z.optional(
-    z.pipe(
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    date: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  from: z.optional(
-    z.pipe(
+    )),
+    from: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  to: z.optional(
-    z.pipe(
+    )),
+    to: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-});
+    )),
+  })
+);
 
 export function getEconomicsCalendarRequestToJSON(
   getEconomicsCalendarRequest: GetEconomicsCalendarRequest,

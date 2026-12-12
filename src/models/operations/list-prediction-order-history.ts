@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -69,16 +69,18 @@ export type ListPredictionOrderHistoryRequest$Outbound = {
 export const ListPredictionOrderHistoryRequest$outboundSchema: z.ZodMiniType<
   ListPredictionOrderHistoryRequest$Outbound,
   ListPredictionOrderHistoryRequest
-> = z.object({
-  status: z.optional(z.string()),
-  accountId: z.string(),
-  placedBy: z.optional(z.string()),
-  symbol: z.optional(z.string()),
-  limit: z._default(z.int(), 50),
-  cursor: z.optional(z.string()),
-  from: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-  to: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    status: z.optional(z.string()),
+    accountId: z.string(),
+    placedBy: z.optional(z.string()),
+    symbol: z.optional(z.string()),
+    limit: z._default(z.int(), 50),
+    cursor: z.optional(z.string()),
+    from: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+    to: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+  })
+);
 
 export function listPredictionOrderHistoryRequestToJSON(
   listPredictionOrderHistoryRequest: ListPredictionOrderHistoryRequest,
@@ -94,10 +96,12 @@ export function listPredictionOrderHistoryRequestToJSON(
 export const ListPredictionOrderHistoryResponse$inboundSchema: z.ZodMiniType<
   ListPredictionOrderHistoryResponse,
   unknown
-> = z.object({
-  data: types.optional(models.PredOrdersOrderPage$inboundSchema),
-  success: types.boolean(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(models.PredOrdersOrderPage$inboundSchema),
+    success: types.boolean(),
+  })
+);
 
 export function listPredictionOrderHistoryResponseFromJSON(
   jsonString: string,

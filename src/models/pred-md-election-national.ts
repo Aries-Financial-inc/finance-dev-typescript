@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -68,10 +68,12 @@ export type PredMdElectionNational = {
 export const BalanceOfPower$inboundSchema: z.ZodMiniType<
   BalanceOfPower,
   unknown
-> = z.object({
-  eventId: types.string(),
-  outcomes: z.array(PredMdElectionMarketOutcome$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    eventId: types.string(),
+    outcomes: z.array(PredMdElectionMarketOutcome$inboundSchema),
+  })
+);
 
 export function balanceOfPowerFromJSON(
   jsonString: string,
@@ -85,10 +87,12 @@ export function balanceOfPowerFromJSON(
 
 /** @internal */
 export const HouseControl$inboundSchema: z.ZodMiniType<HouseControl, unknown> =
-  z.object({
-    eventId: types.string(),
-    outcomes: z.array(PredMdElectionMarketOutcome$inboundSchema),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      eventId: types.string(),
+      outcomes: z.array(PredMdElectionMarketOutcome$inboundSchema),
+    })
+  );
 
 export function houseControlFromJSON(
   jsonString: string,
@@ -104,10 +108,12 @@ export function houseControlFromJSON(
 export const SenateControl$inboundSchema: z.ZodMiniType<
   SenateControl,
   unknown
-> = z.object({
-  eventId: types.string(),
-  outcomes: z.array(PredMdElectionMarketOutcome$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    eventId: types.string(),
+    outcomes: z.array(PredMdElectionMarketOutcome$inboundSchema),
+  })
+);
 
 export function senateControlFromJSON(
   jsonString: string,
@@ -123,11 +129,13 @@ export function senateControlFromJSON(
 export const PredMdElectionNational$inboundSchema: z.ZodMiniType<
   PredMdElectionNational,
   unknown
-> = z.object({
-  balanceOfPower: types.nullable(z.lazy(() => BalanceOfPower$inboundSchema)),
-  houseControl: types.nullable(z.lazy(() => HouseControl$inboundSchema)),
-  senateControl: types.nullable(z.lazy(() => SenateControl$inboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    balanceOfPower: types.nullable(z.lazy(() => BalanceOfPower$inboundSchema)),
+    houseControl: types.nullable(z.lazy(() => HouseControl$inboundSchema)),
+    senateControl: types.nullable(z.lazy(() => SenateControl$inboundSchema)),
+  })
+);
 
 export function predMdElectionNationalFromJSON(
   jsonString: string,

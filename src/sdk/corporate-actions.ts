@@ -6,7 +6,7 @@
 import { corporateActionsGetDividends } from "../funcs/corporate-actions-get-dividends.js";
 import { corporateActionsGetIpoCalendar } from "../funcs/corporate-actions-get-ipo-calendar.js";
 import { corporateActionsGetSpinoffs } from "../funcs/corporate-actions-get-spinoffs.js";
-import { corporateActionsGetStockSplit } from "../funcs/corporate-actions-get-stock-split.js";
+import { corporateActionsGetSplits } from "../funcs/corporate-actions-get-splits.js";
 import { corporateActionsGetTenderOffers } from "../funcs/corporate-actions-get-tender-offers.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
@@ -89,11 +89,11 @@ export class CorporateActions extends ClientSDK {
    * @remarks
    * Retrieve historical stock split events including split ratios, execution dates, and pre/post-split price adjustments.
    */
-  async getStockSplit(
+  async getSplits(
     request?: operations.GetStockSplitsRequest | undefined,
     options?: RequestOptions,
   ): Promise<PageIterator<operations.GetStockSplitsResponse, { url: string }>> {
-    return unwrapResultIterator(corporateActionsGetStockSplit(
+    return unwrapResultIterator(corporateActionsGetSplits(
       this,
       request,
       options,

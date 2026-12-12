@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -51,15 +51,18 @@ export type EarningsCallLiveResponse = {
 };
 
 /** @internal */
-export const Event$inboundSchema: z.ZodMiniType<Event, unknown> = z.object({
-  event: types.optional(types.string()),
-  liveAudio: types.optional(types.string()),
-  quarter: types.optional(types.number()),
-  recording: types.optional(types.string()),
-  symbol: types.optional(types.string()),
-  time: types.optional(types.string()),
-  year: types.optional(types.number()),
-});
+export const Event$inboundSchema: z.ZodMiniType<Event, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      event: types.optional(types.string()),
+      liveAudio: types.optional(types.string()),
+      quarter: types.optional(types.number()),
+      recording: types.optional(types.string()),
+      symbol: types.optional(types.string()),
+      time: types.optional(types.string()),
+      year: types.optional(types.number()),
+    })
+  );
 
 export function eventFromJSON(
   jsonString: string,
@@ -75,9 +78,11 @@ export function eventFromJSON(
 export const EarningsCallLiveResponse$inboundSchema: z.ZodMiniType<
   EarningsCallLiveResponse,
   unknown
-> = z.object({
-  event: types.optional(z.array(z.lazy(() => Event$inboundSchema))),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    event: types.optional(z.array(z.lazy(() => Event$inboundSchema))),
+  })
+);
 
 export function earningsCallLiveResponseFromJSON(
   jsonString: string,

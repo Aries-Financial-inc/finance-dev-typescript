@@ -5,18 +5,13 @@
 
 import { accountsGetBalance } from "../funcs/accounts-get-balance.js";
 import { accountsGetPositions } from "../funcs/accounts-get-positions.js";
+import { accountsGet } from "../funcs/accounts-get.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
-import { AccountsOrders } from "./accounts-orders.js";
 
 export class Accounts extends ClientSDK {
-  private _orders?: AccountsOrders;
-  get orders(): AccountsOrders {
-    return (this._orders ??= new AccountsOrders(this._options));
-  }
-
   /**
    * Get Account Positions
    *
@@ -39,8 +34,6 @@ export class Accounts extends ClientSDK {
    *
    * @remarks
    * Retrieve account balance, cash, equity, and buying power for a specific account (v2). Use this before showing an order ticket or checking whether the account can support a trade. Sterling and the stored balance are read concurrently. The stored read uses Dragonfly, then PostgreSQL on a full cache miss. Sterling supplies the balance when available, enriched with stored Apex fields; otherwise the stored balance is used.
-   *
-   * Two fields depend on the account type. `cashBalance` is returned only for cash accounts and `intradayMarginBalance` only for margin accounts; the other field is omitted from the response, not returned as `null` or `"0"`. Neither is returned for any other account type. Read `account_class` from `GET /v2/users/me/accounts` to know which applies.
    */
   async getBalance(
     request: operations.GetAccountBalanceRequest,
@@ -49,6 +42,21 @@ export class Accounts extends ClientSDK {
     return unwrapAsync(accountsGetBalance(
       this,
       request,
+      options,
+    ));
+  }
+
+  /**
+   * Get User Accounts
+   *
+   * @remarks
+   * Retrieve all trading accounts for the currently authenticated user. Returns a list of accounts with trading account ID, broker account ID, status, simulation flag, and account type and class. Users may have multiple accounts (for example a live account and a simulation account). Requires bearer token authentication.
+   */
+  async get(
+    options?: RequestOptions,
+  ): Promise<models.GetAccountsResponse> {
+    return unwrapAsync(accountsGet(
+      this,
       options,
     ));
   }

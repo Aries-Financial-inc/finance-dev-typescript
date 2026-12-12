@@ -20,7 +20,7 @@ test("News Get News Default", async () => {
     },
   });
 
-  const result = await financeDev.news.list({
+  const result = await financeDev.news.get({
     symbols: "AAPL,GOOGL,MSFT",
     topics: "earnings,guidance",
   });

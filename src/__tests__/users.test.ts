@@ -20,7 +20,7 @@ test("Users Get User Info", async () => {
     },
   });
 
-  const result = await financeDev.users.getUserInfo();
+  const result = await financeDev.users.getInfo();
   expect(result).toBeDefined();
   expect(result!.result).toBeDefined();
   expect(result!.result).toEqual({

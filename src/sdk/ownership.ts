@@ -4,10 +4,10 @@
  */
 
 import { ownershipGetData } from "../funcs/ownership-get-data.js";
-import { ownershipGetFundData } from "../funcs/ownership-get-fund-data.js";
+import { ownershipGetFund } from "../funcs/ownership-get-fund.js";
 import { ownershipGetInsiderTransactions } from "../funcs/ownership-get-insider-transactions.js";
-import { ownershipGetInstitutional } from "../funcs/ownership-get-institutional.js";
-import { ownershipGetPortfolio } from "../funcs/ownership-get-portfolio.js";
+import { ownershipGetInstitutionalPortfolio } from "../funcs/ownership-get-institutional-portfolio.js";
+import { ownershipGet } from "../funcs/ownership-get.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -20,11 +20,11 @@ export class Ownership extends ClientSDK {
    * @remarks
    * Retrieve institutional ownership data showing the percentage of shares held by institutional investors and changes over time.
    */
-  async getInstitutional(
+  async get(
     request: operations.GetInstitutionalOwnershipRequest,
     options?: RequestOptions,
   ): Promise<models.InstitutionalOwnershipResponse> {
-    return unwrapAsync(ownershipGetInstitutional(
+    return unwrapAsync(ownershipGet(
       this,
       request,
       options,
@@ -37,11 +37,11 @@ export class Ownership extends ClientSDK {
    * @remarks
    * Retrieve portfolio holdings for institutional investors including hedge funds, mutual funds, and pension funds based on SEC Form 13F filings.
    */
-  async getPortfolio(
+  async getInstitutionalPortfolio(
     request: operations.GetInstitutionalPortfolioRequest,
     options?: RequestOptions,
   ): Promise<models.InstitutionalPortfolioResponse> {
-    return unwrapAsync(ownershipGetPortfolio(
+    return unwrapAsync(ownershipGetInstitutionalPortfolio(
       this,
       request,
       options,
@@ -71,11 +71,11 @@ export class Ownership extends ClientSDK {
    * @remarks
    * Retrieve mutual fund and ETF ownership data showing which funds hold positions in a specific security and their holding amounts.
    */
-  async getFundData(
+  async getFund(
     request: operations.GetFundOwnershipRequest,
     options?: RequestOptions,
   ): Promise<models.OwnershipDataResponse> {
-    return unwrapAsync(ownershipGetFundData(
+    return unwrapAsync(ownershipGetFund(
       this,
       request,
       options,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -66,15 +66,17 @@ export type InflationResponse = {
 export const InflationResponseResult$inboundSchema: z.ZodMiniType<
   InflationResponseResult,
   unknown
-> = z.object({
-  cpi: types.optional(types.number()),
-  cpiCore: types.optional(types.number()),
-  cpiYearOverYear: types.optional(types.number()),
-  date: types.optional(types.string()),
-  pce: types.optional(types.number()),
-  pceCore: types.optional(types.number()),
-  pceSpending: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cpi: types.optional(types.number()),
+    cpiCore: types.optional(types.number()),
+    cpiYearOverYear: types.optional(types.number()),
+    date: types.optional(types.string()),
+    pce: types.optional(types.number()),
+    pceCore: types.optional(types.number()),
+    pceSpending: types.optional(types.number()),
+  })
+);
 
 export function inflationResponseResultFromJSON(
   jsonString: string,
@@ -90,14 +92,16 @@ export function inflationResponseResultFromJSON(
 export const InflationResponse$inboundSchema: z.ZodMiniType<
   InflationResponse,
   unknown
-> = z.object({
-  nextUrl: types.optional(types.string()),
-  requestId: types.optional(types.string()),
-  results: types.optional(
-    z.array(z.lazy(() => InflationResponseResult$inboundSchema)),
-  ),
-  status: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    nextUrl: types.optional(types.string()),
+    requestId: types.optional(types.string()),
+    results: types.optional(
+      z.array(z.lazy(() => InflationResponseResult$inboundSchema)),
+    ),
+    status: types.optional(types.string()),
+  })
+);
 
 export function inflationResponseFromJSON(
   jsonString: string,

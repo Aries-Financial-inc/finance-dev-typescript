@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -67,20 +67,22 @@ export type SymbolDetails = {
 export const SymbolDetails$inboundSchema: z.ZodMiniType<
   SymbolDetails,
   unknown
-> = z.object({
-  change: types.optional(types.number()),
-  changePercent: types.optional(types.number()),
-  isETF: types.optional(types.boolean()),
-  lastPrice: types.optional(types.number()),
-  logoUrl: types.optional(types.string()),
-  previousClose: types.optional(types.number()),
-  sector: types.optional(types.string()),
-  sicCode: types.optional(types.string()),
-  symbol: types.optional(types.string()),
-  timestamp: types.optional(types.number()),
-  type: types.optional(types.string()),
-  volume: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    change: types.optional(types.number()),
+    changePercent: types.optional(types.number()),
+    isETF: types.optional(types.boolean()),
+    lastPrice: types.optional(types.number()),
+    logoUrl: types.optional(types.string()),
+    previousClose: types.optional(types.number()),
+    sector: types.optional(types.string()),
+    sicCode: types.optional(types.string()),
+    symbol: types.optional(types.string()),
+    timestamp: types.optional(types.number()),
+    type: types.optional(types.string()),
+    volume: types.optional(types.number()),
+  })
+);
 
 export function symbolDetailsFromJSON(
   jsonString: string,

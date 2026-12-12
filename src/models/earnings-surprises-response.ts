@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -58,16 +58,18 @@ export type EarningsSurprisesResponse = {
 export const EarningSurprise$inboundSchema: z.ZodMiniType<
   EarningSurprise,
   unknown
-> = z.object({
-  actual: types.optional(types.number()),
-  estimate: types.optional(types.number()),
-  period: types.optional(types.string()),
-  quarter: types.optional(types.number()),
-  surprise: types.optional(types.number()),
-  surprisePercent: types.optional(types.number()),
-  symbol: types.optional(types.string()),
-  year: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    actual: types.optional(types.number()),
+    estimate: types.optional(types.number()),
+    period: types.optional(types.string()),
+    quarter: types.optional(types.number()),
+    surprise: types.optional(types.number()),
+    surprisePercent: types.optional(types.number()),
+    symbol: types.optional(types.string()),
+    year: types.optional(types.number()),
+  })
+);
 
 export function earningSurpriseFromJSON(
   jsonString: string,
@@ -83,11 +85,13 @@ export function earningSurpriseFromJSON(
 export const EarningsSurprisesResponse$inboundSchema: z.ZodMiniType<
   EarningsSurprisesResponse,
   unknown
-> = z.object({
-  earningSurprises: types.optional(
-    z.array(z.lazy(() => EarningSurprise$inboundSchema)),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    earningSurprises: types.optional(
+      z.array(z.lazy(() => EarningSurprise$inboundSchema)),
+    ),
+  })
+);
 
 export function earningsSurprisesResponseFromJSON(
   jsonString: string,

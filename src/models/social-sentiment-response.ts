@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -58,15 +58,17 @@ export type SocialSentimentResponse = {
 export const SocialSentimentResponseData$inboundSchema: z.ZodMiniType<
   SocialSentimentResponseData,
   unknown
-> = z.object({
-  atTime: types.optional(types.string()),
-  mention: types.optional(types.number()),
-  negativeMention: types.optional(types.number()),
-  negativeScore: types.optional(types.number()),
-  positiveMention: types.optional(types.number()),
-  positiveScore: types.optional(types.number()),
-  score: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    atTime: types.optional(types.string()),
+    mention: types.optional(types.number()),
+    negativeMention: types.optional(types.number()),
+    negativeScore: types.optional(types.number()),
+    positiveMention: types.optional(types.number()),
+    positiveScore: types.optional(types.number()),
+    score: types.optional(types.number()),
+  })
+);
 
 export function socialSentimentResponseDataFromJSON(
   jsonString: string,
@@ -82,12 +84,14 @@ export function socialSentimentResponseDataFromJSON(
 export const SocialSentimentResponse$inboundSchema: z.ZodMiniType<
   SocialSentimentResponse,
   unknown
-> = z.object({
-  data: types.optional(
-    z.array(z.lazy(() => SocialSentimentResponseData$inboundSchema)),
-  ),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.array(z.lazy(() => SocialSentimentResponseData$inboundSchema)),
+    ),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function socialSentimentResponseFromJSON(
   jsonString: string,

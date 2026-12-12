@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -275,108 +275,90 @@ export type GetCashFlowStatementsRequest$Outbound = {
 export const GetCashFlowStatementsRequest$outboundSchema: z.ZodMiniType<
   GetCashFlowStatementsRequest$Outbound,
   GetCashFlowStatementsRequest
-> = z.object({
-  cik: z.optional(z.string()),
-  ciks: z.optional(z.string()),
-  cikAfter: z.optional(z.string()),
-  cikFrom: z.optional(z.string()),
-  cikBefore: z.optional(z.string()),
-  cikTo: z.optional(z.string()),
-  periodEnd: z.optional(
-    z.pipe(
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cik: z.optional(z.string()),
+    ciks: z.optional(z.string()),
+    cikAfter: z.optional(z.string()),
+    cikFrom: z.optional(z.string()),
+    cikBefore: z.optional(z.string()),
+    cikTo: z.optional(z.string()),
+    periodEnd: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  periodEndAfter: z.optional(
-    z.pipe(
+    )),
+    periodEndAfter: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  periodEndFrom: z.optional(
-    z.pipe(
+    )),
+    periodEndFrom: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  periodEndBefore: z.optional(
-    z.pipe(
+    )),
+    periodEndBefore: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  periodEndTo: z.optional(
-    z.pipe(
+    )),
+    periodEndTo: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  filingDate: z.optional(
-    z.pipe(
+    )),
+    filingDate: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  filingDateAfter: z.optional(
-    z.pipe(
+    )),
+    filingDateAfter: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  filingDateFrom: z.optional(
-    z.pipe(
+    )),
+    filingDateFrom: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  filingDateBefore: z.optional(
-    z.pipe(
+    )),
+    filingDateBefore: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  filingDateTo: z.optional(
-    z.pipe(
+    )),
+    filingDateTo: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  tickers: z.optional(z.string()),
-  tickersAllOf: z.optional(z.string()),
-  tickersAnyOf: z.optional(z.string()),
-  fiscalYear: z.optional(z.number()),
-  fiscalYearAbove: z.optional(z.number()),
-  fiscalYearMin: z.optional(z.number()),
-  fiscalYearBelow: z.optional(z.number()),
-  fiscalYearMax: z.optional(z.number()),
-  fiscalQuarter: z.optional(z.number()),
-  fiscalQuarterAbove: z.optional(z.number()),
-  fiscalQuarterMin: z.optional(z.number()),
-  fiscalQuarterBelow: z.optional(z.number()),
-  fiscalQuarterMax: z.optional(z.number()),
-  timeframe: z.optional(z.string()),
-  timeframeAnyOf: z.optional(z.string()),
-  timeframeAfter: z.optional(z.string()),
-  timeframeFrom: z.optional(z.string()),
-  timeframeBefore: z.optional(z.string()),
-  timeframeTo: z.optional(z.string()),
-  maxTicker: z.optional(z.string()),
-  maxTickerAnyOf: z.optional(z.string()),
-  maxTickerAfter: z.optional(z.string()),
-  maxTickerFrom: z.optional(z.string()),
-  maxTickerBefore: z.optional(z.string()),
-  maxTickerTo: z.optional(z.string()),
-  minTicker: z.optional(z.string()),
-  minTickerAnyOf: z.optional(z.string()),
-  minTickerAfter: z.optional(z.string()),
-  minTickerFrom: z.optional(z.string()),
-  minTickerBefore: z.optional(z.string()),
-  minTickerTo: z.optional(z.string()),
-  limit: z.optional(z.int()),
-  sort: z.optional(z.string()),
-  next: z.optional(z.string()),
-});
+    )),
+    tickers: z.optional(z.string()),
+    tickersAllOf: z.optional(z.string()),
+    tickersAnyOf: z.optional(z.string()),
+    fiscalYear: z.optional(z.number()),
+    fiscalYearAbove: z.optional(z.number()),
+    fiscalYearMin: z.optional(z.number()),
+    fiscalYearBelow: z.optional(z.number()),
+    fiscalYearMax: z.optional(z.number()),
+    fiscalQuarter: z.optional(z.number()),
+    fiscalQuarterAbove: z.optional(z.number()),
+    fiscalQuarterMin: z.optional(z.number()),
+    fiscalQuarterBelow: z.optional(z.number()),
+    fiscalQuarterMax: z.optional(z.number()),
+    timeframe: z.optional(z.string()),
+    timeframeAnyOf: z.optional(z.string()),
+    timeframeAfter: z.optional(z.string()),
+    timeframeFrom: z.optional(z.string()),
+    timeframeBefore: z.optional(z.string()),
+    timeframeTo: z.optional(z.string()),
+    maxTicker: z.optional(z.string()),
+    maxTickerAnyOf: z.optional(z.string()),
+    maxTickerAfter: z.optional(z.string()),
+    maxTickerFrom: z.optional(z.string()),
+    maxTickerBefore: z.optional(z.string()),
+    maxTickerTo: z.optional(z.string()),
+    minTicker: z.optional(z.string()),
+    minTickerAnyOf: z.optional(z.string()),
+    minTickerAfter: z.optional(z.string()),
+    minTickerFrom: z.optional(z.string()),
+    minTickerBefore: z.optional(z.string()),
+    minTickerTo: z.optional(z.string()),
+    limit: z.optional(z.int()),
+    sort: z.optional(z.string()),
+    next: z.optional(z.string()),
+  })
+);
 
 export function getCashFlowStatementsRequestToJSON(
   getCashFlowStatementsRequest: GetCashFlowStatementsRequest,
@@ -392,15 +374,17 @@ export function getCashFlowStatementsRequestToJSON(
 export const GetCashFlowStatementsResponse$inboundSchema: z.ZodMiniType<
   GetCashFlowStatementsResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.CashFlowStatementsResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.CashFlowStatementsResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getCashFlowStatementsResponseFromJSON(

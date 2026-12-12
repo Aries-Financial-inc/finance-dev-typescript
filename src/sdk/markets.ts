@@ -3,12 +3,46 @@
  * @generated-id: ab585bdbed8b
  */
 
+import { predictionsMarketsGetBaseEvent } from "../funcs/predictions-markets-get-base-event.js";
 import { predictionsMarketsGetElectionMap } from "../funcs/predictions-markets-get-election-map.js";
+import { predictionsMarketsGetEventContracts } from "../funcs/predictions-markets-get-event-contracts.js";
+import { predictionsMarketsListCategories } from "../funcs/predictions-markets-list-categories.js";
+import { predictionsMarketsSearch } from "../funcs/predictions-markets-search.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class Markets extends ClientSDK {
+  /**
+   * Get a base event with its events and each event's contracts
+   */
+  async getBaseEvent(
+    request: operations.GetBaseEventRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetBaseEventResponse> {
+    return unwrapAsync(predictionsMarketsGetBaseEvent(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List prediction market categories
+   *
+   * @remarks
+   * The category tree of every category with at least one ACTIVE contract, so each one finds something when passed to search as category. Each level is ordered by name. Read from the search index, which trails the catalogue by seconds.
+   */
+  async listCategories(
+    options?: RequestOptions,
+  ): Promise<operations.ListCategoriesResponse> {
+    return unwrapAsync(predictionsMarketsListCategories(
+      this,
+      options,
+    ));
+  }
+
   /**
    * Get every race of an election cycle with its candidates' prices
    *
@@ -20,6 +54,37 @@ export class Markets extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetElectionMapResponse | undefined> {
     return unwrapAsync(predictionsMarketsGetElectionMap(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an event and all contracts under it
+   */
+  async getEventContracts(
+    request: operations.GetEventContractsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetEventContractsResponse> {
+    return unwrapAsync(predictionsMarketsGetEventContracts(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search contracts, events or base events
+   *
+   * @remarks
+   * Full-text search over one index of event contracts. Filters always apply to contracts, so with type=events or type=base-events an event or base event is found through its matching contracts: one with none (for example, only DELETED contracts under the default state) is not returned. Contracts under the venue's Conditional category are never returned. The index trails the catalogue by seconds. sortBy picks the order. With `none`, the default, a q match comes first, then symbol ascending, at every level. With `openInterest`, results are ordered by open interest, as of the venue's last daily prices file, each type by its own: type=contracts by the contract's, type=events by the event's total and type=base-events by the base event's total, then each hit's contracts by their own, ties broken by symbol. With q, relevance comes first and open interest breaks ties. Anything the file did not name comes last.
+   */
+  async search(
+    request?: operations.SearchRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<PageIterator<operations.SearchResponse, { page: number }>> {
+    return unwrapResultIterator(predictionsMarketsSearch(
       this,
       request,
       options,

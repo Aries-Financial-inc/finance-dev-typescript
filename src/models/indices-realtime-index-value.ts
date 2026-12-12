@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -87,25 +87,27 @@ export type IndicesRealtimeIndexValue = {
 export const IndicesRealtimeIndexValue$inboundSchema: z.ZodMiniType<
   IndicesRealtimeIndexValue,
   unknown
-> = z.object({
-  changeFromOpen: types.optional(types.number()),
-  changeFromPreviousClose: types.optional(types.number()),
-  close: types.optional(types.number()),
-  date: types.optional(types.string()),
-  high: types.optional(types.number()),
-  high52Weeks: types.optional(types.number()),
-  last: types.optional(types.number()),
-  low: types.optional(types.number()),
-  low52Weeks: types.optional(types.number()),
-  open: types.optional(types.number()),
-  percentChangeFromOpen: types.optional(types.number()),
-  percentChangeFromPreviousClose: types.optional(types.number()),
-  previousClose: types.optional(types.number()),
-  previousCloseDate: types.optional(types.string()),
-  time: types.optional(types.string()),
-  utcOffset: types.optional(types.number()),
-  volume: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    changeFromOpen: types.optional(types.number()),
+    changeFromPreviousClose: types.optional(types.number()),
+    close: types.optional(types.number()),
+    date: types.optional(types.string()),
+    high: types.optional(types.number()),
+    high52Weeks: types.optional(types.number()),
+    last: types.optional(types.number()),
+    low: types.optional(types.number()),
+    low52Weeks: types.optional(types.number()),
+    open: types.optional(types.number()),
+    percentChangeFromOpen: types.optional(types.number()),
+    percentChangeFromPreviousClose: types.optional(types.number()),
+    previousClose: types.optional(types.number()),
+    previousCloseDate: types.optional(types.string()),
+    time: types.optional(types.string()),
+    utcOffset: types.optional(types.number()),
+    volume: types.optional(types.number()),
+  })
+);
 
 export function indicesRealtimeIndexValueFromJSON(
   jsonString: string,

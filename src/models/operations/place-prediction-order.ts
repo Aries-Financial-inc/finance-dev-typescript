@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -40,16 +40,18 @@ export type PlacePredictionOrderRequest$Outbound = {
 export const PlacePredictionOrderRequest$outboundSchema: z.ZodMiniType<
   PlacePredictionOrderRequest$Outbound,
   PlacePredictionOrderRequest
-> = z.pipe(
-  z.object({
-    idempotencyKey: z.optional(z.string()),
-    body: models.PredOrdersPlaceOrderRequest$outboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      idempotencyKey: "Idempotency-Key",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      idempotencyKey: z.optional(z.string()),
+      body: models.PredOrdersPlaceOrderRequest$outboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        idempotencyKey: "Idempotency-Key",
+      });
+    }),
+  )
 );
 
 export function placePredictionOrderRequestToJSON(
@@ -66,10 +68,12 @@ export function placePredictionOrderRequestToJSON(
 export const PlacePredictionOrderResponse$inboundSchema: z.ZodMiniType<
   PlacePredictionOrderResponse,
   unknown
-> = z.object({
-  data: types.optional(models.PredOrdersOrder$inboundSchema),
-  success: types.boolean(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(models.PredOrdersOrder$inboundSchema),
+    success: types.boolean(),
+  })
+);
 
 export function placePredictionOrderResponseFromJSON(
   jsonString: string,

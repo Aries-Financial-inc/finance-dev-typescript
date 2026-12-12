@@ -5,6 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type StockScreenerRequest = {
@@ -59,22 +60,24 @@ export type StockScreenerRequest$Outbound = {
 export const StockScreenerRequest$outboundSchema: z.ZodMiniType<
   StockScreenerRequest$Outbound,
   StockScreenerRequest
-> = z.pipe(
-  z.object({
-    pageSize: z.optional(z.int()),
-    orderColumn: z.optional(z.string()),
-    orderDirection: z.optional(models.SortOrderEnum$outboundSchema),
-    primaryOnly: z.optional(z.string()),
-    body: models.StockScreenerRequestUnion$outboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      pageSize: "page_size",
-      orderColumn: "order_column",
-      orderDirection: "order_direction",
-      primaryOnly: "primary_only",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      pageSize: z.optional(z.int()),
+      orderColumn: z.optional(z.string()),
+      orderDirection: z.optional(models.SortOrderEnum$outboundSchema),
+      primaryOnly: z.optional(z.string()),
+      body: models.StockScreenerRequestUnion$outboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        pageSize: "page_size",
+        orderColumn: "order_column",
+        orderDirection: "order_direction",
+        primaryOnly: "primary_only",
+      });
+    }),
+  )
 );
 
 export function stockScreenerRequestToJSON(

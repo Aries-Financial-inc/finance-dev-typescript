@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -55,29 +55,31 @@ export type PredOrdersOrderEvent = {
 export const PredOrdersOrderEvent$inboundSchema: z.ZodMiniType<
   PredOrdersOrderEvent,
   unknown
-> = z.object({
-  applied: types.optional(types.boolean()),
-  clOrdId: types.optional(types.string()),
-  execId: types.optional(types.string()),
-  execType: types.optional(types.string()),
-  expireTime: types.optional(types.date()),
-  kind: types.optional(types.string()),
-  lastPx: types.optional(types.string()),
-  lastQty: types.optional(types.string()),
-  massCancelId: types.optional(types.string()),
-  notAppliedReason: types.optional(types.string()),
-  occurredAt: types.optional(types.date()),
-  price: types.optional(types.string()),
-  quantity: types.optional(types.string()),
-  reason: types.optional(types.string()),
-  requestedBy: types.optional(types.string()),
-  status: types.optional(types.string()),
-  stopPx: types.optional(types.string()),
-  text: types.optional(types.string()),
-  timeInForce: types.optional(types.string()),
-  transactTime: types.optional(types.date()),
-  version: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    applied: types.optional(types.boolean()),
+    clOrdId: types.optional(types.string()),
+    execId: types.optional(types.string()),
+    execType: types.optional(types.string()),
+    expireTime: types.optional(types.date()),
+    kind: types.optional(types.string()),
+    lastPx: types.optional(types.string()),
+    lastQty: types.optional(types.string()),
+    massCancelId: types.optional(types.string()),
+    notAppliedReason: types.optional(types.string()),
+    occurredAt: types.optional(types.date()),
+    price: types.optional(types.string()),
+    quantity: types.optional(types.string()),
+    reason: types.optional(types.string()),
+    requestedBy: types.optional(types.string()),
+    status: types.optional(types.string()),
+    stopPx: types.optional(types.string()),
+    text: types.optional(types.string()),
+    timeInForce: types.optional(types.string()),
+    transactTime: types.optional(types.date()),
+    version: types.optional(types.number()),
+  })
+);
 
 export function predOrdersOrderEventFromJSON(
   jsonString: string,
