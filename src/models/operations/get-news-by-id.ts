@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetNewsByIdRequest = {
@@ -27,10 +28,12 @@ export type GetNewsByIdRequest$Outbound = {
 export const GetNewsByIdRequest$outboundSchema: z.ZodMiniType<
   GetNewsByIdRequest$Outbound,
   GetNewsByIdRequest
-> = z.object({
-  id: z.string(),
-  newsType: models.NewsTypeEnum$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    newsType: models.NewsTypeEnum$outboundSchema,
+  })
+);
 
 export function getNewsByIdRequestToJSON(
   getNewsByIdRequest: GetNewsByIdRequest,

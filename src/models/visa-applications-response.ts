@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -122,31 +122,33 @@ export type VisaApplicationsResponse = {
 export const VisaApplicationsResponseData$inboundSchema: z.ZodMiniType<
   VisaApplicationsResponseData,
   unknown
-> = z.object({
-  beginDate: types.optional(types.string()),
-  caseNumber: types.optional(types.string()),
-  caseStatus: types.optional(types.string()),
-  employerName: types.optional(types.string()),
-  endDate: types.optional(types.string()),
-  fullTimePosition: types.optional(types.string()),
-  h1bDependent: types.optional(types.string()),
-  jobTitle: types.optional(types.string()),
-  quarter: types.optional(types.number()),
-  receivedDate: types.optional(types.string()),
-  socCode: types.optional(types.string()),
-  symbol: types.optional(types.string()),
-  visaClass: types.optional(types.string()),
-  wageLevel: types.optional(types.string()),
-  wageRangeFrom: types.optional(types.number()),
-  wageRangeTo: types.optional(types.number()),
-  wageUnitOfPay: types.optional(types.string()),
-  worksiteAddress: types.optional(types.string()),
-  worksiteCity: types.optional(types.string()),
-  worksiteCounty: types.optional(types.string()),
-  worksitePostalCode: types.optional(types.string()),
-  worksiteState: types.optional(types.string()),
-  year: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    beginDate: types.optional(types.string()),
+    caseNumber: types.optional(types.string()),
+    caseStatus: types.optional(types.string()),
+    employerName: types.optional(types.string()),
+    endDate: types.optional(types.string()),
+    fullTimePosition: types.optional(types.string()),
+    h1bDependent: types.optional(types.string()),
+    jobTitle: types.optional(types.string()),
+    quarter: types.optional(types.number()),
+    receivedDate: types.optional(types.string()),
+    socCode: types.optional(types.string()),
+    symbol: types.optional(types.string()),
+    visaClass: types.optional(types.string()),
+    wageLevel: types.optional(types.string()),
+    wageRangeFrom: types.optional(types.number()),
+    wageRangeTo: types.optional(types.number()),
+    wageUnitOfPay: types.optional(types.string()),
+    worksiteAddress: types.optional(types.string()),
+    worksiteCity: types.optional(types.string()),
+    worksiteCounty: types.optional(types.string()),
+    worksitePostalCode: types.optional(types.string()),
+    worksiteState: types.optional(types.string()),
+    year: types.optional(types.number()),
+  })
+);
 
 export function visaApplicationsResponseDataFromJSON(
   jsonString: string,
@@ -162,12 +164,14 @@ export function visaApplicationsResponseDataFromJSON(
 export const VisaApplicationsResponse$inboundSchema: z.ZodMiniType<
   VisaApplicationsResponse,
   unknown
-> = z.object({
-  data: types.optional(
-    z.array(z.lazy(() => VisaApplicationsResponseData$inboundSchema)),
-  ),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.array(z.lazy(() => VisaApplicationsResponseData$inboundSchema)),
+    ),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function visaApplicationsResponseFromJSON(
   jsonString: string,

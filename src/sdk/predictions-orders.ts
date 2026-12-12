@@ -3,12 +3,13 @@
  * @generated-id: ec77375158c0
  */
 
-import { predictionsOrdersCancelPredictionOrder } from "../funcs/predictions-orders-cancel-prediction-order.js";
-import { predictionsOrdersGetPredictionMassCancel } from "../funcs/predictions-orders-get-prediction-mass-cancel.js";
-import { predictionsOrdersListPredictionMassCancels } from "../funcs/predictions-orders-list-prediction-mass-cancels.js";
-import { predictionsOrdersListPredictionOrderHistory } from "../funcs/predictions-orders-list-prediction-order-history.js";
-import { predictionsOrdersMassCancelPredictionOrders } from "../funcs/predictions-orders-mass-cancel-prediction-orders.js";
-import { predictionsOrdersReplacePredictionOrder } from "../funcs/predictions-orders-replace-prediction-order.js";
+import { predictionsOrdersCancel } from "../funcs/predictions-orders-cancel.js";
+import { predictionsOrdersGetMassCancel } from "../funcs/predictions-orders-get-mass-cancel.js";
+import { predictionsOrdersGet } from "../funcs/predictions-orders-get.js";
+import { predictionsOrdersListHistory } from "../funcs/predictions-orders-list-history.js";
+import { predictionsOrdersListMassCancels } from "../funcs/predictions-orders-list-mass-cancels.js";
+import { predictionsOrdersMassCancel } from "../funcs/predictions-orders-mass-cancel.js";
+import { predictionsOrdersReplace } from "../funcs/predictions-orders-replace.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -21,11 +22,11 @@ export class PredictionsOrders extends ClientSDK {
    * @remarks
    * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns every order on the account, newest first, one page at a time, optionally bounded by creation time.
    */
-  async listPredictionOrderHistory(
+  async listHistory(
     request: operations.ListPredictionOrderHistoryRequest,
     options?: RequestOptions,
   ): Promise<operations.ListPredictionOrderHistoryResponse> {
-    return unwrapAsync(predictionsOrdersListPredictionOrderHistory(
+    return unwrapAsync(predictionsOrdersListHistory(
       this,
       request,
       options,
@@ -38,11 +39,11 @@ export class PredictionsOrders extends ClientSDK {
    * @remarks
    * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns the account's mass cancels, newest first, one page at a time.
    */
-  async listPredictionMassCancels(
+  async listMassCancels(
     request: operations.ListPredictionMassCancelsRequest,
     options?: RequestOptions,
   ): Promise<operations.ListPredictionMassCancelsResponse> {
-    return unwrapAsync(predictionsOrdersListPredictionMassCancels(
+    return unwrapAsync(predictionsOrdersListMassCancels(
       this,
       request,
       options,
@@ -55,11 +56,11 @@ export class PredictionsOrders extends ClientSDK {
    * @remarks
    * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Cancels every working order on an account, or only those in one contract, in one request to the venue. Returns `202` with the request, normally `pending`. A `202` does not mean any order is canceled: each order the venue cancels arrives as an ordinary order update.
    */
-  async massCancelPredictionOrders(
+  async massCancel(
     request: models.PredOrdersMassCancelRequest,
     options?: RequestOptions,
   ): Promise<operations.MassCancelPredictionOrdersResponse> {
-    return unwrapAsync(predictionsOrdersMassCancelPredictionOrders(
+    return unwrapAsync(predictionsOrdersMassCancel(
       this,
       request,
       options,
@@ -72,11 +73,28 @@ export class PredictionsOrders extends ClientSDK {
    * @remarks
    * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns one mass cancel and the venue's answer to it. The orders it canceled carry its `massCancelId` in their events.
    */
-  async getPredictionMassCancel(
+  async getMassCancel(
     request: operations.GetPredictionMassCancelRequest,
     options?: RequestOptions,
   ): Promise<operations.GetPredictionMassCancelResponse> {
-    return unwrapAsync(predictionsOrdersGetPredictionMassCancel(
+    return unwrapAsync(predictionsOrdersGetMassCancel(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get prediction order
+   *
+   * @remarks
+   * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns one order on the account together with every fill against it and every step of its history.
+   */
+  async get(
+    request: operations.GetPredictionOrderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetPredictionOrderResponse> {
+    return unwrapAsync(predictionsOrdersGet(
       this,
       request,
       options,
@@ -89,11 +107,11 @@ export class PredictionsOrders extends ClientSDK {
    * @remarks
    * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Amends a working order's terms. Returns `202` with the order and its amend outstanding (`pendingAction` `replace`). The order keeps its working terms until the venue confirms; if the venue refuses, they stay as they were and the reason is on the order.
    */
-  async replacePredictionOrder(
+  async replace(
     request: operations.ReplacePredictionOrderRequest,
     options?: RequestOptions,
   ): Promise<operations.ReplacePredictionOrderResponse> {
-    return unwrapAsync(predictionsOrdersReplacePredictionOrder(
+    return unwrapAsync(predictionsOrdersReplace(
       this,
       request,
       options,
@@ -106,11 +124,11 @@ export class PredictionsOrders extends ClientSDK {
    * @remarks
    * **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Cancels a working order in full; the venue has no partial cancel. Returns `202` with the order and its cancel outstanding (`pendingAction` `cancel`). Whether the venue canceled it arrives as an order update.
    */
-  async cancelPredictionOrder(
+  async cancel(
     request: operations.CancelPredictionOrderRequest,
     options?: RequestOptions,
   ): Promise<operations.CancelPredictionOrderResponse> {
-    return unwrapAsync(predictionsOrdersCancelPredictionOrder(
+    return unwrapAsync(predictionsOrdersCancel(
       this,
       request,
       options,

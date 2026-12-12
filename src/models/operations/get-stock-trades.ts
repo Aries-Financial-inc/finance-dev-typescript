@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -75,7 +75,9 @@ export type GetStockTradesResponse = {
 export const GetStockTradesOrder$outboundSchema: z.ZodMiniType<
   string,
   GetStockTradesOrder
-> = openEnums.outboundSchema(GetStockTradesOrder);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(GetStockTradesOrder)
+);
 
 /** @internal */
 export type GetStockTradesRequest$Outbound = {
@@ -95,18 +97,20 @@ export type GetStockTradesRequest$Outbound = {
 export const GetStockTradesRequest$outboundSchema: z.ZodMiniType<
   GetStockTradesRequest$Outbound,
   GetStockTradesRequest
-> = z.object({
-  ticker: z.string(),
-  timestamp: z.optional(z.string()),
-  timestampFrom: z.optional(z.string()),
-  timestampAfter: z.optional(z.string()),
-  timestampTo: z.optional(z.string()),
-  timestampBefore: z.optional(z.string()),
-  order: z._default(GetStockTradesOrder$outboundSchema, "desc"),
-  limit: z.optional(z.int()),
-  sort: z.optional(z.string()),
-  next: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ticker: z.string(),
+    timestamp: z.optional(z.string()),
+    timestampFrom: z.optional(z.string()),
+    timestampAfter: z.optional(z.string()),
+    timestampTo: z.optional(z.string()),
+    timestampBefore: z.optional(z.string()),
+    order: z._default(GetStockTradesOrder$outboundSchema, "desc"),
+    limit: z.optional(z.int()),
+    sort: z.optional(z.string()),
+    next: z.optional(z.string()),
+  })
+);
 
 export function getStockTradesRequestToJSON(
   getStockTradesRequest: GetStockTradesRequest,
@@ -120,15 +124,17 @@ export function getStockTradesRequestToJSON(
 export const GetStockTradesResponse$inboundSchema: z.ZodMiniType<
   GetStockTradesResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.StockTradesResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.StockTradesResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getStockTradesResponseFromJSON(

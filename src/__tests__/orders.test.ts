@@ -22,7 +22,6 @@ test("Orders Place Order", async () => {
 
   const result = await financeDev.orders.create({
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -537,7 +536,7 @@ test("Orders Preview Order Equity Preview", async () => {
   });
 
   const result = await financeDev.orders.preview({
-    clientId: "CLIENT-001",
+    accountId: "<id>",
     currency: "USD",
     legs: [
       {
@@ -589,8 +588,6 @@ test("Orders Preview Order Option Preview", async () => {
   });
 
   const result = await financeDev.orders.preview({
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -779,5 +776,394 @@ test("Orders List Order History", async () => {
         type: "LIMIT",
       },
     ],
+  });
+});
+
+test("Orders Place Advanced Order Oco", async () => {
+  const testHttpClient = createTestHTTPClient("placeAdvancedOrder-oco");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "OCO",
+    payload: {
+      tradingAccountId: "ACC123456",
+      orders: [
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "LIMIT",
+          qty: "100",
+          price: "165.00",
+          timeInForce: "GTC",
+        },
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "STOP",
+          qty: "100",
+          stopPrice: "140.00",
+          timeInForce: "GTC",
+        },
+      ],
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    success: true,
+    listId: "<id>",
+    orders: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    parent: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    children: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    entry: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    profitTarget: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    stopLoss: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+  });
+});
+
+test("Orders Place Advanced Order Oto", async () => {
+  const testHttpClient = createTestHTTPClient("placeAdvancedOrder-oto");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "OTO",
+    payload: {
+      tradingAccountId: "ACC123456",
+      parent: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "LIMIT",
+        qty: "100",
+        price: "150.00",
+        timeInForce: "DAY",
+      },
+      children: [
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "LIMIT",
+          qty: "100",
+          price: "165.00",
+          timeInForce: "GTC",
+        },
+      ],
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    success: true,
+    listId: "<id>",
+    orders: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    parent: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    children: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    entry: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    profitTarget: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    stopLoss: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+  });
+});
+
+test("Orders Place Advanced Order Otoco", async () => {
+  const testHttpClient = createTestHTTPClient("placeAdvancedOrder-otoco");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "OTOCO",
+    payload: {
+      tradingAccountId: "ACC123456",
+      parent: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "LIMIT",
+        qty: "100",
+        price: "150.00",
+        timeInForce: "DAY",
+      },
+      children: [
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "LIMIT",
+          qty: "100",
+          price: "165.00",
+          timeInForce: "GTC",
+        },
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "STOP",
+          qty: "100",
+          stopPrice: "140.00",
+          timeInForce: "GTC",
+        },
+      ],
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    success: true,
+    listId: "<id>",
+    orders: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    parent: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    children: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    entry: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    profitTarget: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    stopLoss: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+  });
+});
+
+test("Orders Place Advanced Order Bracket", async () => {
+  const testHttpClient = createTestHTTPClient("placeAdvancedOrder-bracket");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "LIMIT",
+        qty: "100",
+        price: "150.00",
+        timeInForce: "DAY",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "SELL",
+        type: "LIMIT",
+        qty: "100",
+        price: "165.00",
+        timeInForce: "GTC",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL",
+        type: "STOP",
+        qty: "100",
+        stopPrice: "140.00",
+        timeInForce: "GTC",
+      },
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    success: true,
+    listId: "<id>",
+    orders: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    parent: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    children: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    entry: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    profitTarget: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    stopLoss: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+  });
+});
+
+test("Orders Place Advanced Order", async () => {
+  const testHttpClient = createTestHTTPClient("placeAdvancedOrder");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    success: true,
+    listId: "<id>",
+    orders: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    parent: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    children: [
+      {
+        clOrdId: "<id>",
+        status: "PENDING_NEW",
+      },
+    ],
+    entry: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    profitTarget: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
+    stopLoss: {
+      clOrdId: "<id>",
+      status: "PENDING_NEW",
+    },
   });
 });

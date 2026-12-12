@@ -330,7 +330,7 @@ test("Watchlists Update Config Watchlist By Id Add And Remove Symbols", async ()
     },
   });
 
-  const result = await financeDev.watchlists.update({
+  const result = await financeDev.watchlists.updateWatchlist({
     watchlistId: 12345,
     body: {
       addSymbols: [
@@ -360,7 +360,7 @@ test("Watchlists Update Config Watchlist By Id Rename Watchlist", async () => {
     },
   });
 
-  const result = await financeDev.watchlists.update({
+  const result = await financeDev.watchlists.updateWatchlist({
     watchlistId: 12345,
     body: {
       name: "Growth Stocks",
@@ -385,7 +385,7 @@ test("Watchlists Update Config Watchlist By Id Renamed", async () => {
     },
   });
 
-  const result = await financeDev.watchlists.update({
+  const result = await financeDev.watchlists.updateWatchlist({
     watchlistId: 12345,
     body: {
       addSymbols: [
@@ -423,7 +423,7 @@ test("Watchlists Update Config Watchlist By Id Symbols Updated", async () => {
     },
   });
 
-  const result = await financeDev.watchlists.update({
+  const result = await financeDev.watchlists.updateWatchlist({
     watchlistId: 12345,
     body: {
       addSymbols: [
@@ -461,7 +461,7 @@ test("Watchlists Update Config Watchlist By Id Symbols Updated With Invalid", as
     },
   });
 
-  const result = await financeDev.watchlists.update({
+  const result = await financeDev.watchlists.updateWatchlist({
     watchlistId: 12345,
     body: {
       addSymbols: [
@@ -482,36 +482,6 @@ test("Watchlists Update Config Watchlist By Id Symbols Updated With Invalid", as
     symbols: [
       "AAPL",
       "GOOGL",
-    ],
-  });
-});
-
-test("Watchlists Delete Config Watchlist By Id Deleted", async () => {
-  const testHttpClient = createTestHTTPClient(
-    "deleteConfigWatchlistById-deleted",
-  );
-
-  const financeDev = new FinanceDev({
-    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
-    httpClient: testHttpClient,
-    security: {
-      clientID: "<YOUR_CLIENT_ID_HERE>",
-      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
-      tokenURL: "/_mockserver/oauth2/token",
-    },
-  });
-
-  const result = await financeDev.watchlists.delete({
-    watchlistId: 12345,
-  });
-  expect(result).toBeDefined();
-  expect(result).toEqual({
-    id: 12345,
-    name: "Tech Stocks",
-    symbols: [
-      "AAPL",
-      "GOOGL",
-      "MSFT",
     ],
   });
 });

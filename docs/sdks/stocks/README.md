@@ -44,7 +44,9 @@ async function run() {
     limit: 1000,
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -80,7 +82,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("stocksGetAggregates failed:", res.error);
   }
@@ -100,7 +104,7 @@ run();
 
 ### Response
 
-**Promise\<[models.StockAggregatesResponse](../../models/stock-aggregates-response.md)\>**
+**Promise\<[operations.GetStockAggregatesResponse](../../models/operations/get-stock-aggregates-response.md)\>**
 
 ### Errors
 

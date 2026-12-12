@@ -9,6 +9,7 @@ import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { History } from "./history.js";
 import { Markets } from "./markets.js";
 import { PredictionsOrders } from "./predictions-orders.js";
 
@@ -16,6 +17,11 @@ export class Predictions extends ClientSDK {
   private _markets?: Markets;
   get markets(): Markets {
     return (this._markets ??= new Markets(this._options));
+  }
+
+  private _history?: History;
+  get history(): History {
+    return (this._history ??= new History(this._options));
   }
 
   private _orders?: PredictionsOrders;

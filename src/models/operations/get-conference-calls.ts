@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -50,23 +50,21 @@ export type GetConferenceCallsRequest$Outbound = {
 export const GetConferenceCallsRequest$outboundSchema: z.ZodMiniType<
   GetConferenceCallsRequest$Outbound,
   GetConferenceCallsRequest
-> = z.object({
-  dateFrom: z.optional(
-    z.pipe(
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    dateFrom: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  dateTo: z.optional(
-    z.pipe(
+    )),
+    dateTo: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  tickers: z.optional(z.string()),
-  page: z._default(z.int(), 0),
-  pageSize: z._default(z.int(), 100),
-});
+    )),
+    tickers: z.optional(z.string()),
+    page: z._default(z.int(), 0),
+    pageSize: z._default(z.int(), 100),
+  })
+);
 
 export function getConferenceCallsRequestToJSON(
   getConferenceCallsRequest: GetConferenceCallsRequest,
@@ -80,15 +78,17 @@ export function getConferenceCallsRequestToJSON(
 export const GetConferenceCallsResponse$inboundSchema: z.ZodMiniType<
   GetConferenceCallsResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.ConferenceCallsResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.ConferenceCallsResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getConferenceCallsResponseFromJSON(

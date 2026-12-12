@@ -29,8 +29,10 @@ export class Stocks extends ClientSDK {
   async getAggregates(
     request: operations.GetStockAggregatesRequest,
     options?: RequestOptions,
-  ): Promise<models.StockAggregatesResponse> {
-    return unwrapAsync(stocksGetAggregates(
+  ): Promise<
+    PageIterator<operations.GetStockAggregatesResponse, { url: string }>
+  > {
+    return unwrapResultIterator(stocksGetAggregates(
       this,
       request,
       options,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -81,21 +81,23 @@ export type StockSplitsResponse = {
 export const AdjustmentType$inboundSchema: z.ZodMiniType<
   AdjustmentType,
   unknown
-> = openEnums.inboundSchema(AdjustmentType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AdjustmentType));
 
 /** @internal */
 export const StockSplitsResponseResult$inboundSchema: z.ZodMiniType<
   StockSplitsResponseResult,
   unknown
-> = z.object({
-  adjustmentType: types.optional(AdjustmentType$inboundSchema),
-  executionDate: types.date(),
-  historicalAdjustmentFactor: types.optional(types.number()),
-  id: types.optional(types.string()),
-  splitFrom: types.number(),
-  splitTo: types.number(),
-  ticker: types.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    adjustmentType: types.optional(AdjustmentType$inboundSchema),
+    executionDate: types.date(),
+    historicalAdjustmentFactor: types.optional(types.number()),
+    id: types.optional(types.string()),
+    splitFrom: types.number(),
+    splitTo: types.number(),
+    ticker: types.string(),
+  })
+);
 
 export function stockSplitsResponseResultFromJSON(
   jsonString: string,
@@ -111,12 +113,14 @@ export function stockSplitsResponseResultFromJSON(
 export const StockSplitsResponse$inboundSchema: z.ZodMiniType<
   StockSplitsResponse,
   unknown
-> = z.object({
-  nextUrl: types.optional(types.string()),
-  requestId: types.optional(types.string()),
-  results: z.array(z.lazy(() => StockSplitsResponseResult$inboundSchema)),
-  status: types.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    nextUrl: types.optional(types.string()),
+    requestId: types.optional(types.string()),
+    results: z.array(z.lazy(() => StockSplitsResponseResult$inboundSchema)),
+    status: types.string(),
+  })
+);
 
 export function stockSplitsResponseFromJSON(
   jsonString: string,

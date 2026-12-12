@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -48,9 +49,13 @@ export type TenderOfferIdentifierType = OpenEnum<
 export const TenderOfferIdentifierType$inboundSchema: z.ZodMiniType<
   TenderOfferIdentifierType,
   unknown
-> = openEnums.inboundSchema(TenderOfferIdentifierType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TenderOfferIdentifierType)
+);
 /** @internal */
 export const TenderOfferIdentifierType$outboundSchema: z.ZodMiniType<
   string,
   TenderOfferIdentifierType
-> = openEnums.outboundSchema(TenderOfferIdentifierType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(TenderOfferIdentifierType)
+);

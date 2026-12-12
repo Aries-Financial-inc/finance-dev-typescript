@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetCompanyProfileRequest = {
   /**
@@ -31,11 +32,13 @@ export type GetCompanyProfileRequest$Outbound = {
 export const GetCompanyProfileRequest$outboundSchema: z.ZodMiniType<
   GetCompanyProfileRequest$Outbound,
   GetCompanyProfileRequest
-> = z.object({
-  symbol: z.optional(z.string()),
-  isin: z.optional(z.string()),
-  cusip: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.optional(z.string()),
+    isin: z.optional(z.string()),
+    cusip: z.optional(z.string()),
+  })
+);
 
 export function getCompanyProfileRequestToJSON(
   getCompanyProfileRequest: GetCompanyProfileRequest,

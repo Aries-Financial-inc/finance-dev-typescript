@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -29,7 +30,7 @@ export type NewsTypeEnum = OpenEnum<typeof NewsTypeEnum>;
 
 /** @internal */
 export const NewsTypeEnum$inboundSchema: z.ZodMiniType<NewsTypeEnum, unknown> =
-  openEnums.inboundSchema(NewsTypeEnum);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(NewsTypeEnum));
 /** @internal */
 export const NewsTypeEnum$outboundSchema: z.ZodMiniType<string, NewsTypeEnum> =
-  openEnums.outboundSchema(NewsTypeEnum);
+  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(NewsTypeEnum));

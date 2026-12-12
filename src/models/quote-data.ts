@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -29,12 +29,14 @@ export type QuoteData = {
 };
 
 /** @internal */
-export const QuoteData$inboundSchema: z.ZodMiniType<QuoteData, unknown> = z
-  .object({
-    n: types.optional(types.string()),
-    s: types.optional(types.string()),
-    v: types.optional(QuoteValues$inboundSchema),
-  });
+export const QuoteData$inboundSchema: z.ZodMiniType<QuoteData, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      n: types.optional(types.string()),
+      s: types.optional(types.string()),
+      v: types.optional(QuoteValues$inboundSchema),
+    })
+  );
 
 export function quoteDataFromJSON(
   jsonString: string,

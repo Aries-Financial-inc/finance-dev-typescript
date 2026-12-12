@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -30,4 +31,4 @@ export type TickResolution = OpenEnum<typeof TickResolution>;
 export const TickResolution$outboundSchema: z.ZodMiniType<
   string,
   TickResolution
-> = openEnums.outboundSchema(TickResolution);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(TickResolution));

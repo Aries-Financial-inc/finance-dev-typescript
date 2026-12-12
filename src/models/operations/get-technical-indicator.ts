@@ -5,6 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetTechnicalIndicatorRequest = {
@@ -63,25 +64,27 @@ export type GetTechnicalIndicatorRequest$Outbound = {
 export const GetTechnicalIndicatorRequest$outboundSchema: z.ZodMiniType<
   GetTechnicalIndicatorRequest$Outbound,
   GetTechnicalIndicatorRequest
-> = z.pipe(
-  z.object({
-    symbol: z.string(),
-    resolution: models.BarResolution$outboundSchema,
-    indicator: models.TechnicalIndicatorType$outboundSchema,
-    from: z.int(),
-    to: z.int(),
-    timeperiod: z.optional(z.int()),
-    fastPeriod: z.optional(z.int()),
-    slowPeriod: z.optional(z.int()),
-    signalPeriod: z.optional(z.int()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      fastPeriod: "fast_period",
-      slowPeriod: "slow_period",
-      signalPeriod: "signal_period",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      symbol: z.string(),
+      resolution: models.BarResolution$outboundSchema,
+      indicator: models.TechnicalIndicatorType$outboundSchema,
+      from: z.int(),
+      to: z.int(),
+      timeperiod: z.optional(z.int()),
+      fastPeriod: z.optional(z.int()),
+      slowPeriod: z.optional(z.int()),
+      signalPeriod: z.optional(z.int()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        fastPeriod: "fast_period",
+        slowPeriod: "slow_period",
+        signalPeriod: "signal_period",
+      });
+    }),
+  )
 );
 
 export function getTechnicalIndicatorRequestToJSON(

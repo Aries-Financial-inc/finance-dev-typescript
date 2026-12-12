@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -48,19 +48,21 @@ export type PredOrdersOrderReport = {
 export const PredOrdersOrderReport$inboundSchema: z.ZodMiniType<
   PredOrdersOrderReport,
   unknown
-> = z.object({
-  avgPx: types.optional(types.string()),
-  bustedAt: types.optional(types.date()),
-  cumQty: types.optional(types.string()),
-  execId: types.string(),
-  execType: types.string(),
-  lastPx: types.optional(types.string()),
-  lastQty: types.optional(types.string()),
-  leavesQty: types.optional(types.string()),
-  status: types.string(),
-  text: types.optional(types.string()),
-  transactTime: types.date(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avgPx: types.optional(types.string()),
+    bustedAt: types.optional(types.date()),
+    cumQty: types.optional(types.string()),
+    execId: types.string(),
+    execType: types.string(),
+    lastPx: types.optional(types.string()),
+    lastQty: types.optional(types.string()),
+    leavesQty: types.optional(types.string()),
+    status: types.string(),
+    text: types.optional(types.string()),
+    transactTime: types.date(),
+  })
+);
 
 export function predOrdersOrderReportFromJSON(
   jsonString: string,

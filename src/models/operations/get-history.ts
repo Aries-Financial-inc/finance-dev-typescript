@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -46,12 +46,14 @@ export type GetHistoryRequest$Outbound = {
 export const GetHistoryRequest$outboundSchema: z.ZodMiniType<
   GetHistoryRequest$Outbound,
   GetHistoryRequest
-> = z.object({
-  symbol: z.string(),
-  from: z.optional(z.string()),
-  to: z.optional(z.string()),
-  limit: z.optional(z.int()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.string(),
+    from: z.optional(z.string()),
+    to: z.optional(z.string()),
+    limit: z.optional(z.int()),
+  })
+);
 
 export function getHistoryRequestToJSON(
   getHistoryRequest: GetHistoryRequest,
@@ -65,10 +67,12 @@ export function getHistoryRequestToJSON(
 export const GetHistoryResponse$inboundSchema: z.ZodMiniType<
   GetHistoryResponse,
   unknown
-> = z.object({
-  data: types.optional(models.PredMdHistoryResponse$inboundSchema),
-  success: types.boolean(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(models.PredMdHistoryResponse$inboundSchema),
+    success: types.boolean(),
+  })
+);
 
 export function getHistoryResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -22,13 +22,15 @@ export type PredMdHistoryResponse = {
 export const PredMdHistoryResponse$inboundSchema: z.ZodMiniType<
   PredMdHistoryResponse,
   unknown
-> = z.object({
-  count: types.number(),
-  from: types.optional(types.date()),
-  symbol: types.string(),
-  ticks: z.array(PredMdTick$inboundSchema),
-  to: types.optional(types.date()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    count: types.number(),
+    from: types.optional(types.date()),
+    symbol: types.string(),
+    ticks: z.array(PredMdTick$inboundSchema),
+    to: types.optional(types.date()),
+  })
+);
 
 export function predMdHistoryResponseFromJSON(
   jsonString: string,

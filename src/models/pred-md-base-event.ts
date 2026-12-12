@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -30,13 +30,15 @@ export type PredMdBaseEvent = {
 export const PredMdBaseEvent$inboundSchema: z.ZodMiniType<
   PredMdBaseEvent,
   unknown
-> = z.object({
-  baseEventId: types.string(),
-  categoryLevels: types.optional(z.array(types.string())),
-  displayName: types.optional(types.string()),
-  firstSeenAt: types.date(),
-  lastSyncedAt: types.date(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    baseEventId: types.string(),
+    categoryLevels: types.optional(z.array(types.string())),
+    displayName: types.optional(types.string()),
+    firstSeenAt: types.date(),
+    lastSyncedAt: types.date(),
+  })
+);
 
 export function predMdBaseEventFromJSON(
   jsonString: string,

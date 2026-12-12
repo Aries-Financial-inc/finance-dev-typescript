@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 /**
  * Unknown fields are rejected with `400`.
@@ -24,9 +25,11 @@ export type PredOrdersCancelOrderRequest$Outbound = {
 export const PredOrdersCancelOrderRequest$outboundSchema: z.ZodMiniType<
   PredOrdersCancelOrderRequest$Outbound,
   PredOrdersCancelOrderRequest
-> = z.object({
-  accountId: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.string(),
+  })
+);
 
 export function predOrdersCancelOrderRequestToJSON(
   predOrdersCancelOrderRequest: PredOrdersCancelOrderRequest,

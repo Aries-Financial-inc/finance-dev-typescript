@@ -4,11 +4,10 @@
  */
 
 import { watchlistsCreate } from "../funcs/watchlists-create.js";
-import { watchlistsDelete } from "../funcs/watchlists-delete.js";
 import { watchlistsGet } from "../funcs/watchlists-get.js";
 import { watchlistsList } from "../funcs/watchlists-list.js";
 import { watchlistsReplaceAll } from "../funcs/watchlists-replace-all.js";
-import { watchlistsUpdate } from "../funcs/watchlists-update.js";
+import { watchlistsUpdateWatchlist } from "../funcs/watchlists-update-watchlist.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -69,27 +68,6 @@ export class Watchlists extends ClientSDK {
   }
 
   /**
-   * Delete Watchlist
-   *
-   * @remarks
-   * Delete one of the user's watchlists by its numeric ID.
-   *
-   * **Important — last-watchlist rule:** If this is the user's *only remaining* watchlist, the server does not actually delete it. Instead it **resets it to a default empty state** (name set to `"Default"`, `symbols` cleared) so the user always has at least one watchlist available in the UI.
-   *
-   * **Tip:** The response body returns the affected watchlist — whether it was actually deleted or reset — so you can update your local store without making a follow-up GET request. Compare `name` and `symbols` in the response to decide whether to render the 'reset to default' state.
-   */
-  async delete(
-    request: operations.DeleteConfigWatchlistByIdRequest,
-    options?: RequestOptions,
-  ): Promise<models.Watchlist> {
-    return unwrapAsync(watchlistsDelete(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
    * Get Watchlist
    *
    * @remarks
@@ -114,11 +92,11 @@ export class Watchlists extends ClientSDK {
    *
    * **Symbol validation:** Symbols in `add_symbols` are uppercased; symbols already in the watchlist are skipped, and the rest are checked against the symbol resolver. Any that can't be resolved are dropped from the stored list and returned in the response's `invalid_symbols` field. Symbols in `remove_symbols` are uppercased for comparison and removed from the resulting symbol set after additions are applied, so a symbol present in both lists ends up removed.
    */
-  async update(
+  async updateWatchlist(
     request: operations.UpdateConfigWatchlistByIdRequest,
     options?: RequestOptions,
   ): Promise<models.Watchlist> {
-    return unwrapAsync(watchlistsUpdate(
+    return unwrapAsync(watchlistsUpdateWatchlist(
       this,
       request,
       options,

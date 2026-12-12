@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetAccountPositionsRequest = {
   /**
@@ -21,9 +22,11 @@ export type GetAccountPositionsRequest$Outbound = {
 export const GetAccountPositionsRequest$outboundSchema: z.ZodMiniType<
   GetAccountPositionsRequest$Outbound,
   GetAccountPositionsRequest
-> = z.object({
-  id: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+  })
+);
 
 export function getAccountPositionsRequestToJSON(
   getAccountPositionsRequest: GetAccountPositionsRequest,

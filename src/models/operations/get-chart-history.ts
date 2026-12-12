@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetChartHistoryRequest = {
@@ -47,14 +48,16 @@ export type GetChartHistoryRequest$Outbound = {
 export const GetChartHistoryRequest$outboundSchema: z.ZodMiniType<
   GetChartHistoryRequest$Outbound,
   GetChartHistoryRequest
-> = z.object({
-  symbol: z.string(),
-  resolution: models.ChartResolution$outboundSchema,
-  from: z.int(),
-  to: z.int(),
-  firstDataRequest: z.optional(z.string()),
-  includeExtended: z._default(z.boolean(), false),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.string(),
+    resolution: models.ChartResolution$outboundSchema,
+    from: z.int(),
+    to: z.int(),
+    firstDataRequest: z.optional(z.string()),
+    includeExtended: z._default(z.boolean(), false),
+  })
+);
 
 export function getChartHistoryRequestToJSON(
   getChartHistoryRequest: GetChartHistoryRequest,

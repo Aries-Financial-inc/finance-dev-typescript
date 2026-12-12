@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -225,14 +225,17 @@ export type StockSnapshotsResponse = {
 };
 
 /** @internal */
-export const Day$inboundSchema: z.ZodMiniType<Day, unknown> = z.object({
-  close: types.optional(types.number()),
-  high: types.optional(types.number()),
-  low: types.optional(types.number()),
-  open: types.optional(types.number()),
-  volume: types.optional(types.number()),
-  vwap: types.optional(types.number()),
-});
+export const Day$inboundSchema: z.ZodMiniType<Day, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      close: types.optional(types.number()),
+      high: types.optional(types.number()),
+      low: types.optional(types.number()),
+      open: types.optional(types.number()),
+      volume: types.optional(types.number()),
+      vwap: types.optional(types.number()),
+    })
+  );
 
 export function dayFromJSON(
   jsonString: string,
@@ -245,14 +248,16 @@ export function dayFromJSON(
 }
 
 /** @internal */
-export const LastQuote$inboundSchema: z.ZodMiniType<LastQuote, unknown> = z
-  .object({
-    askPrice: types.optional(types.number()),
-    askSize: types.optional(types.number()),
-    bidPrice: types.optional(types.number()),
-    bidSize: types.optional(types.number()),
-    timestamp: types.optional(types.number()),
-  });
+export const LastQuote$inboundSchema: z.ZodMiniType<LastQuote, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      askPrice: types.optional(types.number()),
+      askSize: types.optional(types.number()),
+      bidPrice: types.optional(types.number()),
+      bidSize: types.optional(types.number()),
+      timestamp: types.optional(types.number()),
+    })
+  );
 
 export function lastQuoteFromJSON(
   jsonString: string,
@@ -265,15 +270,17 @@ export function lastQuoteFromJSON(
 }
 
 /** @internal */
-export const LastTrade$inboundSchema: z.ZodMiniType<LastTrade, unknown> = z
-  .object({
-    conditions: types.optional(z.array(types.number())),
-    exchangeId: types.optional(types.number()),
-    price: types.optional(types.number()),
-    size: types.optional(types.number()),
-    timestamp: types.optional(types.number()),
-    tradeId: types.optional(types.string()),
-  });
+export const LastTrade$inboundSchema: z.ZodMiniType<LastTrade, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      conditions: types.optional(z.array(types.number())),
+      exchangeId: types.optional(types.number()),
+      price: types.optional(types.number()),
+      size: types.optional(types.number()),
+      timestamp: types.optional(types.number()),
+      tradeId: types.optional(types.string()),
+    })
+  );
 
 export function lastTradeFromJSON(
   jsonString: string,
@@ -286,17 +293,20 @@ export function lastTradeFromJSON(
 }
 
 /** @internal */
-export const Min$inboundSchema: z.ZodMiniType<Min, unknown> = z.object({
-  accumulatedVolume: types.optional(types.number()),
-  close: types.optional(types.number()),
-  high: types.optional(types.number()),
-  low: types.optional(types.number()),
-  numberOfTrades: types.optional(types.number()),
-  open: types.optional(types.number()),
-  timestamp: types.optional(types.number()),
-  volume: types.optional(types.number()),
-  vwap: types.optional(types.number()),
-});
+export const Min$inboundSchema: z.ZodMiniType<Min, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      accumulatedVolume: types.optional(types.number()),
+      close: types.optional(types.number()),
+      high: types.optional(types.number()),
+      low: types.optional(types.number()),
+      numberOfTrades: types.optional(types.number()),
+      open: types.optional(types.number()),
+      timestamp: types.optional(types.number()),
+      volume: types.optional(types.number()),
+      vwap: types.optional(types.number()),
+    })
+  );
 
 export function minFromJSON(
   jsonString: string,
@@ -309,14 +319,17 @@ export function minFromJSON(
 }
 
 /** @internal */
-export const PrevDay$inboundSchema: z.ZodMiniType<PrevDay, unknown> = z.object({
-  close: types.optional(types.number()),
-  high: types.optional(types.number()),
-  low: types.optional(types.number()),
-  open: types.optional(types.number()),
-  volume: types.optional(types.number()),
-  vwap: types.optional(types.number()),
-});
+export const PrevDay$inboundSchema: z.ZodMiniType<PrevDay, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      close: types.optional(types.number()),
+      high: types.optional(types.number()),
+      low: types.optional(types.number()),
+      open: types.optional(types.number()),
+      volume: types.optional(types.number()),
+      vwap: types.optional(types.number()),
+    })
+  );
 
 export function prevDayFromJSON(
   jsonString: string,
@@ -329,17 +342,20 @@ export function prevDayFromJSON(
 }
 
 /** @internal */
-export const Ticker$inboundSchema: z.ZodMiniType<Ticker, unknown> = z.object({
-  day: types.optional(z.lazy(() => Day$inboundSchema)),
-  lastQuote: types.optional(z.lazy(() => LastQuote$inboundSchema)),
-  lastTrade: types.optional(z.lazy(() => LastTrade$inboundSchema)),
-  min: types.optional(z.lazy(() => Min$inboundSchema)),
-  prevDay: types.optional(z.lazy(() => PrevDay$inboundSchema)),
-  ticker: types.optional(types.string()),
-  todaysChange: types.optional(types.number()),
-  todaysChangePerc: types.optional(types.number()),
-  updated: types.optional(types.number()),
-});
+export const Ticker$inboundSchema: z.ZodMiniType<Ticker, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      day: types.optional(z.lazy(() => Day$inboundSchema)),
+      lastQuote: types.optional(z.lazy(() => LastQuote$inboundSchema)),
+      lastTrade: types.optional(z.lazy(() => LastTrade$inboundSchema)),
+      min: types.optional(z.lazy(() => Min$inboundSchema)),
+      prevDay: types.optional(z.lazy(() => PrevDay$inboundSchema)),
+      ticker: types.optional(types.string()),
+      todaysChange: types.optional(types.number()),
+      todaysChangePerc: types.optional(types.number()),
+      updated: types.optional(types.number()),
+    })
+  );
 
 export function tickerFromJSON(
   jsonString: string,
@@ -355,11 +371,13 @@ export function tickerFromJSON(
 export const StockSnapshotsResponse$inboundSchema: z.ZodMiniType<
   StockSnapshotsResponse,
   unknown
-> = z.object({
-  count: types.optional(types.number()),
-  status: types.optional(types.string()),
-  tickers: types.optional(z.array(z.lazy(() => Ticker$inboundSchema))),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    count: types.optional(types.number()),
+    status: types.optional(types.string()),
+    tickers: types.optional(z.array(z.lazy(() => Ticker$inboundSchema))),
+  })
+);
 
 export function stockSnapshotsResponseFromJSON(
   jsonString: string,

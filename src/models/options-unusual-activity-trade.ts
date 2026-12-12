@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -64,30 +64,32 @@ export type OptionsUnusualActivityTrade = {
 export const OptionsUnusualActivityTrade$inboundSchema: z.ZodMiniType<
   OptionsUnusualActivityTrade,
   unknown
-> = z.pipe(
-  z.object({
-    ask_at_execution: types.optional(types.number()),
-    average_price: types.optional(types.number()),
-    bid_at_execution: types.optional(types.number()),
-    contract: types.optional(types.string()),
-    sentiment: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-    timestamp: types.optional(types.date()),
-    total_size: types.optional(types.number()),
-    total_value: types.optional(types.number()),
-    type: types.optional(types.string()),
-    underlying_price_at_execution: types.optional(types.number()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "ask_at_execution": "askAtExecution",
-      "average_price": "averagePrice",
-      "bid_at_execution": "bidAtExecution",
-      "total_size": "totalSize",
-      "total_value": "totalValue",
-      "underlying_price_at_execution": "underlyingPriceAtExecution",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      ask_at_execution: types.optional(types.number()),
+      average_price: types.optional(types.number()),
+      bid_at_execution: types.optional(types.number()),
+      contract: types.optional(types.string()),
+      sentiment: types.optional(types.string()),
+      symbol: types.optional(types.string()),
+      timestamp: types.optional(types.date()),
+      total_size: types.optional(types.number()),
+      total_value: types.optional(types.number()),
+      type: types.optional(types.string()),
+      underlying_price_at_execution: types.optional(types.number()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "ask_at_execution": "askAtExecution",
+        "average_price": "averagePrice",
+        "bid_at_execution": "bidAtExecution",
+        "total_size": "totalSize",
+        "total_value": "totalValue",
+        "underlying_price_at_execution": "underlyingPriceAtExecution",
+      });
+    }),
+  )
 );
 
 export function optionsUnusualActivityTradeFromJSON(

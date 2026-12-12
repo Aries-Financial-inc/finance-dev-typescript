@@ -6,6 +6,7 @@
 import { ordersCancel } from "../funcs/orders-cancel.js";
 import { ordersCreate } from "../funcs/orders-create.js";
 import { ordersGetHistory } from "../funcs/orders-get-history.js";
+import { ordersPlaceAdvancedOrder } from "../funcs/orders-place-advanced-order.js";
 import { ordersPreview } from "../funcs/orders-preview.js";
 import { ordersReplace } from "../funcs/orders-replace.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -127,6 +128,32 @@ export class Orders extends ClientSDK {
     PageIterator<operations.ListOrderHistoryResponse, { cursor: number }>
   > {
     return unwrapResultIterator(ordersGetHistory(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Place an advanced order
+   *
+   * @remarks
+   * Place an OCO, OTO, OTOCO or bracket order in one request. `type` selects the shape of `payload`.
+   *
+   * - `OCO`: two sibling orders; the first fill on either cancels the other.
+   * - `OTO`: a parent and one child; the child is released when the parent fills completely.
+   * - `OTOCO`: a parent and two or three children, released together as an OCO group when the parent fills.
+   * - `BRACKET`: an entry with a profit target and a stop loss, released when the entry fills; a fill on either cancels the other.
+   *
+   * Every order is specified in full. Relationships between orders (opposite sides, matching symbols, child quantities against the parent's) are **not** validated: you are responsible for making the children close the position the parent opens.
+   *
+   * Option orders accept only `DAY` and `GTC` for `timeInForce`.
+   */
+  async placeAdvancedOrder(
+    request: models.PlaceAdvancedOrdRequest,
+    options?: RequestOptions,
+  ): Promise<models.PlaceAdvancedOrdResponse> {
+    return unwrapAsync(ordersPlaceAdvancedOrder(
       this,
       request,
       options,

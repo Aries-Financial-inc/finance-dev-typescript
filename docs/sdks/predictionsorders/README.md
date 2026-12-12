@@ -4,14 +4,15 @@
 
 ### Available Operations
 
-* [listPredictionOrderHistory](#listpredictionorderhistory) - List prediction order history
-* [listPredictionMassCancels](#listpredictionmasscancels) - List prediction mass cancels
-* [massCancelPredictionOrders](#masscancelpredictionorders) - Mass cancel prediction orders
-* [getPredictionMassCancel](#getpredictionmasscancel) - Get prediction mass cancel
-* [replacePredictionOrder](#replacepredictionorder) - Replace prediction order
-* [cancelPredictionOrder](#cancelpredictionorder) - Cancel prediction order
+* [listHistory](#listhistory) - List prediction order history
+* [listMassCancels](#listmasscancels) - List prediction mass cancels
+* [massCancel](#masscancel) - Mass cancel prediction orders
+* [getMassCancel](#getmasscancel) - Get prediction mass cancel
+* [get](#get) - Get prediction order
+* [replace](#replace) - Replace prediction order
+* [cancel](#cancel) - Cancel prediction order
 
-## listPredictionOrderHistory
+## listHistory
 
 **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns every order on the account, newest first, one page at a time, optionally bounded by creation time.
 
@@ -29,7 +30,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.listPredictionOrderHistory({
+  const result = await financeDev.predictions.orders.listHistory({
     status: "open",
     accountId: "ACCOUNT-0001",
   });
@@ -46,7 +47,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersListPredictionOrderHistory } from "@ariesdotcom/finance-dev/funcs/predictions-orders-list-prediction-order-history.js";
+import { predictionsOrdersListHistory } from "@ariesdotcom/finance-dev/funcs/predictions-orders-list-history.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -58,7 +59,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersListPredictionOrderHistory(financeDev, {
+  const res = await predictionsOrdersListHistory(financeDev, {
     status: "open",
     accountId: "ACCOUNT-0001",
   });
@@ -66,7 +67,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersListPredictionOrderHistory failed:", res.error);
+    console.log("predictionsOrdersListHistory failed:", res.error);
   }
 }
 
@@ -96,7 +97,7 @@ run();
 | errors.PredOrdersErrorEnvelope     | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## listPredictionMassCancels
+## listMassCancels
 
 **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns the account's mass cancels, newest first, one page at a time.
 
@@ -114,7 +115,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.listPredictionMassCancels({
+  const result = await financeDev.predictions.orders.listMassCancels({
     accountId: "ACCOUNT-0001",
   });
 
@@ -130,7 +131,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersListPredictionMassCancels } from "@ariesdotcom/finance-dev/funcs/predictions-orders-list-prediction-mass-cancels.js";
+import { predictionsOrdersListMassCancels } from "@ariesdotcom/finance-dev/funcs/predictions-orders-list-mass-cancels.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -142,14 +143,14 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersListPredictionMassCancels(financeDev, {
+  const res = await predictionsOrdersListMassCancels(financeDev, {
     accountId: "ACCOUNT-0001",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersListPredictionMassCancels failed:", res.error);
+    console.log("predictionsOrdersListMassCancels failed:", res.error);
   }
 }
 
@@ -179,7 +180,7 @@ run();
 | errors.PredOrdersErrorEnvelope     | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## massCancelPredictionOrders
+## massCancel
 
 **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Cancels every working order on an account, or only those in one contract, in one request to the venue. Returns `202` with the request, normally `pending`. A `202` does not mean any order is canceled: each order the venue cancels arrives as an ordinary order update.
 
@@ -197,7 +198,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.massCancelPredictionOrders({
+  const result = await financeDev.predictions.orders.massCancel({
     accountId: "ACCOUNT-0001",
     symbol: "HORC_1126_Republican",
   });
@@ -214,7 +215,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersMassCancelPredictionOrders } from "@ariesdotcom/finance-dev/funcs/predictions-orders-mass-cancel-prediction-orders.js";
+import { predictionsOrdersMassCancel } from "@ariesdotcom/finance-dev/funcs/predictions-orders-mass-cancel.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -226,7 +227,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersMassCancelPredictionOrders(financeDev, {
+  const res = await predictionsOrdersMassCancel(financeDev, {
     accountId: "ACCOUNT-0001",
     symbol: "HORC_1126_Republican",
   });
@@ -234,7 +235,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersMassCancelPredictionOrders failed:", res.error);
+    console.log("predictionsOrdersMassCancel failed:", res.error);
   }
 }
 
@@ -254,7 +255,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.massCancelPredictionOrders({
+  const result = await financeDev.predictions.orders.massCancel({
     accountId: "ACCOUNT-0001",
     symbol: "HORC_1126_Republican",
   });
@@ -271,7 +272,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersMassCancelPredictionOrders } from "@ariesdotcom/finance-dev/funcs/predictions-orders-mass-cancel-prediction-orders.js";
+import { predictionsOrdersMassCancel } from "@ariesdotcom/finance-dev/funcs/predictions-orders-mass-cancel.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -283,7 +284,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersMassCancelPredictionOrders(financeDev, {
+  const res = await predictionsOrdersMassCancel(financeDev, {
     accountId: "ACCOUNT-0001",
     symbol: "HORC_1126_Republican",
   });
@@ -291,7 +292,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersMassCancelPredictionOrders failed:", res.error);
+    console.log("predictionsOrdersMassCancel failed:", res.error);
   }
 }
 
@@ -311,7 +312,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.massCancelPredictionOrders({
+  const result = await financeDev.predictions.orders.massCancel({
     accountId: "ACCOUNT-0001",
     symbol: "HORC_1126_Republican",
   });
@@ -328,7 +329,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersMassCancelPredictionOrders } from "@ariesdotcom/finance-dev/funcs/predictions-orders-mass-cancel-prediction-orders.js";
+import { predictionsOrdersMassCancel } from "@ariesdotcom/finance-dev/funcs/predictions-orders-mass-cancel.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -340,7 +341,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersMassCancelPredictionOrders(financeDev, {
+  const res = await predictionsOrdersMassCancel(financeDev, {
     accountId: "ACCOUNT-0001",
     symbol: "HORC_1126_Republican",
   });
@@ -348,7 +349,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersMassCancelPredictionOrders failed:", res.error);
+    console.log("predictionsOrdersMassCancel failed:", res.error);
   }
 }
 
@@ -378,7 +379,7 @@ run();
 | errors.PredOrdersErrorEnvelope     | 500, 503, 504                      | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getPredictionMassCancel
+## getMassCancel
 
 **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns one mass cancel and the venue's answer to it. The orders it canceled carry its `massCancelId` in their events.
 
@@ -396,7 +397,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.getPredictionMassCancel({
+  const result = await financeDev.predictions.orders.getMassCancel({
     massCancelId: "97599149-c654-4879-ab4b-aaac771b2949",
     accountId: "ACCOUNT-0001",
   });
@@ -413,7 +414,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersGetPredictionMassCancel } from "@ariesdotcom/finance-dev/funcs/predictions-orders-get-prediction-mass-cancel.js";
+import { predictionsOrdersGetMassCancel } from "@ariesdotcom/finance-dev/funcs/predictions-orders-get-mass-cancel.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -425,7 +426,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersGetPredictionMassCancel(financeDev, {
+  const res = await predictionsOrdersGetMassCancel(financeDev, {
     massCancelId: "97599149-c654-4879-ab4b-aaac771b2949",
     accountId: "ACCOUNT-0001",
   });
@@ -433,7 +434,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersGetPredictionMassCancel failed:", res.error);
+    console.log("predictionsOrdersGetMassCancel failed:", res.error);
   }
 }
 
@@ -463,7 +464,92 @@ run();
 | errors.PredOrdersErrorEnvelope     | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## replacePredictionOrder
+## get
+
+**Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Returns one order on the account together with every fill against it and every step of its history.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getPredictionOrder" method="get" path="/v1/predictions/orders/{orderId}" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.predictions.orders.get({
+    orderId: "26cc5dad-e417-4e9f-acfd-09d65e80b551",
+    accountId: "ACCOUNT-0001",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { predictionsOrdersGet } from "@ariesdotcom/finance-dev/funcs/predictions-orders-get.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await predictionsOrdersGet(financeDev, {
+    orderId: "26cc5dad-e417-4e9f-acfd-09d65e80b551",
+    accountId: "ACCOUNT-0001",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("predictionsOrdersGet failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetPredictionOrderRequest](../../models/operations/get-prediction-order-request.md)                                                                                | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.GetPredictionOrderResponse](../../models/operations/get-prediction-order-response.md)\>**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.PredOrdersErrorEnvelope     | 404                                | application/json                   |
+| errors.PredOrdersErrorEnvelope     | 500                                | application/json                   |
+| errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
+
+## replace
 
 **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Amends a working order's terms. Returns `202` with the order and its amend outstanding (`pendingAction` `replace`). The order keeps its working terms until the venue confirms; if the venue refuses, they stay as they were and the reason is on the order.
 
@@ -481,7 +567,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.replacePredictionOrder({
+  const result = await financeDev.predictions.orders.replace({
     orderId: "921c6861-f62f-49f2-9f94-5cc33496c5be",
     body: {
       accountId: "ACCOUNT-0001",
@@ -502,7 +588,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersReplacePredictionOrder } from "@ariesdotcom/finance-dev/funcs/predictions-orders-replace-prediction-order.js";
+import { predictionsOrdersReplace } from "@ariesdotcom/finance-dev/funcs/predictions-orders-replace.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -514,7 +600,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersReplacePredictionOrder(financeDev, {
+  const res = await predictionsOrdersReplace(financeDev, {
     orderId: "921c6861-f62f-49f2-9f94-5cc33496c5be",
     body: {
       accountId: "ACCOUNT-0001",
@@ -526,7 +612,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersReplacePredictionOrder failed:", res.error);
+    console.log("predictionsOrdersReplace failed:", res.error);
   }
 }
 
@@ -546,7 +632,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.replacePredictionOrder({
+  const result = await financeDev.predictions.orders.replace({
     orderId: "47bb47c0-3414-4b7a-9d44-6ade2d5c0f4d",
     body: {
       accountId: "ACCOUNT-0001",
@@ -567,7 +653,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersReplacePredictionOrder } from "@ariesdotcom/finance-dev/funcs/predictions-orders-replace-prediction-order.js";
+import { predictionsOrdersReplace } from "@ariesdotcom/finance-dev/funcs/predictions-orders-replace.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -579,7 +665,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersReplacePredictionOrder(financeDev, {
+  const res = await predictionsOrdersReplace(financeDev, {
     orderId: "47bb47c0-3414-4b7a-9d44-6ade2d5c0f4d",
     body: {
       accountId: "ACCOUNT-0001",
@@ -591,7 +677,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersReplacePredictionOrder failed:", res.error);
+    console.log("predictionsOrdersReplace failed:", res.error);
   }
 }
 
@@ -611,7 +697,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.replacePredictionOrder({
+  const result = await financeDev.predictions.orders.replace({
     orderId: "ac743bd7-eca0-4de3-8850-ff3e84165bec",
     body: {
       accountId: "ACCOUNT-0001",
@@ -632,7 +718,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersReplacePredictionOrder } from "@ariesdotcom/finance-dev/funcs/predictions-orders-replace-prediction-order.js";
+import { predictionsOrdersReplace } from "@ariesdotcom/finance-dev/funcs/predictions-orders-replace.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -644,7 +730,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersReplacePredictionOrder(financeDev, {
+  const res = await predictionsOrdersReplace(financeDev, {
     orderId: "ac743bd7-eca0-4de3-8850-ff3e84165bec",
     body: {
       accountId: "ACCOUNT-0001",
@@ -656,7 +742,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersReplacePredictionOrder failed:", res.error);
+    console.log("predictionsOrdersReplace failed:", res.error);
   }
 }
 
@@ -686,7 +772,7 @@ run();
 | errors.PredOrdersErrorEnvelope     | 500, 503, 504                      | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## cancelPredictionOrder
+## cancel
 
 **Closed beta.** Available only to accounts enrolled in the prediction-market orders closed beta. Cancels a working order in full; the venue has no partial cancel. Returns `202` with the order and its cancel outstanding (`pendingAction` `cancel`). Whether the venue canceled it arrives as an order update.
 
@@ -704,7 +790,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.cancelPredictionOrder({
+  const result = await financeDev.predictions.orders.cancel({
     orderId: "b96f4fb8-14e1-472d-8996-8ad676e6baed",
     body: {
       accountId: "ACCOUNT-0001",
@@ -723,7 +809,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersCancelPredictionOrder } from "@ariesdotcom/finance-dev/funcs/predictions-orders-cancel-prediction-order.js";
+import { predictionsOrdersCancel } from "@ariesdotcom/finance-dev/funcs/predictions-orders-cancel.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -735,7 +821,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersCancelPredictionOrder(financeDev, {
+  const res = await predictionsOrdersCancel(financeDev, {
     orderId: "b96f4fb8-14e1-472d-8996-8ad676e6baed",
     body: {
       accountId: "ACCOUNT-0001",
@@ -745,7 +831,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersCancelPredictionOrder failed:", res.error);
+    console.log("predictionsOrdersCancel failed:", res.error);
   }
 }
 
@@ -765,7 +851,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.cancelPredictionOrder({
+  const result = await financeDev.predictions.orders.cancel({
     orderId: "bbc50f07-2a0f-411a-b275-427d01e5593e",
     body: {
       accountId: "ACCOUNT-0001",
@@ -784,7 +870,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersCancelPredictionOrder } from "@ariesdotcom/finance-dev/funcs/predictions-orders-cancel-prediction-order.js";
+import { predictionsOrdersCancel } from "@ariesdotcom/finance-dev/funcs/predictions-orders-cancel.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -796,7 +882,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersCancelPredictionOrder(financeDev, {
+  const res = await predictionsOrdersCancel(financeDev, {
     orderId: "bbc50f07-2a0f-411a-b275-427d01e5593e",
     body: {
       accountId: "ACCOUNT-0001",
@@ -806,7 +892,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersCancelPredictionOrder failed:", res.error);
+    console.log("predictionsOrdersCancel failed:", res.error);
   }
 }
 
@@ -826,7 +912,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.predictions.orders.cancelPredictionOrder({
+  const result = await financeDev.predictions.orders.cancel({
     orderId: "28fa94ca-8efa-47cc-b2c2-c77b0901c7c8",
     body: {
       accountId: "ACCOUNT-0001",
@@ -845,7 +931,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { predictionsOrdersCancelPredictionOrder } from "@ariesdotcom/finance-dev/funcs/predictions-orders-cancel-prediction-order.js";
+import { predictionsOrdersCancel } from "@ariesdotcom/finance-dev/funcs/predictions-orders-cancel.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -857,7 +943,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await predictionsOrdersCancelPredictionOrder(financeDev, {
+  const res = await predictionsOrdersCancel(financeDev, {
     orderId: "28fa94ca-8efa-47cc-b2c2-c77b0901c7c8",
     body: {
       accountId: "ACCOUNT-0001",
@@ -867,7 +953,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("predictionsOrdersCancelPredictionOrder failed:", res.error);
+    console.log("predictionsOrdersCancel failed:", res.error);
   }
 }
 

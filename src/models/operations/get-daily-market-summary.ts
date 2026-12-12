@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetDailyMarketSummaryRequest = {
   /**
@@ -31,14 +32,16 @@ export type GetDailyMarketSummaryRequest$Outbound = {
 export const GetDailyMarketSummaryRequest$outboundSchema: z.ZodMiniType<
   GetDailyMarketSummaryRequest$Outbound,
   GetDailyMarketSummaryRequest
-> = z.object({
-  date: z.pipe(
-    z.date(),
-    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-  ),
-  adjusted: z.optional(z.boolean()),
-  includeOtc: z.optional(z.boolean()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    date: z.pipe(
+      z.date(),
+      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+    ),
+    adjusted: z.optional(z.boolean()),
+    includeOtc: z.optional(z.boolean()),
+  })
+);
 
 export function getDailyMarketSummaryRequestToJSON(
   getDailyMarketSummaryRequest: GetDailyMarketSummaryRequest,

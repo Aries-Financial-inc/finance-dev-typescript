@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -87,19 +87,21 @@ export type OptionContractSnapshotRow = {
 export const OptionContractSnapshotRow$inboundSchema: z.ZodMiniType<
   OptionContractSnapshotRow,
   unknown
-> = z.object({
-  breakEvenPrice: z.optional(z.nullable(types.number())),
-  day: types.optional(OptionSnapshotDayBar$inboundSchema),
-  details: types.optional(OptionSnapshotContractDetails$inboundSchema),
-  fmv: z.optional(z.nullable(types.number())),
-  fmvLastUpdated: z.optional(z.nullable(types.number())),
-  greeks: types.optional(OptionSnapshotGreeks$inboundSchema),
-  impliedVolatility: z.optional(z.nullable(types.number())),
-  lastQuote: types.optional(OptionSnapshotLastQuote$inboundSchema),
-  lastTrade: types.optional(OptionSnapshotLastTrade$inboundSchema),
-  openInterest: z.optional(z.nullable(types.number())),
-  underlyingAsset: types.optional(OptionSnapshotUnderlying$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    breakEvenPrice: z.optional(z.nullable(types.number())),
+    day: types.optional(OptionSnapshotDayBar$inboundSchema),
+    details: types.optional(OptionSnapshotContractDetails$inboundSchema),
+    fmv: z.optional(z.nullable(types.number())),
+    fmvLastUpdated: z.optional(z.nullable(types.number())),
+    greeks: types.optional(OptionSnapshotGreeks$inboundSchema),
+    impliedVolatility: z.optional(z.nullable(types.number())),
+    lastQuote: types.optional(OptionSnapshotLastQuote$inboundSchema),
+    lastTrade: types.optional(OptionSnapshotLastTrade$inboundSchema),
+    openInterest: z.optional(z.nullable(types.number())),
+    underlyingAsset: types.optional(OptionSnapshotUnderlying$inboundSchema),
+  })
+);
 
 export function optionContractSnapshotRowFromJSON(
   jsonString: string,

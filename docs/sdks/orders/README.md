@@ -9,6 +9,7 @@
 * [preview](#preview) - Preview order
 * [replace](#replace) - Replace an order
 * [getHistory](#gethistory) - List order history (v2)
+* [placeAdvancedOrder](#placeadvancedorder) - Place an advanced order
 
 ## create
 
@@ -174,7 +175,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.create({
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -223,7 +223,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersCreate(financeDev, {
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -271,7 +270,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.create({
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -320,7 +318,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersCreate(financeDev, {
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -369,7 +366,6 @@ const financeDev = new FinanceDev({
 async function run() {
   const result = await financeDev.orders.create({
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -419,7 +415,6 @@ const financeDev = new FinanceDevCore({
 async function run() {
   const res = await ordersCreate(financeDev, {
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -467,8 +462,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.create({
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -517,8 +510,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersCreate(financeDev, {
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -567,7 +558,6 @@ const financeDev = new FinanceDev({
 async function run() {
   const result = await financeDev.orders.create({
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -617,7 +607,6 @@ const financeDev = new FinanceDevCore({
 async function run() {
   const res = await ordersCreate(financeDev, {
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -665,8 +654,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.create({
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -715,8 +702,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersCreate(financeDev, {
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -764,7 +749,7 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.create({
-    clientId: "CLIENT-001",
+    accountId: "<id>",
     currency: "USD",
     legs: [
       {
@@ -813,7 +798,7 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersCreate(financeDev, {
-    clientId: "CLIENT-001",
+    accountId: "<id>",
     currency: "USD",
     legs: [
       {
@@ -862,7 +847,6 @@ const financeDev = new FinanceDev({
 async function run() {
   const result = await financeDev.orders.create({
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -912,7 +896,6 @@ const financeDev = new FinanceDevCore({
 async function run() {
   const res = await ordersCreate(financeDev, {
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -960,8 +943,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.create({
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -1010,8 +991,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersCreate(financeDev, {
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2222,7 +2201,7 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.preview({
-    clientId: "CLIENT-001",
+    accountId: "<id>",
     currency: "USD",
     legs: [
       {
@@ -2271,7 +2250,7 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersPreview(financeDev, {
-    clientId: "CLIENT-001",
+    accountId: "<id>",
     currency: "USD",
     legs: [
       {
@@ -2319,7 +2298,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.preview({
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2368,7 +2346,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersPreview(financeDev, {
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2416,7 +2393,7 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.preview({
-    clientId: "CLIENT-001",
+    accountId: "<id>",
     currency: "USD",
     legs: [
       {
@@ -2465,7 +2442,7 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersPreview(financeDev, {
-    clientId: "CLIENT-001",
+    accountId: "<id>",
     currency: "USD",
     legs: [
       {
@@ -2513,7 +2490,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.preview({
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2562,7 +2538,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersPreview(financeDev, {
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2610,8 +2585,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.preview({
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2660,8 +2633,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersPreview(financeDev, {
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2817,7 +2788,6 @@ const financeDev = new FinanceDev({
 async function run() {
   const result = await financeDev.orders.preview({
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2867,7 +2837,6 @@ const financeDev = new FinanceDevCore({
 async function run() {
   const res = await ordersPreview(financeDev, {
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2916,7 +2885,6 @@ const financeDev = new FinanceDev({
 async function run() {
   const result = await financeDev.orders.preview({
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -2966,7 +2934,6 @@ const financeDev = new FinanceDevCore({
 async function run() {
   const res = await ordersPreview(financeDev, {
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -3014,7 +2981,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.preview({
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -3063,7 +3029,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersPreview(financeDev, {
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -3112,7 +3077,6 @@ const financeDev = new FinanceDev({
 async function run() {
   const result = await financeDev.orders.preview({
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -3162,7 +3126,6 @@ const financeDev = new FinanceDevCore({
 async function run() {
   const res = await ordersPreview(financeDev, {
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -3299,8 +3262,6 @@ const financeDev = new FinanceDev({
 
 async function run() {
   const result = await financeDev.orders.preview({
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -3349,8 +3310,6 @@ const financeDev = new FinanceDevCore({
 
 async function run() {
   const res = await ordersPreview(financeDev, {
-    accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -3399,7 +3358,6 @@ const financeDev = new FinanceDev({
 async function run() {
   const result = await financeDev.orders.preview({
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -3449,7 +3407,6 @@ const financeDev = new FinanceDevCore({
 async function run() {
   const res = await ordersPreview(financeDev, {
     accountId: "<id>",
-    clientId: "CLIENT-001",
     currency: "USD",
     legs: [
       {
@@ -4682,4 +4639,1481 @@ run();
 | errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
 | errors.ErrorResponse               | 500                                | application/json                   |
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
+
+## placeAdvancedOrder
+
+Place an OCO, OTO, OTOCO or bracket order in one request. `type` selects the shape of `payload`.
+
+- `OCO`: two sibling orders; the first fill on either cancels the other.
+- `OTO`: a parent and one child; the child is released when the parent fills completely.
+- `OTOCO`: a parent and two or three children, released together as an OCO group when the parent fills.
+- `BRACKET`: an entry with a profit target and a stop loss, released when the entry fills; a fill on either cancels the other.
+
+Every order is specified in full. Relationships between orders (opposite sides, matching symbols, child quantities against the parent's) are **not** validated: you are responsible for making the children close the position the parent opens.
+
+Option orders accept only `DAY` and `GTC` for `timeInForce`.
+
+### Example Usage: bracket
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="bracket" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "LIMIT",
+        qty: "100",
+        price: "150.00",
+        timeInForce: "DAY",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "SELL",
+        type: "LIMIT",
+        qty: "100",
+        price: "165.00",
+        timeInForce: "GTC",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL",
+        type: "STOP",
+        qty: "100",
+        stopPrice: "140.00",
+        timeInForce: "GTC",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "LIMIT",
+        qty: "100",
+        price: "150.00",
+        timeInForce: "DAY",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "SELL",
+        type: "LIMIT",
+        qty: "100",
+        price: "165.00",
+        timeInForce: "GTC",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL",
+        type: "STOP",
+        qty: "100",
+        stopPrice: "140.00",
+        timeInForce: "GTC",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: flat
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="flat" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: flat_message
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="flat_message" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: flat_string
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="flat_string" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: flat_with_codes
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="flat_with_codes" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: nested
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="nested" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: nested_bad_request
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="nested_bad_request" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: nested_error_object
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="nested_error_object" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: nested_shared_http_error
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="nested_shared_http_error" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "BRACKET",
+    payload: {
+      tradingAccountId: "ACC123456",
+      entry: {
+        symbol: "AAPL",
+        side: "BUY_TO_COVER",
+        type: "STOP",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXTENDED_HOURS",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      profitTarget: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "EXT",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+      stopLoss: {
+        symbol: "AAPL",
+        side: "SELL_SHORT",
+        type: "STOP_LIMIT",
+        qty: "100",
+        price: "150.00",
+        stopPrice: "140.00",
+        timeInForce: "AT_THE_CLOSE",
+        strikePrice: "150.00",
+        maturity: "2026-12-18",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: oco
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="oco" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "OCO",
+    payload: {
+      tradingAccountId: "ACC123456",
+      orders: [
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "LIMIT",
+          qty: "100",
+          price: "165.00",
+          timeInForce: "GTC",
+        },
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "STOP",
+          qty: "100",
+          stopPrice: "140.00",
+          timeInForce: "GTC",
+        },
+      ],
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "OCO",
+    payload: {
+      tradingAccountId: "ACC123456",
+      orders: [
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "LIMIT",
+          qty: "100",
+          price: "165.00",
+          timeInForce: "GTC",
+        },
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "STOP",
+          qty: "100",
+          stopPrice: "140.00",
+          timeInForce: "GTC",
+        },
+      ],
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: oto
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="oto" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "OTO",
+    payload: {
+      tradingAccountId: "ACC123456",
+      parent: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "LIMIT",
+        qty: "100",
+        price: "150.00",
+        timeInForce: "DAY",
+      },
+      children: [
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "LIMIT",
+          qty: "100",
+          price: "165.00",
+          timeInForce: "GTC",
+        },
+      ],
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "OTO",
+    payload: {
+      tradingAccountId: "ACC123456",
+      parent: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "LIMIT",
+        qty: "100",
+        price: "150.00",
+        timeInForce: "DAY",
+      },
+      children: [
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "LIMIT",
+          qty: "100",
+          price: "165.00",
+          timeInForce: "GTC",
+        },
+      ],
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: otoco
+
+<!-- UsageSnippet language="typescript" operationID="placeAdvancedOrder" method="post" path="/v1/orders/advanced" example="otoco" -->
+```typescript
+import { FinanceDev } from "@ariesdotcom/finance-dev";
+
+const financeDev = new FinanceDev({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const result = await financeDev.orders.placeAdvancedOrder({
+    type: "OTOCO",
+    payload: {
+      tradingAccountId: "ACC123456",
+      parent: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "LIMIT",
+        qty: "100",
+        price: "150.00",
+        timeInForce: "DAY",
+      },
+      children: [
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "LIMIT",
+          qty: "100",
+          price: "165.00",
+          timeInForce: "GTC",
+        },
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "STOP",
+          qty: "100",
+          stopPrice: "140.00",
+          timeInForce: "GTC",
+        },
+      ],
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
+import { ordersPlaceAdvancedOrder } from "@ariesdotcom/finance-dev/funcs/orders-place-advanced-order.js";
+
+// Use `FinanceDevCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const financeDev = new FinanceDevCore({
+  security: {
+    clientID: "<YOUR_CLIENT_ID_HERE>",
+    clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+  },
+});
+
+async function run() {
+  const res = await ordersPlaceAdvancedOrder(financeDev, {
+    type: "OTOCO",
+    payload: {
+      tradingAccountId: "ACC123456",
+      parent: {
+        symbol: "AAPL",
+        side: "BUY",
+        type: "LIMIT",
+        qty: "100",
+        price: "150.00",
+        timeInForce: "DAY",
+      },
+      children: [
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "LIMIT",
+          qty: "100",
+          price: "165.00",
+          timeInForce: "GTC",
+        },
+        {
+          symbol: "AAPL",
+          side: "SELL",
+          type: "STOP",
+          qty: "100",
+          stopPrice: "140.00",
+          timeInForce: "GTC",
+        },
+      ],
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("ordersPlaceAdvancedOrder failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [models.PlaceAdvancedOrdRequest](../../models/place-advanced-ord-request.md)                                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.PlaceAdvancedOrdResponse](../../models/place-advanced-ord-response.md)\>**
+
+### Errors
+
+| Error Type                         | Status Code                        | Content Type                       |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| errors.AuthenticationErrorEnvelope | 400                                | application/json                   |
+| errors.ErrorResponse               | 400                                | application/json                   |
+| errors.ErrorResponse               | 401                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 401                                | application/json                   |
+| errors.ErrorResponse               | 403                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 403                                | application/json                   |
+| errors.ErrorResponse               | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 404                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 408                                | application/json                   |
+| errors.ErrorResponse               | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
+| errors.AuthenticationErrorEnvelope | 503, 504                           | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |

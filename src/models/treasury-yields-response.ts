@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -86,20 +86,22 @@ export type TreasuryYieldsResponse = {
 export const TreasuryYieldsResponseResult$inboundSchema: z.ZodMiniType<
   TreasuryYieldsResponseResult,
   unknown
-> = z.object({
-  date: types.optional(types.string()),
-  yield10Year: types.optional(types.number()),
-  yield1Month: types.optional(types.number()),
-  yield1Year: types.optional(types.number()),
-  yield20Year: types.optional(types.number()),
-  yield2Year: types.optional(types.number()),
-  yield30Year: types.optional(types.number()),
-  yield3Month: types.optional(types.number()),
-  yield3Year: types.optional(types.number()),
-  yield5Year: types.optional(types.number()),
-  yield6Month: types.optional(types.number()),
-  yield7Year: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    date: types.optional(types.string()),
+    yield10Year: types.optional(types.number()),
+    yield1Month: types.optional(types.number()),
+    yield1Year: types.optional(types.number()),
+    yield20Year: types.optional(types.number()),
+    yield2Year: types.optional(types.number()),
+    yield30Year: types.optional(types.number()),
+    yield3Month: types.optional(types.number()),
+    yield3Year: types.optional(types.number()),
+    yield5Year: types.optional(types.number()),
+    yield6Month: types.optional(types.number()),
+    yield7Year: types.optional(types.number()),
+  })
+);
 
 export function treasuryYieldsResponseResultFromJSON(
   jsonString: string,
@@ -115,14 +117,16 @@ export function treasuryYieldsResponseResultFromJSON(
 export const TreasuryYieldsResponse$inboundSchema: z.ZodMiniType<
   TreasuryYieldsResponse,
   unknown
-> = z.object({
-  nextUrl: types.optional(types.string()),
-  requestId: types.optional(types.string()),
-  results: types.optional(
-    z.array(z.lazy(() => TreasuryYieldsResponseResult$inboundSchema)),
-  ),
-  status: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    nextUrl: types.optional(types.string()),
+    requestId: types.optional(types.string()),
+    results: types.optional(
+      z.array(z.lazy(() => TreasuryYieldsResponseResult$inboundSchema)),
+    ),
+    status: types.optional(types.string()),
+  })
+);
 
 export function treasuryYieldsResponseFromJSON(
   jsonString: string,

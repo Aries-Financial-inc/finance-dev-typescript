@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type SearchSymbolsRequest = {
   /**
@@ -26,10 +27,12 @@ export type SearchSymbolsRequest$Outbound = {
 export const SearchSymbolsRequest$outboundSchema: z.ZodMiniType<
   SearchSymbolsRequest$Outbound,
   SearchSymbolsRequest
-> = z.object({
-  query: z.string(),
-  limit: z._default(z.int(), 20),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    query: z.string(),
+    limit: z._default(z.int(), 20),
+  })
+);
 
 export function searchSymbolsRequestToJSON(
   searchSymbolsRequest: SearchSymbolsRequest,

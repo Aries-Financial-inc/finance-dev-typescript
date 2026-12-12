@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -31,13 +31,15 @@ export type PredMdContractSearchResult = {
 export const PredMdContractSearchResult$inboundSchema: z.ZodMiniType<
   PredMdContractSearchResult,
   unknown
-> = z.object({
-  found: types.number(),
-  hits: z.array(PredMdContractHit$inboundSchema),
-  page: types.number(),
-  perPage: types.number(),
-  type: types.literal("contracts"),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    found: types.number(),
+    hits: z.array(PredMdContractHit$inboundSchema),
+    page: types.number(),
+    perPage: types.number(),
+    type: types.literal("contracts"),
+  })
+);
 
 export function predMdContractSearchResultFromJSON(
   jsonString: string,

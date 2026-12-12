@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -134,43 +134,46 @@ export type TechnicalPatternsResponse = {
 };
 
 /** @internal */
-export const Point$inboundSchema: z.ZodMiniType<Point, unknown> = z.pipe(
-  z.object({
-    aprice: types.optional(types.number()),
-    atime: types.optional(types.number()),
-    bprice: types.optional(types.number()),
-    btime: types.optional(types.number()),
-    cprice: types.optional(types.number()),
-    ctime: types.optional(types.number()),
-    dprice: types.optional(types.number()),
-    dtime: types.optional(types.number()),
-    end_price: types.optional(types.number()),
-    end_time: types.optional(types.number()),
-    entry: types.optional(types.number()),
-    eprice: types.optional(types.number()),
-    etime: types.optional(types.number()),
-    mature: types.optional(types.number()),
-    patternname: types.optional(types.string()),
-    patterntype: types.optional(types.string()),
-    profit1: types.optional(types.number()),
-    profit2: types.optional(types.number()),
-    sortTime: types.optional(types.number()),
-    start_price: types.optional(types.number()),
-    start_time: types.optional(types.number()),
-    status: types.optional(types.string()),
-    stoploss: types.optional(types.number()),
-    symbol: types.optional(types.string()),
-    terminal: types.optional(types.number()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "end_price": "endPrice",
-      "end_time": "endTime",
-      "start_price": "startPrice",
-      "start_time": "startTime",
-    });
-  }),
-);
+export const Point$inboundSchema: z.ZodMiniType<Point, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.pipe(
+      z.object({
+        aprice: types.optional(types.number()),
+        atime: types.optional(types.number()),
+        bprice: types.optional(types.number()),
+        btime: types.optional(types.number()),
+        cprice: types.optional(types.number()),
+        ctime: types.optional(types.number()),
+        dprice: types.optional(types.number()),
+        dtime: types.optional(types.number()),
+        end_price: types.optional(types.number()),
+        end_time: types.optional(types.number()),
+        entry: types.optional(types.number()),
+        eprice: types.optional(types.number()),
+        etime: types.optional(types.number()),
+        mature: types.optional(types.number()),
+        patternname: types.optional(types.string()),
+        patterntype: types.optional(types.string()),
+        profit1: types.optional(types.number()),
+        profit2: types.optional(types.number()),
+        sortTime: types.optional(types.number()),
+        start_price: types.optional(types.number()),
+        start_time: types.optional(types.number()),
+        status: types.optional(types.string()),
+        stoploss: types.optional(types.number()),
+        symbol: types.optional(types.string()),
+        terminal: types.optional(types.number()),
+      }),
+      z.transform((v) => {
+        return remap$(v, {
+          "end_price": "endPrice",
+          "end_time": "endTime",
+          "start_price": "startPrice",
+          "start_time": "startTime",
+        });
+      }),
+    )
+  );
 
 export function pointFromJSON(
   jsonString: string,
@@ -186,9 +189,11 @@ export function pointFromJSON(
 export const TechnicalPatternsResponseData$inboundSchema: z.ZodMiniType<
   TechnicalPatternsResponseData,
   unknown
-> = z.object({
-  points: types.optional(z.array(z.lazy(() => Point$inboundSchema))),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    points: types.optional(z.array(z.lazy(() => Point$inboundSchema))),
+  })
+);
 
 export function technicalPatternsResponseDataFromJSON(
   jsonString: string,
@@ -204,11 +209,13 @@ export function technicalPatternsResponseDataFromJSON(
 export const TechnicalPatternsResponse$inboundSchema: z.ZodMiniType<
   TechnicalPatternsResponse,
   unknown
-> = z.object({
-  data: types.optional(
-    z.lazy(() => TechnicalPatternsResponseData$inboundSchema),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.lazy(() => TechnicalPatternsResponseData$inboundSchema),
+    ),
+  })
+);
 
 export function technicalPatternsResponseFromJSON(
   jsonString: string,

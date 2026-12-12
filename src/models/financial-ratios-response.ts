@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -130,31 +130,33 @@ export type FinancialRatiosResponse = {
 export const FinancialRatiosResponseResult$inboundSchema: z.ZodMiniType<
   FinancialRatiosResponseResult,
   unknown
-> = z.object({
-  averageVolume: types.optional(types.number()),
-  cash: types.optional(types.number()),
-  cik: types.optional(types.string()),
-  current: types.optional(types.number()),
-  date: types.optional(types.string()),
-  debtToEquity: types.optional(types.number()),
-  dividendYield: types.optional(types.number()),
-  earningsPerShare: types.optional(types.number()),
-  enterpriseValue: types.optional(types.number()),
-  evToEbitda: types.optional(types.number()),
-  evToSales: types.optional(types.number()),
-  freeCashFlow: types.optional(types.number()),
-  marketCap: types.optional(types.number()),
-  price: types.optional(types.number()),
-  priceToBook: types.optional(types.number()),
-  priceToCashFlow: types.optional(types.number()),
-  priceToEarnings: types.optional(types.number()),
-  priceToFreeCashFlow: types.optional(types.number()),
-  priceToSales: types.optional(types.number()),
-  quick: types.optional(types.number()),
-  returnOnAssets: types.optional(types.number()),
-  returnOnEquity: types.optional(types.number()),
-  ticker: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    averageVolume: types.optional(types.number()),
+    cash: types.optional(types.number()),
+    cik: types.optional(types.string()),
+    current: types.optional(types.number()),
+    date: types.optional(types.string()),
+    debtToEquity: types.optional(types.number()),
+    dividendYield: types.optional(types.number()),
+    earningsPerShare: types.optional(types.number()),
+    enterpriseValue: types.optional(types.number()),
+    evToEbitda: types.optional(types.number()),
+    evToSales: types.optional(types.number()),
+    freeCashFlow: types.optional(types.number()),
+    marketCap: types.optional(types.number()),
+    price: types.optional(types.number()),
+    priceToBook: types.optional(types.number()),
+    priceToCashFlow: types.optional(types.number()),
+    priceToEarnings: types.optional(types.number()),
+    priceToFreeCashFlow: types.optional(types.number()),
+    priceToSales: types.optional(types.number()),
+    quick: types.optional(types.number()),
+    returnOnAssets: types.optional(types.number()),
+    returnOnEquity: types.optional(types.number()),
+    ticker: types.optional(types.string()),
+  })
+);
 
 export function financialRatiosResponseResultFromJSON(
   jsonString: string,
@@ -170,14 +172,16 @@ export function financialRatiosResponseResultFromJSON(
 export const FinancialRatiosResponse$inboundSchema: z.ZodMiniType<
   FinancialRatiosResponse,
   unknown
-> = z.object({
-  nextUrl: types.optional(types.string()),
-  requestId: types.optional(types.string()),
-  results: types.optional(
-    z.array(z.lazy(() => FinancialRatiosResponseResult$inboundSchema)),
-  ),
-  status: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    nextUrl: types.optional(types.string()),
+    requestId: types.optional(types.string()),
+    results: types.optional(
+      z.array(z.lazy(() => FinancialRatiosResponseResult$inboundSchema)),
+    ),
+    status: types.optional(types.string()),
+  })
+);
 
 export function financialRatiosResponseFromJSON(
   jsonString: string,

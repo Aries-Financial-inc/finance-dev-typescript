@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -101,7 +101,9 @@ export type GetOptionChainSnapshotResponse = {
 export const GetOptionChainSnapshotOrder$outboundSchema: z.ZodMiniType<
   string,
   GetOptionChainSnapshotOrder
-> = openEnums.outboundSchema(GetOptionChainSnapshotOrder);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(GetOptionChainSnapshotOrder)
+);
 
 /** @internal */
 export type GetOptionChainSnapshotRequest$Outbound = {
@@ -127,29 +129,29 @@ export type GetOptionChainSnapshotRequest$Outbound = {
 export const GetOptionChainSnapshotRequest$outboundSchema: z.ZodMiniType<
   GetOptionChainSnapshotRequest$Outbound,
   GetOptionChainSnapshotRequest
-> = z.object({
-  underlyingAsset: z.string(),
-  strikePrice: z.optional(z.string()),
-  expirationDate: z.optional(
-    z.pipe(
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    underlyingAsset: z.string(),
+    strikePrice: z.optional(z.string()),
+    expirationDate: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  contractType: z.optional(z.string()),
-  strikePriceGte: z.optional(z.string()),
-  strikePriceGt: z.optional(z.string()),
-  strikePriceLte: z.optional(z.string()),
-  strikePriceLt: z.optional(z.string()),
-  expirationDateGte: z.optional(z.string()),
-  expirationDateGt: z.optional(z.string()),
-  expirationDateLte: z.optional(z.string()),
-  expirationDateLt: z.optional(z.string()),
-  order: z._default(GetOptionChainSnapshotOrder$outboundSchema, "asc"),
-  limit: z.optional(z.int()),
-  sort: z.optional(z.string()),
-  next: z.optional(z.string()),
-});
+    )),
+    contractType: z.optional(z.string()),
+    strikePriceGte: z.optional(z.string()),
+    strikePriceGt: z.optional(z.string()),
+    strikePriceLte: z.optional(z.string()),
+    strikePriceLt: z.optional(z.string()),
+    expirationDateGte: z.optional(z.string()),
+    expirationDateGt: z.optional(z.string()),
+    expirationDateLte: z.optional(z.string()),
+    expirationDateLt: z.optional(z.string()),
+    order: z._default(GetOptionChainSnapshotOrder$outboundSchema, "asc"),
+    limit: z.optional(z.int()),
+    sort: z.optional(z.string()),
+    next: z.optional(z.string()),
+  })
+);
 
 export function getOptionChainSnapshotRequestToJSON(
   getOptionChainSnapshotRequest: GetOptionChainSnapshotRequest,
@@ -165,15 +167,17 @@ export function getOptionChainSnapshotRequestToJSON(
 export const GetOptionChainSnapshotResponse$inboundSchema: z.ZodMiniType<
   GetOptionChainSnapshotResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.OptionChainSnapshotResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.OptionChainSnapshotResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getOptionChainSnapshotResponseFromJSON(

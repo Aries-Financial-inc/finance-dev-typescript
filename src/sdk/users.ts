@@ -3,7 +3,7 @@
  * @generated-id: 2df5828eed03
  */
 
-import { usersGetUserInfo } from "../funcs/users-get-user-info.js";
+import { usersGetInfo } from "../funcs/users-get-info.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
@@ -21,10 +21,10 @@ export class Users extends ClientSDK {
    * @remarks
    * Return only the authenticated user's numeric ID and current email address from the user record. Accepts the same Bearer access tokens as GET /v1/users/me and does not load application or onboarding data. Responses are not cached.
    */
-  async getUserInfo(
+  async getInfo(
     options?: RequestOptions,
   ): Promise<operations.GetUserInfoResponse> {
-    return unwrapAsync(usersGetUserInfo(
+    return unwrapAsync(usersGetInfo(
       this,
       options,
     ));

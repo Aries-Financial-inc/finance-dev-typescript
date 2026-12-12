@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -33,19 +33,21 @@ export type Watchlist = {
 };
 
 /** @internal */
-export const Watchlist$inboundSchema: z.ZodMiniType<Watchlist, unknown> = z
-  .pipe(
-    z.object({
-      id: types.optional(types.number()),
-      invalid_symbols: types.optional(z.array(types.string())),
-      name: types.optional(types.string()),
-      symbols: z.optional(z.nullable(z.array(types.string()))),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "invalid_symbols": "invalidSymbols",
-      });
-    }),
+export const Watchlist$inboundSchema: z.ZodMiniType<Watchlist, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.pipe(
+      z.object({
+        id: types.optional(types.number()),
+        invalid_symbols: types.optional(z.array(types.string())),
+        name: types.optional(types.string()),
+        symbols: z.optional(z.nullable(z.array(types.string()))),
+      }),
+      z.transform((v) => {
+        return remap$(v, {
+          "invalid_symbols": "invalidSymbols",
+        });
+      }),
+    )
   );
 
 export function watchlistFromJSON(

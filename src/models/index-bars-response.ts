@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -62,17 +62,19 @@ export type IndexBarsResponse = {
 export const IndexBarsResponseBar$inboundSchema: z.ZodMiniType<
   IndexBarsResponseBar,
   unknown
-> = z.object({
-  close: types.optional(types.number()),
-  endDate: types.optional(types.string()),
-  endTime: types.optional(types.string()),
-  high: types.optional(types.number()),
-  low: types.optional(types.number()),
-  open: types.optional(types.number()),
-  startDate: types.optional(types.string()),
-  startTime: types.optional(types.string()),
-  volume: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    close: types.optional(types.number()),
+    endDate: types.optional(types.string()),
+    endTime: types.optional(types.string()),
+    high: types.optional(types.number()),
+    low: types.optional(types.number()),
+    open: types.optional(types.number()),
+    startDate: types.optional(types.string()),
+    startTime: types.optional(types.string()),
+    volume: types.optional(types.number()),
+  })
+);
 
 export function indexBarsResponseBarFromJSON(
   jsonString: string,
@@ -88,11 +90,13 @@ export function indexBarsResponseBarFromJSON(
 export const IndexBarsResponse$inboundSchema: z.ZodMiniType<
   IndexBarsResponse,
   unknown
-> = z.object({
-  bars: types.optional(
-    z.array(z.lazy(() => IndexBarsResponseBar$inboundSchema)),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    bars: types.optional(
+      z.array(z.lazy(() => IndexBarsResponseBar$inboundSchema)),
+    ),
+  })
+);
 
 export function indexBarsResponseFromJSON(
   jsonString: string,

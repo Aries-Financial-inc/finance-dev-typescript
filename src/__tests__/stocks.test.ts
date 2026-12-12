@@ -31,7 +31,8 @@ test("Stocks Get Stock Aggregates", async () => {
     limit: 1000,
   });
   expect(result).toBeDefined();
-  expect(result).toEqual({});
+  expect(result!.result).toBeDefined();
+  expect(result!.result).toEqual({});
 });
 
 test("Stocks Get Daily Market Summary", async () => {

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Decimal as Decimal$ } from "../types/decimal.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
@@ -106,19 +106,23 @@ export type PredMdContractHit = {
 export const PredMdContractHitParty$inboundSchema: z.ZodMiniType<
   PredMdContractHitParty,
   unknown
-> = openEnums.inboundSchema(PredMdContractHitParty);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PredMdContractHitParty)
+);
 
 /** @internal */
 export const PredMdContractHitPhoto$inboundSchema: z.ZodMiniType<
   PredMdContractHitPhoto,
   unknown
-> = z.object({
-  credit: types.string(),
-  license: types.string(),
-  licenseUrl: types.nullable(types.string()),
-  sourceUrl: types.string(),
-  url: types.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    credit: types.string(),
+    license: types.string(),
+    licenseUrl: types.nullable(types.string()),
+    sourceUrl: types.string(),
+    url: types.string(),
+  })
+);
 
 export function predMdContractHitPhotoFromJSON(
   jsonString: string,
@@ -134,31 +138,33 @@ export function predMdContractHitPhotoFromJSON(
 export const PredMdContractHit$inboundSchema: z.ZodMiniType<
   PredMdContractHit,
   unknown
-> = z.object({
-  baseEventId: types.string(),
-  candidateStatus: types.nullable(types.string()),
-  evaluationType: types.optional(types.string()),
-  eventDisplayName: types.optional(types.string()),
-  eventId: types.string(),
-  eventQuestion: types.optional(types.string()),
-  expirationDate: z.optional(z.nullable(types.date())),
-  frontRunner: types.nullable(types.boolean()),
-  incumbent: types.nullable(types.boolean()),
-  lastTradeDate: z.optional(z.nullable(types.date())),
-  openInterest: types.optional(types.number()),
-  party: types.nullable(PredMdContractHitParty$inboundSchema),
-  photo: types.nullable(z.lazy(() => PredMdContractHitPhoto$inboundSchema)),
-  question: types.optional(types.string()),
-  startDate: z.optional(z.nullable(types.date())),
-  state: types.string(),
-  strikeValue: types.optional(types.string()),
-  symbol: types.string(),
-  symbolSubTypes: z.array(types.string()),
-  tickSize: z.pipe(z.string(), z.transform(v => new Decimal$(v))),
-  timeSpecifier: types.optional(types.string()),
-  tradable: types.boolean(),
-  underlyingSpec: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    baseEventId: types.string(),
+    candidateStatus: types.nullable(types.string()),
+    evaluationType: types.optional(types.string()),
+    eventDisplayName: types.optional(types.string()),
+    eventId: types.string(),
+    eventQuestion: types.optional(types.string()),
+    expirationDate: z.optional(z.nullable(types.date())),
+    frontRunner: types.nullable(types.boolean()),
+    incumbent: types.nullable(types.boolean()),
+    lastTradeDate: z.optional(z.nullable(types.date())),
+    openInterest: types.optional(types.number()),
+    party: types.nullable(PredMdContractHitParty$inboundSchema),
+    photo: types.nullable(z.lazy(() => PredMdContractHitPhoto$inboundSchema)),
+    question: types.optional(types.string()),
+    startDate: z.optional(z.nullable(types.date())),
+    state: types.string(),
+    strikeValue: types.optional(types.string()),
+    symbol: types.string(),
+    symbolSubTypes: z.array(types.string()),
+    tickSize: z.pipe(z.string(), z.transform(v => new Decimal$(v))),
+    timeSpecifier: types.optional(types.string()),
+    tradable: types.boolean(),
+    underlyingSpec: types.optional(types.string()),
+  })
+);
 
 export function predMdContractHitFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -55,17 +55,19 @@ export type OptionPreviousDayResponse = {
 export const OptionPreviousDayResponse$inboundSchema: z.ZodMiniType<
   OptionPreviousDayResponse,
   unknown
-> = z.object({
-  close: types.number(),
-  high: types.number(),
-  low: types.number(),
-  open: types.number(),
-  ticker: types.string(),
-  timestamp: types.optional(types.number()),
-  transactionCount: types.optional(types.number()),
-  volume: types.number(),
-  volumeWeighted: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    close: types.number(),
+    high: types.number(),
+    low: types.number(),
+    open: types.number(),
+    ticker: types.string(),
+    timestamp: types.optional(types.number()),
+    transactionCount: types.optional(types.number()),
+    volume: types.number(),
+    volumeWeighted: types.optional(types.number()),
+  })
+);
 
 export function optionPreviousDayResponseFromJSON(
   jsonString: string,
