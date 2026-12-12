@@ -62,6 +62,23 @@ const watchlistsReplaceAll =
       })).then((module) => module.watchlistsReplaceAll(...args).$inspect()),
     )) as typeof import("../funcs/watchlists-replace-all.js").watchlistsReplaceAll;
 
+let watchlistsDelete$module:
+  | Promise<typeof import("../funcs/watchlists-delete.js")>
+  | undefined;
+const watchlistsDelete =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/watchlists-delete.js").watchlistsDelete
+    >
+  ) =>
+    new APIPromise(
+      (watchlistsDelete$module ??= import("../funcs/watchlists-delete.js")
+        .catch((error: unknown) => {
+          watchlistsDelete$module = undefined;
+          throw error;
+        })).then((module) => module.watchlistsDelete(...args).$inspect()),
+    )) as typeof import("../funcs/watchlists-delete.js").watchlistsDelete;
+
 let watchlistsGet$module:
   | Promise<typeof import("../funcs/watchlists-get.js")>
   | undefined;
@@ -148,6 +165,27 @@ export class Watchlists extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.WatchlistResponse> {
     return unwrapAsync(watchlistsReplaceAll(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete Watchlist
+   *
+   * @remarks
+   * Delete one of the user's watchlists by its numeric ID.
+   *
+   * **Important — last-watchlist rule:** If this is the user's *only remaining* watchlist, the server does not actually delete it. Instead it **resets it to a default empty state** (name set to `"Default"`, `symbols` cleared) so the user always has at least one watchlist available in the UI.
+   *
+   * **Tip:** The response body returns the affected watchlist — whether it was actually deleted or reset — so you can update your local store without making a follow-up GET request. Compare `name` and `symbols` in the response to decide whether to render the 'reset to default' state.
+   */
+  async delete(
+    request: operations.DeleteConfigWatchlistByIdRequest,
+    options?: RequestOptions,
+  ): Promise<models.Watchlist> {
+    return unwrapAsync(watchlistsDelete(
       this,
       request,
       options,

@@ -33,7 +33,6 @@ import { StockEstimates } from "./stock-estimates.lazy.js";
 import { Stocks } from "./stocks.lazy.js";
 import { TechnicalAnalysis } from "./technical-analysis.lazy.js";
 import { Users } from "./users.lazy.js";
-import { Watchlist } from "./watchlist.lazy.js";
 import { Watchlists } from "./watchlists.lazy.js";
 
 export class FinanceDev extends ClientSDK {
@@ -65,11 +64,6 @@ export class FinanceDev extends ClientSDK {
   private _watchlists?: Watchlists;
   get watchlists(): Watchlists {
     return (this._watchlists ??= new Watchlists(this._options));
-  }
-
-  private _watchlist?: Watchlist;
-  get watchlist(): Watchlist {
-    return (this._watchlist ??= new Watchlist(this._options));
   }
 
   private _corporateActions?: CorporateActions;
