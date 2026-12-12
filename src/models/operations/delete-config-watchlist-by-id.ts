@@ -5,6 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type DeleteConfigWatchlistByIdRequest = {
   /**
@@ -22,15 +23,17 @@ export type DeleteConfigWatchlistByIdRequest$Outbound = {
 export const DeleteConfigWatchlistByIdRequest$outboundSchema: z.ZodMiniType<
   DeleteConfigWatchlistByIdRequest$Outbound,
   DeleteConfigWatchlistByIdRequest
-> = z.pipe(
-  z.object({
-    watchlistId: z.int(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      watchlistId: "watchlist_id",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      watchlistId: z.int(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        watchlistId: "watchlist_id",
+      });
+    }),
+  )
 );
 
 export function deleteConfigWatchlistByIdRequestToJSON(

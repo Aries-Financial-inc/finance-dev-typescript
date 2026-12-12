@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Decimal as Decimal$ } from "../types/decimal.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
@@ -71,35 +71,39 @@ export type PredMdElectionMarketOutcome = {
 };
 
 /** @internal */
-export const House$inboundSchema: z.ZodMiniType<House, unknown> = openEnums
-  .inboundSchema(House);
+export const House$inboundSchema: z.ZodMiniType<House, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(House));
 
 /** @internal */
 export const PredMdElectionMarketOutcomeParty$inboundSchema: z.ZodMiniType<
   PredMdElectionMarketOutcomeParty,
   unknown
-> = openEnums.inboundSchema(PredMdElectionMarketOutcomeParty);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PredMdElectionMarketOutcomeParty)
+);
 
 /** @internal */
-export const Senate$inboundSchema: z.ZodMiniType<Senate, unknown> = openEnums
-  .inboundSchema(Senate);
+export const Senate$inboundSchema: z.ZodMiniType<Senate, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Senate));
 
 /** @internal */
 export const PredMdElectionMarketOutcome$inboundSchema: z.ZodMiniType<
   PredMdElectionMarketOutcome,
   unknown
-> = z.object({
-  house: types.optional(House$inboundSchema),
-  party: types.optional(PredMdElectionMarketOutcomeParty$inboundSchema),
-  senate: types.optional(Senate$inboundSchema),
-  symbol: types.string(),
-  yesPrice: types.nullable(
-    z.pipe(z.string(), z.transform(v => new Decimal$(v))),
-  ),
-  yesPriceChange24h: types.nullable(
-    z.pipe(z.string(), z.transform(v => new Decimal$(v))),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    house: types.optional(House$inboundSchema),
+    party: types.optional(PredMdElectionMarketOutcomeParty$inboundSchema),
+    senate: types.optional(Senate$inboundSchema),
+    symbol: types.string(),
+    yesPrice: types.nullable(
+      z.pipe(z.string(), z.transform(v => new Decimal$(v))),
+    ),
+    yesPriceChange24h: types.nullable(
+      z.pipe(z.string(), z.transform(v => new Decimal$(v))),
+    ),
+  })
+);
 
 export function predMdElectionMarketOutcomeFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -78,20 +78,22 @@ export type SupplyChainResponse = {
 export const SupplyChainResponseData$inboundSchema: z.ZodMiniType<
   SupplyChainResponseData,
   unknown
-> = z.object({
-  country: types.optional(types.string()),
-  customer: types.optional(types.boolean()),
-  industry: types.optional(types.string()),
-  name: types.optional(types.string()),
-  oneMonthCorrelation: types.optional(types.number()),
-  oneYearCorrelation: types.optional(types.number()),
-  sixMonthCorrelation: types.optional(types.number()),
-  supplier: types.optional(types.boolean()),
-  symbol: types.optional(types.string()),
-  threeMonthCorrelation: types.optional(types.number()),
-  twoWeekCorrelation: types.optional(types.number()),
-  twoYearCorrelation: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    country: types.optional(types.string()),
+    customer: types.optional(types.boolean()),
+    industry: types.optional(types.string()),
+    name: types.optional(types.string()),
+    oneMonthCorrelation: types.optional(types.number()),
+    oneYearCorrelation: types.optional(types.number()),
+    sixMonthCorrelation: types.optional(types.number()),
+    supplier: types.optional(types.boolean()),
+    symbol: types.optional(types.string()),
+    threeMonthCorrelation: types.optional(types.number()),
+    twoWeekCorrelation: types.optional(types.number()),
+    twoYearCorrelation: types.optional(types.number()),
+  })
+);
 
 export function supplyChainResponseDataFromJSON(
   jsonString: string,
@@ -107,12 +109,14 @@ export function supplyChainResponseDataFromJSON(
 export const SupplyChainResponse$inboundSchema: z.ZodMiniType<
   SupplyChainResponse,
   unknown
-> = z.object({
-  data: types.optional(
-    z.array(z.lazy(() => SupplyChainResponseData$inboundSchema)),
-  ),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.array(z.lazy(() => SupplyChainResponseData$inboundSchema)),
+    ),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function supplyChainResponseFromJSON(
   jsonString: string,

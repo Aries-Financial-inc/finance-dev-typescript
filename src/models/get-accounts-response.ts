@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { AccountItem, AccountItem$inboundSchema } from "./account-item.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -23,9 +23,11 @@ export type GetAccountsResponse = {
 export const GetAccountsResponse$inboundSchema: z.ZodMiniType<
   GetAccountsResponse,
   unknown
-> = z.object({
-  accounts: z.array(AccountItem$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accounts: z.array(AccountItem$inboundSchema),
+  })
+);
 
 export function getAccountsResponseFromJSON(
   jsonString: string,

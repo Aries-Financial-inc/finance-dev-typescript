@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -90,21 +90,23 @@ export type StockQuotesResponse = {
 export const StockQuotesResponseResult$inboundSchema: z.ZodMiniType<
   StockQuotesResponseResult,
   unknown
-> = z.object({
-  askExchange: types.optional(types.number()),
-  askPrice: types.optional(types.number()),
-  askSize: types.optional(types.number()),
-  bidExchange: types.optional(types.number()),
-  bidPrice: types.optional(types.number()),
-  bidSize: types.optional(types.number()),
-  conditions: types.optional(z.array(types.number())),
-  indicators: types.optional(z.array(types.number())),
-  participantTimestamp: types.optional(types.number()),
-  sequenceNumber: types.optional(types.number()),
-  sipTimestamp: types.optional(types.number()),
-  tape: types.optional(types.number()),
-  trfTimestamp: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    askExchange: types.optional(types.number()),
+    askPrice: types.optional(types.number()),
+    askSize: types.optional(types.number()),
+    bidExchange: types.optional(types.number()),
+    bidPrice: types.optional(types.number()),
+    bidSize: types.optional(types.number()),
+    conditions: types.optional(z.array(types.number())),
+    indicators: types.optional(z.array(types.number())),
+    participantTimestamp: types.optional(types.number()),
+    sequenceNumber: types.optional(types.number()),
+    sipTimestamp: types.optional(types.number()),
+    tape: types.optional(types.number()),
+    trfTimestamp: types.optional(types.number()),
+  })
+);
 
 export function stockQuotesResponseResultFromJSON(
   jsonString: string,
@@ -120,14 +122,16 @@ export function stockQuotesResponseResultFromJSON(
 export const StockQuotesResponse$inboundSchema: z.ZodMiniType<
   StockQuotesResponse,
   unknown
-> = z.object({
-  nextUrl: types.optional(types.string()),
-  requestId: types.optional(types.string()),
-  results: types.optional(
-    z.array(z.lazy(() => StockQuotesResponseResult$inboundSchema)),
-  ),
-  status: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    nextUrl: types.optional(types.string()),
+    requestId: types.optional(types.string()),
+    results: types.optional(
+      z.array(z.lazy(() => StockQuotesResponseResult$inboundSchema)),
+    ),
+    status: types.optional(types.string()),
+  })
+);
 
 export function stockQuotesResponseFromJSON(
   jsonString: string,

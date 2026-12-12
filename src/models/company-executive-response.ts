@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import {
@@ -27,9 +27,11 @@ export type CompanyExecutiveResponse = {
 export const CompanyExecutiveResponse$inboundSchema: z.ZodMiniType<
   CompanyExecutiveResponse,
   unknown
-> = z.object({
-  executives: types.optional(z.array(CompanyExecutive$inboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    executives: types.optional(z.array(CompanyExecutive$inboundSchema)),
+  })
+);
 
 export function companyExecutiveResponseFromJSON(
   jsonString: string,

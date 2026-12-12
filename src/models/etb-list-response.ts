@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -27,10 +27,12 @@ export type EtbListResponse = {
 export const EtbListResponse$inboundSchema: z.ZodMiniType<
   EtbListResponse,
   unknown
-> = z.object({
-  count: types.optional(types.number()),
-  symbols: types.optional(z.array(types.string())),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    count: types.optional(types.number()),
+    symbols: types.optional(z.array(types.string())),
+  })
+);
 
 export function etbListResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -73,13 +73,15 @@ export type BullBearAnalysisResponse = {
 export const BullBearAnalysisResponseSecurity$inboundSchema: z.ZodMiniType<
   BullBearAnalysisResponseSecurity,
   unknown
-> = z.object({
-  cik: types.optional(types.string()),
-  exchange: types.optional(types.string()),
-  isin: types.optional(types.string()),
-  name: types.optional(types.string()),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cik: types.optional(types.string()),
+    exchange: types.optional(types.string()),
+    isin: types.optional(types.string()),
+    name: types.optional(types.string()),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function bullBearAnalysisResponseSecurityFromJSON(
   jsonString: string,
@@ -93,16 +95,18 @@ export function bullBearAnalysisResponseSecurityFromJSON(
 
 /** @internal */
 export const BullBearCase$inboundSchema: z.ZodMiniType<BullBearCase, unknown> =
-  z.object({
-    bearCase: types.optional(types.string()),
-    bullCase: types.optional(types.string()),
-    id: types.optional(types.string()),
-    securities: types.optional(
-      z.array(z.lazy(() => BullBearAnalysisResponseSecurity$inboundSchema)),
-    ),
-    ticker: types.optional(types.string()),
-    updated: types.optional(types.number()),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      bearCase: types.optional(types.string()),
+      bullCase: types.optional(types.string()),
+      id: types.optional(types.string()),
+      securities: types.optional(
+        z.array(z.lazy(() => BullBearAnalysisResponseSecurity$inboundSchema)),
+      ),
+      ticker: types.optional(types.string()),
+      updated: types.optional(types.number()),
+    })
+  );
 
 export function bullBearCaseFromJSON(
   jsonString: string,
@@ -118,11 +122,13 @@ export function bullBearCaseFromJSON(
 export const BullBearAnalysisResponse$inboundSchema: z.ZodMiniType<
   BullBearAnalysisResponse,
   unknown
-> = z.object({
-  bullBearCases: types.optional(
-    z.array(z.lazy(() => BullBearCase$inboundSchema)),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    bullBearCases: types.optional(
+      z.array(z.lazy(() => BullBearCase$inboundSchema)),
+    ),
+  })
+);
 
 export function bullBearAnalysisResponseFromJSON(
   jsonString: string,

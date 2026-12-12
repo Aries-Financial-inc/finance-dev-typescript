@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -70,23 +70,25 @@ export type TickChartBars = {
 export const TickChartBarsS$inboundSchema: z.ZodMiniType<
   TickChartBarsS,
   unknown
-> = openEnums.inboundSchema(TickChartBarsS);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(TickChartBarsS));
 
 /** @internal */
 export const TickChartBars$inboundSchema: z.ZodMiniType<
   TickChartBars,
   unknown
-> = z.object({
-  c: types.optional(z.array(types.number())),
-  errmsg: types.optional(types.string()),
-  h: types.optional(z.array(types.number())),
-  l: types.optional(z.array(types.number())),
-  nextTo: types.optional(types.string()),
-  o: types.optional(z.array(types.number())),
-  s: TickChartBarsS$inboundSchema,
-  t: types.optional(z.array(types.number())),
-  v: types.optional(z.array(types.number())),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    c: types.optional(z.array(types.number())),
+    errmsg: types.optional(types.string()),
+    h: types.optional(z.array(types.number())),
+    l: types.optional(z.array(types.number())),
+    nextTo: types.optional(types.string()),
+    o: types.optional(z.array(types.number())),
+    s: TickChartBarsS$inboundSchema,
+    t: types.optional(z.array(types.number())),
+    v: types.optional(z.array(types.number())),
+  })
+);
 
 export function tickChartBarsFromJSON(
   jsonString: string,

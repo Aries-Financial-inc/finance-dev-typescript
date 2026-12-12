@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -29,9 +30,8 @@ export type GetCompanyMetricsRequest = {
 };
 
 /** @internal */
-export const Metric$outboundSchema: z.ZodMiniEnum<typeof Metric> = z.enum(
-  Metric,
-);
+export const Metric$outboundSchema: z.ZodMiniEnum<typeof Metric> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Metric));
 
 /** @internal */
 export type GetCompanyMetricsRequest$Outbound = {
@@ -43,10 +43,12 @@ export type GetCompanyMetricsRequest$Outbound = {
 export const GetCompanyMetricsRequest$outboundSchema: z.ZodMiniType<
   GetCompanyMetricsRequest$Outbound,
   GetCompanyMetricsRequest
-> = z.object({
-  symbol: z.string(),
-  metric: Metric$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.string(),
+    metric: Metric$outboundSchema,
+  })
+);
 
 export function getCompanyMetricsRequestToJSON(
   getCompanyMetricsRequest: GetCompanyMetricsRequest,

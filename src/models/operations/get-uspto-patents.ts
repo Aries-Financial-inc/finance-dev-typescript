@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetUsptoPatentsRequest = {
   /**
@@ -31,17 +32,19 @@ export type GetUsptoPatentsRequest$Outbound = {
 export const GetUsptoPatentsRequest$outboundSchema: z.ZodMiniType<
   GetUsptoPatentsRequest$Outbound,
   GetUsptoPatentsRequest
-> = z.object({
-  symbol: z.string(),
-  from: z.pipe(
-    z.date(),
-    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-  ),
-  to: z.pipe(
-    z.date(),
-    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.string(),
+    from: z.pipe(
+      z.date(),
+      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+    ),
+    to: z.pipe(
+      z.date(),
+      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+    ),
+  })
+);
 
 export function getUsptoPatentsRequestToJSON(
   getUsptoPatentsRequest: GetUsptoPatentsRequest,

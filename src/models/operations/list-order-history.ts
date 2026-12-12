@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -60,8 +60,8 @@ export type ListOrderHistoryResponse = {
 };
 
 /** @internal */
-export const OrderBy$outboundSchema: z.ZodMiniType<string, OrderBy> = openEnums
-  .outboundSchema(OrderBy);
+export const OrderBy$outboundSchema: z.ZodMiniType<string, OrderBy> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(OrderBy));
 
 /** @internal */
 export type ListOrderHistoryRequest$Outbound = {
@@ -78,22 +78,24 @@ export type ListOrderHistoryRequest$Outbound = {
 export const ListOrderHistoryRequest$outboundSchema: z.ZodMiniType<
   ListOrderHistoryRequest$Outbound,
   ListOrderHistoryRequest
-> = z.pipe(
-  z.object({
-    id: z.string(),
-    from: z.pipe(z.date(), z.transform(v => v.toISOString())),
-    to: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-    orderBy: z._default(OrderBy$outboundSchema, "desc"),
-    excludeToday: z._default(z.boolean(), false),
-    limit: z._default(z.int(), 50),
-    cursor: z._default(z.int(), 0),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      orderBy: "order_by",
-      excludeToday: "exclude_today",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      id: z.string(),
+      from: z.pipe(z.date(), z.transform(v => v.toISOString())),
+      to: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+      orderBy: z._default(OrderBy$outboundSchema, "desc"),
+      excludeToday: z._default(z.boolean(), false),
+      limit: z._default(z.int(), 50),
+      cursor: z._default(z.int(), 0),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        orderBy: "order_by",
+        excludeToday: "exclude_today",
+      });
+    }),
+  )
 );
 
 export function listOrderHistoryRequestToJSON(
@@ -108,15 +110,17 @@ export function listOrderHistoryRequestToJSON(
 export const ListOrderHistoryResponse$inboundSchema: z.ZodMiniType<
   ListOrderHistoryResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.GetOrdersV2Response$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.GetOrdersV2Response$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function listOrderHistoryResponseFromJSON(

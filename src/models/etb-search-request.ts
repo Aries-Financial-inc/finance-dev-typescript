@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 /**
  * Batch borrowability query. Symbols are uppercased and trimmed before the lookup, and duplicates that normalize to the same symbol collapse into a single entry in the response.
@@ -24,9 +25,11 @@ export type EtbSearchRequest$Outbound = {
 export const EtbSearchRequest$outboundSchema: z.ZodMiniType<
   EtbSearchRequest$Outbound,
   EtbSearchRequest
-> = z.object({
-  symbols: z.array(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbols: z.array(z.string()),
+  })
+);
 
 export function etbSearchRequestToJSON(
   etbSearchRequest: EtbSearchRequest,

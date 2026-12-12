@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -41,22 +41,24 @@ export type PredMdEvent = {
 };
 
 /** @internal */
-export const PredMdEvent$inboundSchema: z.ZodMiniType<PredMdEvent, unknown> = z
-  .object({
-    baseEventId: types.string(),
-    calculationMethod: types.optional(types.string()),
-    eventDisplayName: types.optional(types.string()),
-    eventId: types.string(),
-    eventQuestion: types.optional(types.string()),
-    expectedLastTradeTime: z.optional(z.nullable(types.date())),
-    expectedPayoutTime: z.optional(z.nullable(types.date())),
-    expectedResolutionTime: z.optional(z.nullable(types.date())),
-    lastSyncedAt: types.date(),
-    sourceAgency: types.optional(types.string()),
-    sourceAgencyUrl: types.optional(types.string()),
-    timeSpecifier: types.optional(types.string()),
-    underlyingSpec: types.optional(types.string()),
-  });
+export const PredMdEvent$inboundSchema: z.ZodMiniType<PredMdEvent, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      baseEventId: types.string(),
+      calculationMethod: types.optional(types.string()),
+      eventDisplayName: types.optional(types.string()),
+      eventId: types.string(),
+      eventQuestion: types.optional(types.string()),
+      expectedLastTradeTime: z.optional(z.nullable(types.date())),
+      expectedPayoutTime: z.optional(z.nullable(types.date())),
+      expectedResolutionTime: z.optional(z.nullable(types.date())),
+      lastSyncedAt: types.date(),
+      sourceAgency: types.optional(types.string()),
+      sourceAgencyUrl: types.optional(types.string()),
+      timeSpecifier: types.optional(types.string()),
+      underlyingSpec: types.optional(types.string()),
+    })
+  );
 
 export function predMdEventFromJSON(
   jsonString: string,

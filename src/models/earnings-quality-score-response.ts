@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -70,15 +70,17 @@ export type EarningsQualityScoreResponse = {
 export const EarningsQualityScoreResponseData$inboundSchema: z.ZodMiniType<
   EarningsQualityScoreResponseData,
   unknown
-> = z.object({
-  cashGenerationCapitalAllocation: types.optional(types.number()),
-  growth: types.optional(types.number()),
-  letterScore: types.optional(types.string()),
-  leverage: types.optional(types.number()),
-  period: types.optional(types.string()),
-  profitability: types.optional(types.number()),
-  score: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cashGenerationCapitalAllocation: types.optional(types.number()),
+    growth: types.optional(types.number()),
+    letterScore: types.optional(types.string()),
+    leverage: types.optional(types.number()),
+    period: types.optional(types.string()),
+    profitability: types.optional(types.number()),
+    score: types.optional(types.number()),
+  })
+);
 
 export function earningsQualityScoreResponseDataFromJSON(
   jsonString: string,
@@ -94,13 +96,15 @@ export function earningsQualityScoreResponseDataFromJSON(
 export const EarningsQualityScoreResponse$inboundSchema: z.ZodMiniType<
   EarningsQualityScoreResponse,
   unknown
-> = z.object({
-  data: types.optional(
-    z.array(z.lazy(() => EarningsQualityScoreResponseData$inboundSchema)),
-  ),
-  freq: types.optional(ReportingFrequency$inboundSchema),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.array(z.lazy(() => EarningsQualityScoreResponseData$inboundSchema)),
+    ),
+    freq: types.optional(ReportingFrequency$inboundSchema),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function earningsQualityScoreResponseFromJSON(
   jsonString: string,

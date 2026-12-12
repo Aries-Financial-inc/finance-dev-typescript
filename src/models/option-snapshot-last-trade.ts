@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -47,15 +47,17 @@ export type OptionSnapshotLastTrade = {
 export const OptionSnapshotLastTrade$inboundSchema: z.ZodMiniType<
   OptionSnapshotLastTrade,
   unknown
-> = z.object({
-  conditions: types.optional(z.array(types.number())),
-  decimalSize: z.optional(z.nullable(types.string())),
-  exchange: types.optional(types.number()),
-  price: types.optional(types.number()),
-  sipTimestamp: types.optional(types.number()),
-  size: types.optional(types.number()),
-  timeframe: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    conditions: types.optional(z.array(types.number())),
+    decimalSize: z.optional(z.nullable(types.string())),
+    exchange: types.optional(types.number()),
+    price: types.optional(types.number()),
+    sipTimestamp: types.optional(types.number()),
+    size: types.optional(types.number()),
+    timeframe: types.optional(types.string()),
+  })
+);
 
 export function optionSnapshotLastTradeFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetInstitutionalOwnershipRequest = {
   /**
@@ -36,18 +37,20 @@ export type GetInstitutionalOwnershipRequest$Outbound = {
 export const GetInstitutionalOwnershipRequest$outboundSchema: z.ZodMiniType<
   GetInstitutionalOwnershipRequest$Outbound,
   GetInstitutionalOwnershipRequest
-> = z.object({
-  cusip: z.string(),
-  from: z.pipe(
-    z.date(),
-    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-  ),
-  to: z.pipe(
-    z.date(),
-    z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-  ),
-  symbol: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cusip: z.string(),
+    from: z.pipe(
+      z.date(),
+      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+    ),
+    to: z.pipe(
+      z.date(),
+      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+    ),
+    symbol: z.optional(z.string()),
+  })
+);
 
 export function getInstitutionalOwnershipRequestToJSON(
   getInstitutionalOwnershipRequest: GetInstitutionalOwnershipRequest,

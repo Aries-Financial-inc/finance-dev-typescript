@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import {
   AdvancedOrder,
   AdvancedOrder$Outbound,
@@ -50,14 +51,16 @@ export type BracketPayload$Outbound = {
 export const BracketPayload$outboundSchema: z.ZodMiniType<
   BracketPayload$Outbound,
   BracketPayload
-> = z.object({
-  accountId: z.optional(z.string()),
-  tradingAccountId: z.optional(z.string()),
-  clientId: z.optional(z.string()),
-  entry: AdvancedOrder$outboundSchema,
-  profitTarget: AdvancedOrder$outboundSchema,
-  stopLoss: AdvancedOrder$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.optional(z.string()),
+    tradingAccountId: z.optional(z.string()),
+    clientId: z.optional(z.string()),
+    entry: AdvancedOrder$outboundSchema,
+    profitTarget: AdvancedOrder$outboundSchema,
+    stopLoss: AdvancedOrder$outboundSchema,
+  })
+);
 
 export function bracketPayloadToJSON(bracketPayload: BracketPayload): string {
   return JSON.stringify(BracketPayload$outboundSchema.parse(bracketPayload));

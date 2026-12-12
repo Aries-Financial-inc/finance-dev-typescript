@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import {
   AdvancedOrder,
   AdvancedOrder$Outbound,
@@ -45,13 +46,15 @@ export type OTOCOPayload$Outbound = {
 export const OTOCOPayload$outboundSchema: z.ZodMiniType<
   OTOCOPayload$Outbound,
   OTOCOPayload
-> = z.object({
-  accountId: z.optional(z.string()),
-  tradingAccountId: z.optional(z.string()),
-  clientId: z.optional(z.string()),
-  parent: AdvancedOrder$outboundSchema,
-  children: z.array(AdvancedOrder$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.optional(z.string()),
+    tradingAccountId: z.optional(z.string()),
+    clientId: z.optional(z.string()),
+    parent: AdvancedOrder$outboundSchema,
+    children: z.array(AdvancedOrder$outboundSchema),
+  })
+);
 
 export function otocoPayloadToJSON(otocoPayload: OTOCOPayload): string {
   return JSON.stringify(OTOCOPayload$outboundSchema.parse(otocoPayload));

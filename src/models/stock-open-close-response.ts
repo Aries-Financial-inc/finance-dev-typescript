@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -63,19 +63,21 @@ export type StockOpenCloseResponse = {
 export const StockOpenCloseResponse$inboundSchema: z.ZodMiniType<
   StockOpenCloseResponse,
   unknown
-> = z.object({
-  afterHours: types.optional(types.number()),
-  close: types.optional(types.number()),
-  from: types.optional(types.string()),
-  high: types.optional(types.number()),
-  low: types.optional(types.number()),
-  open: types.optional(types.number()),
-  otc: types.optional(types.boolean()),
-  preMarket: types.optional(types.number()),
-  status: types.optional(types.string()),
-  symbol: types.optional(types.string()),
-  volume: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    afterHours: types.optional(types.number()),
+    close: types.optional(types.number()),
+    from: types.optional(types.string()),
+    high: types.optional(types.number()),
+    low: types.optional(types.number()),
+    open: types.optional(types.number()),
+    otc: types.optional(types.boolean()),
+    preMarket: types.optional(types.number()),
+    status: types.optional(types.string()),
+    symbol: types.optional(types.string()),
+    volume: types.optional(types.number()),
+  })
+);
 
 export function stockOpenCloseResponseFromJSON(
   jsonString: string,

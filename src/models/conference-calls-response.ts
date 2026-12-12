@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -86,23 +86,25 @@ export type ConferenceCallsResponse = {
 export const ConferenceCall$inboundSchema: z.ZodMiniType<
   ConferenceCall,
   unknown
-> = z.object({
-  accessCode: types.optional(types.string()),
-  date: types.optional(types.string()),
-  exchange: types.optional(types.string()),
-  id: types.optional(types.string()),
-  importance: types.optional(types.number()),
-  internationalNum: types.optional(types.string()),
-  name: types.optional(types.string()),
-  notes: types.optional(types.string()),
-  phoneNum: types.optional(types.string()),
-  reservationNum: types.optional(types.string()),
-  startTime: types.optional(types.string()),
-  ticker: types.optional(types.string()),
-  time: types.optional(types.string()),
-  updated: types.optional(types.number()),
-  webcastUrl: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accessCode: types.optional(types.string()),
+    date: types.optional(types.string()),
+    exchange: types.optional(types.string()),
+    id: types.optional(types.string()),
+    importance: types.optional(types.number()),
+    internationalNum: types.optional(types.string()),
+    name: types.optional(types.string()),
+    notes: types.optional(types.string()),
+    phoneNum: types.optional(types.string()),
+    reservationNum: types.optional(types.string()),
+    startTime: types.optional(types.string()),
+    ticker: types.optional(types.string()),
+    time: types.optional(types.string()),
+    updated: types.optional(types.number()),
+    webcastUrl: types.optional(types.string()),
+  })
+);
 
 export function conferenceCallFromJSON(
   jsonString: string,
@@ -118,11 +120,13 @@ export function conferenceCallFromJSON(
 export const ConferenceCallsResponse$inboundSchema: z.ZodMiniType<
   ConferenceCallsResponse,
   unknown
-> = z.object({
-  conferenceCalls: types.optional(
-    z.array(z.lazy(() => ConferenceCall$inboundSchema)),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    conferenceCalls: types.optional(
+      z.array(z.lazy(() => ConferenceCall$inboundSchema)),
+    ),
+  })
+);
 
 export function conferenceCallsResponseFromJSON(
   jsonString: string,

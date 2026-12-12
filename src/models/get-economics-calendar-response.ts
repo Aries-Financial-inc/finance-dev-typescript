@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import {
@@ -31,10 +31,12 @@ export type GetEconomicsCalendarResponse = {
 export const GetEconomicsCalendarResponse$inboundSchema: z.ZodMiniType<
   GetEconomicsCalendarResponse,
   unknown
-> = z.object({
-  events: types.optional(z.array(EconomicsCalendarEvent$inboundSchema)),
-  importantDates: types.optional(z.array(types.string())),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    events: types.optional(z.array(EconomicsCalendarEvent$inboundSchema)),
+    importantDates: types.optional(z.array(types.string())),
+  })
+);
 
 export function getEconomicsCalendarResponseFromJSON(
   jsonString: string,

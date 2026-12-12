@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -56,12 +56,14 @@ export type IndicesRealtimeValuesItem = {
 export const IndicesRealtimeValuesItem$inboundSchema: z.ZodMiniType<
   IndicesRealtimeValuesItem,
   unknown
-> = z.object({
-  identifier: types.string(),
-  identifierType: TenderOfferIdentifierType$inboundSchema,
-  index: IndicesRealtimeIndexInfo$inboundSchema,
-  value: IndicesRealtimeIndexValue$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.string(),
+    identifierType: TenderOfferIdentifierType$inboundSchema,
+    index: IndicesRealtimeIndexInfo$inboundSchema,
+    value: IndicesRealtimeIndexValue$inboundSchema,
+  })
+);
 
 export function indicesRealtimeValuesItemFromJSON(
   jsonString: string,

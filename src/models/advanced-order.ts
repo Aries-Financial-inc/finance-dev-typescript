@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -120,37 +121,49 @@ export type AdvancedOrder = {
 export const AdvancedOrderSide$outboundSchema: z.ZodMiniType<
   string,
   AdvancedOrderSide
-> = openEnums.outboundSchema(AdvancedOrderSide);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdvancedOrderSide)
+);
 
 /** @internal */
 export const AdvancedOrderType$outboundSchema: z.ZodMiniType<
   string,
   AdvancedOrderType
-> = openEnums.outboundSchema(AdvancedOrderType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdvancedOrderType)
+);
 
 /** @internal */
 export const AdvancedOrderTimeInForce$outboundSchema: z.ZodMiniType<
   string,
   AdvancedOrderTimeInForce
-> = openEnums.outboundSchema(AdvancedOrderTimeInForce);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdvancedOrderTimeInForce)
+);
 
 /** @internal */
 export const AdvancedOrderSecurityType$outboundSchema: z.ZodMiniType<
   string,
   AdvancedOrderSecurityType
-> = openEnums.outboundSchema(AdvancedOrderSecurityType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdvancedOrderSecurityType)
+);
 
 /** @internal */
 export const AdvancedOrderPutCall$outboundSchema: z.ZodMiniType<
   string,
   AdvancedOrderPutCall
-> = openEnums.outboundSchema(AdvancedOrderPutCall);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdvancedOrderPutCall)
+);
 
 /** @internal */
 export const AdvancedOrderPositionEffect$outboundSchema: z.ZodMiniType<
   string,
   AdvancedOrderPositionEffect
-> = openEnums.outboundSchema(AdvancedOrderPositionEffect);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdvancedOrderPositionEffect)
+);
 
 /** @internal */
 export type AdvancedOrder$Outbound = {
@@ -172,20 +185,22 @@ export type AdvancedOrder$Outbound = {
 export const AdvancedOrder$outboundSchema: z.ZodMiniType<
   AdvancedOrder$Outbound,
   AdvancedOrder
-> = z.object({
-  symbol: z.string(),
-  side: AdvancedOrderSide$outboundSchema,
-  type: AdvancedOrderType$outboundSchema,
-  qty: z.string(),
-  price: z.optional(z.string()),
-  stopPrice: z.optional(z.string()),
-  timeInForce: AdvancedOrderTimeInForce$outboundSchema,
-  securityType: z.optional(AdvancedOrderSecurityType$outboundSchema),
-  putCall: z.optional(AdvancedOrderPutCall$outboundSchema),
-  strikePrice: z.optional(z.string()),
-  maturity: z.optional(z.string()),
-  positionEffect: z.optional(AdvancedOrderPositionEffect$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.string(),
+    side: AdvancedOrderSide$outboundSchema,
+    type: AdvancedOrderType$outboundSchema,
+    qty: z.string(),
+    price: z.optional(z.string()),
+    stopPrice: z.optional(z.string()),
+    timeInForce: AdvancedOrderTimeInForce$outboundSchema,
+    securityType: z.optional(AdvancedOrderSecurityType$outboundSchema),
+    putCall: z.optional(AdvancedOrderPutCall$outboundSchema),
+    strikePrice: z.optional(z.string()),
+    maturity: z.optional(z.string()),
+    positionEffect: z.optional(AdvancedOrderPositionEffect$outboundSchema),
+  })
+);
 
 export function advancedOrderToJSON(advancedOrder: AdvancedOrder): string {
   return JSON.stringify(AdvancedOrder$outboundSchema.parse(advancedOrder));

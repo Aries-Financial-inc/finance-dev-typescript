@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -40,11 +40,13 @@ export type ListActiveOrdersRequest$Outbound = {
 export const ListActiveOrdersRequest$outboundSchema: z.ZodMiniType<
   ListActiveOrdersRequest$Outbound,
   ListActiveOrdersRequest
-> = z.object({
-  id: z.string(),
-  limit: z._default(z.int(), 50),
-  cursor: z._default(z.int(), 0),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    limit: z._default(z.int(), 50),
+    cursor: z._default(z.int(), 0),
+  })
+);
 
 export function listActiveOrdersRequestToJSON(
   listActiveOrdersRequest: ListActiveOrdersRequest,
@@ -58,15 +60,17 @@ export function listActiveOrdersRequestToJSON(
 export const ListActiveOrdersResponse$inboundSchema: z.ZodMiniType<
   ListActiveOrdersResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.GetOrdersV2Response$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.GetOrdersV2Response$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function listActiveOrdersResponseFromJSON(

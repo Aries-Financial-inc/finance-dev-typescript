@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -31,8 +32,8 @@ export type GetOptionsUnusualActivityRequest = {
 };
 
 /** @internal */
-export const Source$outboundSchema: z.ZodMiniType<string, Source> = openEnums
-  .outboundSchema(Source);
+export const Source$outboundSchema: z.ZodMiniType<string, Source> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Source));
 
 /** @internal */
 export type GetOptionsUnusualActivityRequest$Outbound = {
@@ -44,10 +45,12 @@ export type GetOptionsUnusualActivityRequest$Outbound = {
 export const GetOptionsUnusualActivityRequest$outboundSchema: z.ZodMiniType<
   GetOptionsUnusualActivityRequest$Outbound,
   GetOptionsUnusualActivityRequest
-> = z.object({
-  symbol: z.string(),
-  source: z._default(Source$outboundSchema, "delayed"),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.string(),
+    source: z._default(Source$outboundSchema, "delayed"),
+  })
+);
 
 export function getOptionsUnusualActivityRequestToJSON(
   getOptionsUnusualActivityRequest: GetOptionsUnusualActivityRequest,

@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 export type Security = {
   clientID?: string | undefined;
@@ -22,11 +23,13 @@ export type Security$Outbound = {
 export const Security$outboundSchema: z.ZodMiniType<
   Security$Outbound,
   Security
-> = z.object({
-  clientID: z.optional(z.string()),
-  clientSecret: z.optional(z.string()),
-  tokenURL: z._default(z.string(), "https://api.aries.com/v1/oauth2/token"),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clientID: z.optional(z.string()),
+    clientSecret: z.optional(z.string()),
+    tokenURL: z._default(z.string(), "https://api.aries.com/v1/oauth2/token"),
+  })
+);
 
 export function securityToJSON(security: Security): string {
   return JSON.stringify(Security$outboundSchema.parse(security));

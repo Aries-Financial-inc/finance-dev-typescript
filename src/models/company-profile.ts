@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -151,41 +151,43 @@ export type CompanyProfile = {
 export const CompanyProfile$inboundSchema: z.ZodMiniType<
   CompanyProfile,
   unknown
-> = z.object({
-  address: types.optional(types.string()),
-  alias: types.optional(types.string()),
-  city: types.optional(types.string()),
-  country: types.optional(types.string()),
-  currency: types.optional(types.string()),
-  cusip: types.optional(types.string()),
-  description: types.optional(types.string()),
-  employeeTotal: types.optional(types.number()),
-  estimateCurrency: types.optional(types.string()),
-  exchange: types.optional(types.string()),
-  ggroup: types.optional(types.string()),
-  gind: types.optional(types.string()),
-  gsector: types.optional(types.string()),
-  gsubind: types.optional(types.string()),
-  ipo: types.optional(types.string()),
-  irUrl: types.optional(types.string()),
-  isin: types.optional(types.string()),
-  lei: types.optional(types.string()),
-  logo: types.optional(types.string()),
-  marketCapCurrency: types.optional(types.string()),
-  marketCapitalization: types.optional(types.number()),
-  naics: types.optional(types.string()),
-  naicsNationalIndustry: types.optional(types.string()),
-  naicsSector: types.optional(types.string()),
-  naicsSubsector: types.optional(types.string()),
-  name: types.optional(types.string()),
-  phone: types.optional(types.string()),
-  sector: types.optional(types.string()),
-  sedol: types.optional(types.string()),
-  shareOutstanding: types.optional(types.number()),
-  state: types.optional(types.string()),
-  ticker: types.optional(types.string()),
-  weburl: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    address: types.optional(types.string()),
+    alias: types.optional(types.string()),
+    city: types.optional(types.string()),
+    country: types.optional(types.string()),
+    currency: types.optional(types.string()),
+    cusip: types.optional(types.string()),
+    description: types.optional(types.string()),
+    employeeTotal: types.optional(types.number()),
+    estimateCurrency: types.optional(types.string()),
+    exchange: types.optional(types.string()),
+    ggroup: types.optional(types.string()),
+    gind: types.optional(types.string()),
+    gsector: types.optional(types.string()),
+    gsubind: types.optional(types.string()),
+    ipo: types.optional(types.string()),
+    irUrl: types.optional(types.string()),
+    isin: types.optional(types.string()),
+    lei: types.optional(types.string()),
+    logo: types.optional(types.string()),
+    marketCapCurrency: types.optional(types.string()),
+    marketCapitalization: types.optional(types.number()),
+    naics: types.optional(types.string()),
+    naicsNationalIndustry: types.optional(types.string()),
+    naicsSector: types.optional(types.string()),
+    naicsSubsector: types.optional(types.string()),
+    name: types.optional(types.string()),
+    phone: types.optional(types.string()),
+    sector: types.optional(types.string()),
+    sedol: types.optional(types.string()),
+    shareOutstanding: types.optional(types.number()),
+    state: types.optional(types.string()),
+    ticker: types.optional(types.string()),
+    weburl: types.optional(types.string()),
+  })
+);
 
 export function companyProfileFromJSON(
   jsonString: string,

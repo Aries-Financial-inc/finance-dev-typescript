@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -31,9 +31,11 @@ export type GetEventContractsRequest$Outbound = {
 export const GetEventContractsRequest$outboundSchema: z.ZodMiniType<
   GetEventContractsRequest$Outbound,
   GetEventContractsRequest
-> = z.object({
-  eventId: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    eventId: z.string(),
+  })
+);
 
 export function getEventContractsRequestToJSON(
   getEventContractsRequest: GetEventContractsRequest,
@@ -47,10 +49,12 @@ export function getEventContractsRequestToJSON(
 export const GetEventContractsResponse$inboundSchema: z.ZodMiniType<
   GetEventContractsResponse,
   unknown
-> = z.object({
-  data: types.optional(models.PredMdEventWithContracts$inboundSchema),
-  success: types.boolean(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(models.PredMdEventWithContracts$inboundSchema),
+    success: types.boolean(),
+  })
+);
 
 export function getEventContractsResponseFromJSON(
   jsonString: string,

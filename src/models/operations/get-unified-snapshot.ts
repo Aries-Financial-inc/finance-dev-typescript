@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -101,13 +101,17 @@ export type GetUnifiedSnapshotResponse = {
 export const GetUnifiedSnapshotType$outboundSchema: z.ZodMiniType<
   string,
   GetUnifiedSnapshotType
-> = openEnums.outboundSchema(GetUnifiedSnapshotType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(GetUnifiedSnapshotType)
+);
 
 /** @internal */
 export const GetUnifiedSnapshotOrder$outboundSchema: z.ZodMiniType<
   string,
   GetUnifiedSnapshotOrder
-> = openEnums.outboundSchema(GetUnifiedSnapshotOrder);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(GetUnifiedSnapshotOrder)
+);
 
 /** @internal */
 export type GetUnifiedSnapshotRequest$Outbound = {
@@ -128,19 +132,21 @@ export type GetUnifiedSnapshotRequest$Outbound = {
 export const GetUnifiedSnapshotRequest$outboundSchema: z.ZodMiniType<
   GetUnifiedSnapshotRequest$Outbound,
   GetUnifiedSnapshotRequest
-> = z.object({
-  type: z.optional(GetUnifiedSnapshotType$outboundSchema),
-  ticker: z.optional(z.string()),
-  tickersAnyOf: z.optional(z.string()),
-  tickerFrom: z.optional(z.string()),
-  tickerAfter: z.optional(z.string()),
-  tickerTo: z.optional(z.string()),
-  tickerBefore: z.optional(z.string()),
-  order: z._default(GetUnifiedSnapshotOrder$outboundSchema, "asc"),
-  limit: z.optional(z.int()),
-  sort: z.optional(z.string()),
-  next: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.optional(GetUnifiedSnapshotType$outboundSchema),
+    ticker: z.optional(z.string()),
+    tickersAnyOf: z.optional(z.string()),
+    tickerFrom: z.optional(z.string()),
+    tickerAfter: z.optional(z.string()),
+    tickerTo: z.optional(z.string()),
+    tickerBefore: z.optional(z.string()),
+    order: z._default(GetUnifiedSnapshotOrder$outboundSchema, "asc"),
+    limit: z.optional(z.int()),
+    sort: z.optional(z.string()),
+    next: z.optional(z.string()),
+  })
+);
 
 export function getUnifiedSnapshotRequestToJSON(
   getUnifiedSnapshotRequest: GetUnifiedSnapshotRequest,
@@ -154,15 +160,17 @@ export function getUnifiedSnapshotRequestToJSON(
 export const GetUnifiedSnapshotResponse$inboundSchema: z.ZodMiniType<
   GetUnifiedSnapshotResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.UnifiedSnapshotResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.UnifiedSnapshotResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getUnifiedSnapshotResponseFromJSON(

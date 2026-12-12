@@ -5,6 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type UpdateConfigWatchlistByIdRequest = {
@@ -28,16 +29,18 @@ export type UpdateConfigWatchlistByIdRequest$Outbound = {
 export const UpdateConfigWatchlistByIdRequest$outboundSchema: z.ZodMiniType<
   UpdateConfigWatchlistByIdRequest$Outbound,
   UpdateConfigWatchlistByIdRequest
-> = z.pipe(
-  z.object({
-    watchlistId: z.int(),
-    body: models.UpdateWatchlistRequestUnion$outboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      watchlistId: "watchlist_id",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      watchlistId: z.int(),
+      body: models.UpdateWatchlistRequestUnion$outboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        watchlistId: "watchlist_id",
+      });
+    }),
+  )
 );
 
 export function updateConfigWatchlistByIdRequestToJSON(

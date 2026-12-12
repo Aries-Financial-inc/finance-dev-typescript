@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -49,4 +50,6 @@ export type IndicesIdentifierType = OpenEnum<typeof IndicesIdentifierType>;
 export const IndicesIdentifierType$outboundSchema: z.ZodMiniType<
   string,
   IndicesIdentifierType
-> = openEnums.outboundSchema(IndicesIdentifierType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(IndicesIdentifierType)
+);

@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -70,42 +70,34 @@ export type GetInflationRequest$Outbound = {
 export const GetInflationRequest$outboundSchema: z.ZodMiniType<
   GetInflationRequest$Outbound,
   GetInflationRequest
-> = z.object({
-  date: z.optional(
-    z.pipe(
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    date: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  dates: z.optional(z.string()),
-  dateFrom: z.optional(
-    z.pipe(
+    )),
+    dates: z.optional(z.string()),
+    dateFrom: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  dateTo: z.optional(
-    z.pipe(
+    )),
+    dateTo: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  dateAfter: z.optional(
-    z.pipe(
+    )),
+    dateAfter: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  dateBefore: z.optional(
-    z.pipe(
+    )),
+    dateBefore: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  limit: z.optional(z.int()),
-  sort: z.optional(z.string()),
-  next: z.optional(z.string()),
-});
+    )),
+    limit: z.optional(z.int()),
+    sort: z.optional(z.string()),
+    next: z.optional(z.string()),
+  })
+);
 
 export function getInflationRequestToJSON(
   getInflationRequest: GetInflationRequest,
@@ -119,15 +111,17 @@ export function getInflationRequestToJSON(
 export const GetInflationResponse$inboundSchema: z.ZodMiniType<
   GetInflationResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.InflationResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.InflationResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getInflationResponseFromJSON(

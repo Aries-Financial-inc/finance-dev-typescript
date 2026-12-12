@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type SearchIndicesRequest = {
   /**
@@ -21,9 +22,11 @@ export type SearchIndicesRequest$Outbound = {
 export const SearchIndicesRequest$outboundSchema: z.ZodMiniType<
   SearchIndicesRequest$Outbound,
   SearchIndicesRequest
-> = z.object({
-  indexName: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    indexName: z.string(),
+  })
+);
 
 export function searchIndicesRequestToJSON(
   searchIndicesRequest: SearchIndicesRequest,

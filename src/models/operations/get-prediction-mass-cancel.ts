@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -39,10 +39,12 @@ export type GetPredictionMassCancelRequest$Outbound = {
 export const GetPredictionMassCancelRequest$outboundSchema: z.ZodMiniType<
   GetPredictionMassCancelRequest$Outbound,
   GetPredictionMassCancelRequest
-> = z.object({
-  massCancelId: z.string(),
-  accountId: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    massCancelId: z.string(),
+    accountId: z.string(),
+  })
+);
 
 export function getPredictionMassCancelRequestToJSON(
   getPredictionMassCancelRequest: GetPredictionMassCancelRequest,
@@ -58,10 +60,12 @@ export function getPredictionMassCancelRequestToJSON(
 export const GetPredictionMassCancelResponse$inboundSchema: z.ZodMiniType<
   GetPredictionMassCancelResponse,
   unknown
-> = z.object({
-  data: types.optional(models.PredOrdersMassCancel$inboundSchema),
-  success: types.boolean(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(models.PredOrdersMassCancel$inboundSchema),
+    success: types.boolean(),
+  })
+);
 
 export function getPredictionMassCancelResponseFromJSON(
   jsonString: string,

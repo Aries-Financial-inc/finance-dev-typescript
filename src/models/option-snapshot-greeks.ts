@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -35,12 +35,14 @@ export type OptionSnapshotGreeks = {
 export const OptionSnapshotGreeks$inboundSchema: z.ZodMiniType<
   OptionSnapshotGreeks,
   unknown
-> = z.object({
-  delta: z.optional(z.nullable(types.number())),
-  gamma: z.optional(z.nullable(types.number())),
-  theta: z.optional(z.nullable(types.number())),
-  vega: z.optional(z.nullable(types.number())),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    delta: z.optional(z.nullable(types.number())),
+    gamma: z.optional(z.nullable(types.number())),
+    theta: z.optional(z.nullable(types.number())),
+    vega: z.optional(z.nullable(types.number())),
+  })
+);
 
 export function optionSnapshotGreeksFromJSON(
   jsonString: string,

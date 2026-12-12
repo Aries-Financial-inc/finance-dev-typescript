@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
@@ -39,10 +39,12 @@ export type CancelPredictionOrderRequest$Outbound = {
 export const CancelPredictionOrderRequest$outboundSchema: z.ZodMiniType<
   CancelPredictionOrderRequest$Outbound,
   CancelPredictionOrderRequest
-> = z.object({
-  orderId: z.string(),
-  body: models.PredOrdersCancelOrderRequest$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    orderId: z.string(),
+    body: models.PredOrdersCancelOrderRequest$outboundSchema,
+  })
+);
 
 export function cancelPredictionOrderRequestToJSON(
   cancelPredictionOrderRequest: CancelPredictionOrderRequest,
@@ -58,10 +60,12 @@ export function cancelPredictionOrderRequestToJSON(
 export const CancelPredictionOrderResponse$inboundSchema: z.ZodMiniType<
   CancelPredictionOrderResponse,
   unknown
-> = z.object({
-  data: types.optional(models.PredOrdersOrder$inboundSchema),
-  success: types.boolean(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(models.PredOrdersOrder$inboundSchema),
+    success: types.boolean(),
+  })
+);
 
 export function cancelPredictionOrderResponseFromJSON(
   jsonString: string,

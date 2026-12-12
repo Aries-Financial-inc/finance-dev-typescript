@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -75,7 +75,7 @@ export type GetStockAggregatesResponse = {
 
 /** @internal */
 export const Timespan$outboundSchema: z.ZodMiniType<string, Timespan> =
-  openEnums.outboundSchema(Timespan);
+  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Timespan));
 
 /** @internal */
 export type GetStockAggregatesRequest$Outbound = {
@@ -94,17 +94,19 @@ export type GetStockAggregatesRequest$Outbound = {
 export const GetStockAggregatesRequest$outboundSchema: z.ZodMiniType<
   GetStockAggregatesRequest$Outbound,
   GetStockAggregatesRequest
-> = z.object({
-  ticker: z.string(),
-  multiplier: z.int(),
-  timespan: Timespan$outboundSchema,
-  from: z.string(),
-  to: z.string(),
-  adjusted: z.optional(z.boolean()),
-  sort: z.optional(models.SortOrderEnum$outboundSchema),
-  limit: z.optional(z.int()),
-  next: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ticker: z.string(),
+    multiplier: z.int(),
+    timespan: Timespan$outboundSchema,
+    from: z.string(),
+    to: z.string(),
+    adjusted: z.optional(z.boolean()),
+    sort: z.optional(models.SortOrderEnum$outboundSchema),
+    limit: z.optional(z.int()),
+    next: z.optional(z.string()),
+  })
+);
 
 export function getStockAggregatesRequestToJSON(
   getStockAggregatesRequest: GetStockAggregatesRequest,
@@ -118,15 +120,17 @@ export function getStockAggregatesRequestToJSON(
 export const GetStockAggregatesResponse$inboundSchema: z.ZodMiniType<
   GetStockAggregatesResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.StockAggregatesResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.StockAggregatesResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getStockAggregatesResponseFromJSON(

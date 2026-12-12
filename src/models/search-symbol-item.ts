@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -43,13 +43,15 @@ export type SearchSymbolItem = {
 export const SearchSymbolItem$inboundSchema: z.ZodMiniType<
   SearchSymbolItem,
   unknown
-> = z.object({
-  description: types.optional(types.string()),
-  exchange: types.optional(types.string()),
-  symbol: types.optional(types.string()),
-  ticker: types.optional(types.string()),
-  type: types.optional(InstrumentType$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: types.optional(types.string()),
+    exchange: types.optional(types.string()),
+    symbol: types.optional(types.string()),
+    ticker: types.optional(types.string()),
+    type: types.optional(InstrumentType$inboundSchema),
+  })
+);
 
 export function searchSymbolItemFromJSON(
   jsonString: string,

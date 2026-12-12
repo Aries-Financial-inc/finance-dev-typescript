@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -61,23 +61,26 @@ export type NewsListResponse = {
 };
 
 /** @internal */
-export const News$inboundSchema: z.ZodMiniType<News, unknown> = z.pipe(
-  z.object({
-    action: types.optional(types.string()),
-    authors: types.optional(z.array(types.string())),
-    body: types.optional(types.string()),
-    id: types.optional(types.number()),
-    news_type: types.optional(NewsTypeEnum$inboundSchema),
-    symbols: types.optional(z.array(types.string())),
-    timestamp: types.optional(types.date()),
-    title: types.optional(types.string()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "news_type": "newsType",
-    });
-  }),
-);
+export const News$inboundSchema: z.ZodMiniType<News, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.pipe(
+      z.object({
+        action: types.optional(types.string()),
+        authors: types.optional(z.array(types.string())),
+        body: types.optional(types.string()),
+        id: types.optional(types.number()),
+        news_type: types.optional(NewsTypeEnum$inboundSchema),
+        symbols: types.optional(z.array(types.string())),
+        timestamp: types.optional(types.date()),
+        title: types.optional(types.string()),
+      }),
+      z.transform((v) => {
+        return remap$(v, {
+          "news_type": "newsType",
+        });
+      }),
+    )
+  );
 
 export function newsFromJSON(
   jsonString: string,
@@ -93,9 +96,11 @@ export function newsFromJSON(
 export const NewsListResponse$inboundSchema: z.ZodMiniType<
   NewsListResponse,
   unknown
-> = z.object({
-  news: types.optional(z.array(z.lazy(() => News$inboundSchema))),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    news: types.optional(z.array(z.lazy(() => News$inboundSchema))),
+  })
+);
 
 export function newsListResponseFromJSON(
   jsonString: string,

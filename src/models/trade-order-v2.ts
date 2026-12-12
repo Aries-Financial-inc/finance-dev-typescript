@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -409,69 +409,77 @@ export type TradeOrderV2 = {
 export const AdvancedOrderRole$inboundSchema: z.ZodMiniType<
   AdvancedOrderRole,
   unknown
-> = openEnums.inboundSchema(AdvancedOrderRole);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AdvancedOrderRole)
+);
 
 /** @internal */
 export const TradeOrderV2AdvancedOrderType$inboundSchema: z.ZodMiniType<
   TradeOrderV2AdvancedOrderType,
   unknown
-> = openEnums.inboundSchema(TradeOrderV2AdvancedOrderType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TradeOrderV2AdvancedOrderType)
+);
 
 /** @internal */
 export const Category$inboundSchema: z.ZodMiniType<Category, unknown> =
-  openEnums.inboundSchema(Category);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Category));
 
 /** @internal */
 export const ExDestination$inboundSchema: z.ZodMiniType<
   ExDestination,
   unknown
-> = openEnums.inboundSchema(ExDestination);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ExDestination));
 
 /** @internal */
 export const OrdStatus$inboundSchema: z.ZodMiniType<OrdStatus, unknown> =
-  openEnums.inboundSchema(OrdStatus);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(OrdStatus));
 
 /** @internal */
 export const TradeOrderV2SecurityType$inboundSchema: z.ZodMiniType<
   TradeOrderV2SecurityType,
   unknown
-> = openEnums.inboundSchema(TradeOrderV2SecurityType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TradeOrderV2SecurityType)
+);
 
 /** @internal */
 export const TradeOrderV2$inboundSchema: z.ZodMiniType<TradeOrderV2, unknown> =
-  z.object({
-    accountId: types.optional(types.string()),
-    advancedOrderRole: types.optional(AdvancedOrderRole$inboundSchema),
-    advancedOrderType: types.optional(
-      TradeOrderV2AdvancedOrderType$inboundSchema,
-    ),
-    avgPrice: types.optional(types.string()),
-    category: types.optional(Category$inboundSchema),
-    clOrdId: types.optional(types.string()),
-    clientId: types.optional(types.string()),
-    createdAt: types.optional(types.date()),
-    cumQty: types.optional(types.string()),
-    currency: types.optional(types.string()),
-    exDestination: types.optional(ExDestination$inboundSchema),
-    leavesQty: types.optional(types.string()),
-    legs: types.optional(z.array(TradeOrderLegV2$inboundSchema)),
-    listId: types.optional(types.string()),
-    ordId: types.optional(types.string()),
-    ordRejReason: types.optional(types.string()),
-    ordStatus: types.optional(OrdStatus$inboundSchema),
-    origClOrdId: types.optional(types.string()),
-    parentClOrdId: types.optional(types.string()),
-    price: types.optional(types.string()),
-    qty: types.optional(types.string()),
-    securityType: types.optional(TradeOrderV2SecurityType$inboundSchema),
-    side: types.optional(OrderSideEnum$inboundSchema),
-    stopPrice: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-    text: types.optional(types.string()),
-    timeInForce: types.optional(TimeInForceEnum$inboundSchema),
-    type: types.optional(OrderTypeEnum$inboundSchema),
-    updatedAt: types.optional(types.date()),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      accountId: types.optional(types.string()),
+      advancedOrderRole: types.optional(AdvancedOrderRole$inboundSchema),
+      advancedOrderType: types.optional(
+        TradeOrderV2AdvancedOrderType$inboundSchema,
+      ),
+      avgPrice: types.optional(types.string()),
+      category: types.optional(Category$inboundSchema),
+      clOrdId: types.optional(types.string()),
+      clientId: types.optional(types.string()),
+      createdAt: types.optional(types.date()),
+      cumQty: types.optional(types.string()),
+      currency: types.optional(types.string()),
+      exDestination: types.optional(ExDestination$inboundSchema),
+      leavesQty: types.optional(types.string()),
+      legs: types.optional(z.array(TradeOrderLegV2$inboundSchema)),
+      listId: types.optional(types.string()),
+      ordId: types.optional(types.string()),
+      ordRejReason: types.optional(types.string()),
+      ordStatus: types.optional(OrdStatus$inboundSchema),
+      origClOrdId: types.optional(types.string()),
+      parentClOrdId: types.optional(types.string()),
+      price: types.optional(types.string()),
+      qty: types.optional(types.string()),
+      securityType: types.optional(TradeOrderV2SecurityType$inboundSchema),
+      side: types.optional(OrderSideEnum$inboundSchema),
+      stopPrice: types.optional(types.string()),
+      symbol: types.optional(types.string()),
+      text: types.optional(types.string()),
+      timeInForce: types.optional(TimeInForceEnum$inboundSchema),
+      type: types.optional(OrderTypeEnum$inboundSchema),
+      updatedAt: types.optional(types.date()),
+    })
+  );
 
 export function tradeOrderV2FromJSON(
   jsonString: string,

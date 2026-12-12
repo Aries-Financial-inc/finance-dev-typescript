@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import {
@@ -53,17 +53,19 @@ export type PlaceAdvancedOrdResponse = {
 export const PlaceAdvancedOrdResponse$inboundSchema: z.ZodMiniType<
   PlaceAdvancedOrdResponse,
   unknown
-> = z.object({
-  success: types.boolean(),
-  listId: types.string(),
-  text: types.optional(types.string()),
-  orders: types.optional(z.array(AdvancedOrdResult$inboundSchema)),
-  parent: types.optional(AdvancedOrdResult$inboundSchema),
-  children: types.optional(z.array(AdvancedOrdResult$inboundSchema)),
-  entry: types.optional(AdvancedOrdResult$inboundSchema),
-  profitTarget: types.optional(AdvancedOrdResult$inboundSchema),
-  stopLoss: types.optional(AdvancedOrdResult$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    success: types.boolean(),
+    listId: types.string(),
+    text: types.optional(types.string()),
+    orders: types.optional(z.array(AdvancedOrdResult$inboundSchema)),
+    parent: types.optional(AdvancedOrdResult$inboundSchema),
+    children: types.optional(z.array(AdvancedOrdResult$inboundSchema)),
+    entry: types.optional(AdvancedOrdResult$inboundSchema),
+    profitTarget: types.optional(AdvancedOrdResult$inboundSchema),
+    stopLoss: types.optional(AdvancedOrdResult$inboundSchema),
+  })
+);
 
 export function placeAdvancedOrdResponseFromJSON(
   jsonString: string,

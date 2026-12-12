@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -183,49 +183,51 @@ export type AccountBalanceV2 = {
 export const AccountBalanceV2$inboundSchema: z.ZodMiniType<
   AccountBalanceV2,
   unknown
-> = z.object({
-  accountId: types.optional(types.string()),
-  amountAvailableToWithdraw: types.optional(types.string()),
-  balance: types.optional(types.string()),
-  cashBalance: types.optional(types.string()),
-  costOfPositions: types.optional(types.string()),
-  credit: types.optional(types.string()),
-  creditRemaining: types.optional(types.string()),
-  dayOpenPnl: types.optional(types.string()),
-  dayRealizedPnl: types.optional(types.string()),
-  dayTotalPnl: types.optional(types.string()),
-  dayTradeBuyingPower: types.optional(types.string()),
-  dayTradeOvernightRegTBuyingPower: types.optional(types.string()),
-  fundsAvailableForWithdrawal: types.optional(types.string()),
-  grossMargin: types.optional(types.string()),
-  heldBackFunds: types.optional(types.string()),
-  intradayMarginBalance: types.optional(types.string()),
-  maintReq: types.optional(types.string()),
-  netBuyingPower: types.optional(types.string()),
-  openPnl: types.optional(types.string()),
-  optionBuyingPower: types.optional(types.string()),
-  pdt: types.optional(types.string()),
-  pdtCreditRemaining: types.optional(types.string()),
-  pendingOrdersCount: types.optional(types.number()),
-  pendingOrdersMarginRequirements: types.optional(types.string()),
-  realizedPl: types.optional(types.string()),
-  settledFunds: types.optional(types.string()),
-  sma: types.optional(types.string()),
-  smaCreditRemaining: types.optional(types.string()),
-  sodFundsAvailableDate: types.optional(types.date()),
-  sodGrossFundsAvailable: types.optional(types.string()),
-  sodMarginTradeBalance: types.optional(types.string()),
-  sodNetFundsAvailable: types.optional(types.string()),
-  sodPositionsMarketValue: types.optional(types.string()),
-  sodTtlEquity: types.optional(types.string()),
-  sodTtlEquityUpdatedAt: types.optional(types.date()),
-  startOfDayCash: types.optional(types.string()),
-  stockBuyingPower: types.optional(types.string()),
-  unrealizedPl: types.optional(types.string()),
-  unsettledFunds: types.optional(types.string()),
-  valueBought: types.optional(types.string()),
-  valueSold: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: types.optional(types.string()),
+    amountAvailableToWithdraw: types.optional(types.string()),
+    balance: types.optional(types.string()),
+    cashBalance: types.optional(types.string()),
+    costOfPositions: types.optional(types.string()),
+    credit: types.optional(types.string()),
+    creditRemaining: types.optional(types.string()),
+    dayOpenPnl: types.optional(types.string()),
+    dayRealizedPnl: types.optional(types.string()),
+    dayTotalPnl: types.optional(types.string()),
+    dayTradeBuyingPower: types.optional(types.string()),
+    dayTradeOvernightRegTBuyingPower: types.optional(types.string()),
+    fundsAvailableForWithdrawal: types.optional(types.string()),
+    grossMargin: types.optional(types.string()),
+    heldBackFunds: types.optional(types.string()),
+    intradayMarginBalance: types.optional(types.string()),
+    maintReq: types.optional(types.string()),
+    netBuyingPower: types.optional(types.string()),
+    openPnl: types.optional(types.string()),
+    optionBuyingPower: types.optional(types.string()),
+    pdt: types.optional(types.string()),
+    pdtCreditRemaining: types.optional(types.string()),
+    pendingOrdersCount: types.optional(types.number()),
+    pendingOrdersMarginRequirements: types.optional(types.string()),
+    realizedPl: types.optional(types.string()),
+    settledFunds: types.optional(types.string()),
+    sma: types.optional(types.string()),
+    smaCreditRemaining: types.optional(types.string()),
+    sodFundsAvailableDate: types.optional(types.date()),
+    sodGrossFundsAvailable: types.optional(types.string()),
+    sodMarginTradeBalance: types.optional(types.string()),
+    sodNetFundsAvailable: types.optional(types.string()),
+    sodPositionsMarketValue: types.optional(types.string()),
+    sodTtlEquity: types.optional(types.string()),
+    sodTtlEquityUpdatedAt: types.optional(types.date()),
+    startOfDayCash: types.optional(types.string()),
+    stockBuyingPower: types.optional(types.string()),
+    unrealizedPl: types.optional(types.string()),
+    unsettledFunds: types.optional(types.string()),
+    valueBought: types.optional(types.string()),
+    valueSold: types.optional(types.string()),
+  })
+);
 
 export function accountBalanceV2FromJSON(
   jsonString: string,
