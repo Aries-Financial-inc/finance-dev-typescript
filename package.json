@@ -1,9 +1,30 @@
 {
   "name": "@ariesdotcom/finance-dev",
   "version": "0.3.0",
-  "author": "Aries Financial",
-  "description": "Official TypeScript SDK for the finance.dev API by Aries Financial.",
+  "author": "Aries Financial Inc.",
+  "bugs": {
+    "url": "https://github.com/Aries-Financial-inc/finance-dev-typescript/issues"
+  },
+  "description": "Official TypeScript SDK for the Aries API (Finance.dev): trade stocks, ETFs, options and prediction markets, with real-time market data and WebSockets.",
   "homepage": "https://finance.dev",
+  "keywords": [
+    "finance.dev",
+    "aries",
+    "aries api",
+    "stock market api",
+    "stock api",
+    "trading api",
+    "brokerage api",
+    "options api",
+    "prediction market api",
+    "market data",
+    "real-time stock data",
+    "paper trading",
+    "websocket",
+    "sdk",
+    "typescript"
+  ],
+  "license": "MIT",
   "type": "module",
   "main": "./esm/index.js",
   "exports": {
