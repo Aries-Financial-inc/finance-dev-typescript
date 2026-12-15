@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f6e5853b-1a2e-4da1-b922-47fbfdf05302
 management:
-  docChecksum: 212de733375a62b225ae5eade3e6e93d
+  docChecksum: ce2903f07d42a492353c8306ea69b8a1
   docVersion: 1.0.0
   speakeasyVersion: 1.814.3
   generationVersion: 2.973.1
   releaseVersion: 0.3.0
-  configChecksum: 274d49aee72ebeb03535eeb72ddc6b3d
+  configChecksum: e42c8047ddcca6216bc0828957d4d983
   repoURL: https://github.com/Aries-Financial-inc/finance-dev-typescript
   installationURL: https://github.com/Aries-Financial-inc/finance-dev-typescript
   published: true
 persistentEdits:
-  generation_id: 1bb60ff8-32d3-45c7-a3f0-61a4e5cf17da
-  pristine_commit_hash: ab5b806d920aa3f161c38d3b1df5a5d4ec6bc374
-  pristine_tree_hash: a6b7c07d5ab6041cc2808a4c37fac7e80e771dd8
+  generation_id: 2d2e2d7a-6d4f-4d2b-8266-fd4a8a247e51
+  pristine_commit_hash: e984945d9cb427d60157cb6bb3d42b2627c5377f
+  pristine_tree_hash: e21d6f192b023f33724b07ba2bb07587c4df62b9
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -2872,8 +2872,8 @@ trackedFiles:
     pristine_git_object: 1a2f493a146cb30d1d7127b5d94842e0a977a8a2
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:e71fc6b071c3ec4c66236b86cfc1e742a5a0b587
-    pristine_git_object: f6a3b567006ea8b130576e48c52ae954a4afb1d5
+    last_write_checksum: sha1:3c3a85f15b38869b81c239f2c7b71cd30396133d
+    pristine_git_object: 9d75d25e3ae80431f1a59680e636358eb675da18
   src/__tests__/accounts.test.ts:
     id: 2566ee40ab54
     last_write_checksum: sha1:2d1ce0288edd90580440a593607ee0e1cf88ee17
@@ -3644,8 +3644,8 @@ trackedFiles:
     pristine_git_object: dc72b1d4154dcb3d901c004eb40e6d3c698cfd6c
   src/__tests__/mockserver/internal/handler/pathputv1configwatchlist.go:
     id: 0a253158380d
-    last_write_checksum: sha1:1954558c53ae6cea7e431f9ee754577950a11de3
-    pristine_git_object: 17cfd1b0e5fbbe48207e3bb81c2f200509a5cc66
+    last_write_checksum: sha1:3e93ed01e581039f04cf93780ae2b912dbc3f58e
+    pristine_git_object: c6677b96e42a4986e1765965d71c3f9d75dcce0d
   src/__tests__/mockserver/internal/handler/values/files.go:
     id: ae4785e24186
     last_write_checksum: sha1:cf31f35d24d02b9f62980c031dbf3c8e289b2ca1

@@ -20,7 +20,7 @@ targets:
         sourceRevisionDigest: sha256:8baad635f03b5d64e51ed79955bbac6a24aba242237b84f367ebd94009008dcc
         sourceBlobDigest: sha256:87e8b537ac83d2c6314a3fe90714abfd1a5cbb794c9f20c684e5bcb36bc48362
         codeSamplesNamespace: aries-prod-spec-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:cc51d93f1f633c66b35990aad65b6179b5565c25ebbbd92a7162902c84288ef0
+        codeSamplesRevisionDigest: sha256:911c7763be7ea7fec932621b95d8ec4451207b8dc74907a407c4063543da5938
     petstore:
         source: petstore-oas
         sourceNamespace: petstore-oas
@@ -34,7 +34,7 @@ workflow:
     sources:
         aries-prod-spec:
             inputs:
-                - location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec@sha256:8baad635f03b5d64e51ed79955bbac6a24aba242237b84f367ebd94009008dcc
+                - location: registry.speakeasyapi.dev/aries/aries/aries-prod-spec:latest
             transformations:
                 - filterOperations:
                     operations: createOAuth2Token

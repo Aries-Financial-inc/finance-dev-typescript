@@ -48,8 +48,27 @@ typescript:
       ws: ^8.18.0
     peerDependencies: {}
   additionalPackageJSON:
-    description: Official TypeScript SDK for the finance.dev API by Aries Financial.
+    bugs:
+      url: https://github.com/Aries-Financial-inc/finance-dev-typescript/issues
+    description: 'Official TypeScript SDK for the Aries API (Finance.dev): trade stocks, ETFs, options and prediction markets, with real-time market data and WebSockets.'
     homepage: https://finance.dev
+    keywords:
+      - finance.dev
+      - aries
+      - aries api
+      - stock market api
+      - stock api
+      - trading api
+      - brokerage api
+      - options api
+      - prediction market api
+      - market data
+      - real-time stock data
+      - paper trading
+      - websocket
+      - sdk
+      - typescript
+    license: Apache-2.0
   additionalScripts:
     test: npm run build && npm run test:types && npm run test:websocket && npm run test:generated
     test:contract: speakeasy test
@@ -58,11 +77,11 @@ typescript:
     test:websocket: node --test tests/websocket/*.test.mjs
   alwaysIncludeInboundAndOutbound: false
   apiPromiseHelpers: false
-  author: Aries Financial
+  author: aries.com
   baseErrorName: FinanceDevAPIError
   clientServerStatusCodesAsErrors: true
   constFieldsAlwaysOptional: false
-  defaultErrorName: PetstoreDefaultError
+  defaultErrorName: FinanceDevDefaultError
   enableCustomCodeRegions: false
   enableMCPServer: false
   enableReactQuery: false
