@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { smartUnion } from "../types/smart-union.js";
 import { OrdLeg, OrdLeg$Outbound, OrdLeg$outboundSchema } from "./ord-leg.js";
 import {
@@ -24,10 +25,6 @@ export type PlaceOrdRequest2 = {
    * Account identifier; provide accountId or tradingAccountId. Both may be supplied.
    */
   accountId?: string | undefined;
-  /**
-   * Optional identifier from your app. Send this when you want to tag orders by app, user, strategy, or integration for your own reconciliation.
-   */
-  clientId?: string | undefined;
   /**
    * Three-letter currency code for the order. Use USD for U.S. dollar orders unless your integration supports another currency.
    */
@@ -96,10 +93,6 @@ export type PlaceOrdRequest1 = {
    * Account identifier; provide accountId or tradingAccountId. Both may be supplied.
    */
   accountId: string;
-  /**
-   * Optional identifier from your app. Send this when you want to tag orders by app, user, strategy, or integration for your own reconciliation.
-   */
-  clientId?: string | undefined;
   /**
    * Three-letter currency code for the order. Use USD for U.S. dollar orders unless your integration supports another currency.
    */
@@ -171,7 +164,6 @@ export type PlaceOrdRequestUnion = PlaceOrdRequest1 | PlaceOrdRequest2;
 /** @internal */
 export type PlaceOrdRequest2$Outbound = {
   accountId?: string | undefined;
-  clientId?: string | undefined;
   currency?: string | undefined;
   legs?: Array<OrdLeg$Outbound> | undefined;
   price?: string | undefined;
@@ -188,20 +180,21 @@ export type PlaceOrdRequest2$Outbound = {
 export const PlaceOrdRequest2$outboundSchema: z.ZodMiniType<
   PlaceOrdRequest2$Outbound,
   PlaceOrdRequest2
-> = z.object({
-  accountId: z.optional(z.string()),
-  clientId: z.optional(z.string()),
-  currency: z.optional(z.string()),
-  legs: z.optional(z.array(OrdLeg$outboundSchema)),
-  price: z.optional(z.string()),
-  qty: z.string(),
-  side: OrderSideEnum$outboundSchema,
-  stopPrice: z.optional(z.string()),
-  symbol: z.string(),
-  timeInForce: OrderRequestTimeInForceEnum$outboundSchema,
-  tradingAccountId: z.string(),
-  type: OrderTypeEnum$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.optional(z.string()),
+    currency: z.optional(z.string()),
+    legs: z.optional(z.array(OrdLeg$outboundSchema)),
+    price: z.optional(z.string()),
+    qty: z.string(),
+    side: OrderSideEnum$outboundSchema,
+    stopPrice: z.optional(z.string()),
+    symbol: z.string(),
+    timeInForce: OrderRequestTimeInForceEnum$outboundSchema,
+    tradingAccountId: z.string(),
+    type: OrderTypeEnum$outboundSchema,
+  })
+);
 
 export function placeOrdRequest2ToJSON(
   placeOrdRequest2: PlaceOrdRequest2,
@@ -214,7 +207,6 @@ export function placeOrdRequest2ToJSON(
 /** @internal */
 export type PlaceOrdRequest1$Outbound = {
   accountId: string;
-  clientId?: string | undefined;
   currency?: string | undefined;
   legs?: Array<OrdLeg$Outbound> | undefined;
   price?: string | undefined;
@@ -231,20 +223,21 @@ export type PlaceOrdRequest1$Outbound = {
 export const PlaceOrdRequest1$outboundSchema: z.ZodMiniType<
   PlaceOrdRequest1$Outbound,
   PlaceOrdRequest1
-> = z.object({
-  accountId: z.string(),
-  clientId: z.optional(z.string()),
-  currency: z.optional(z.string()),
-  legs: z.optional(z.array(OrdLeg$outboundSchema)),
-  price: z.optional(z.string()),
-  qty: z.string(),
-  side: OrderSideEnum$outboundSchema,
-  stopPrice: z.optional(z.string()),
-  symbol: z.string(),
-  timeInForce: OrderRequestTimeInForceEnum$outboundSchema,
-  tradingAccountId: z.optional(z.string()),
-  type: OrderTypeEnum$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.string(),
+    currency: z.optional(z.string()),
+    legs: z.optional(z.array(OrdLeg$outboundSchema)),
+    price: z.optional(z.string()),
+    qty: z.string(),
+    side: OrderSideEnum$outboundSchema,
+    stopPrice: z.optional(z.string()),
+    symbol: z.string(),
+    timeInForce: OrderRequestTimeInForceEnum$outboundSchema,
+    tradingAccountId: z.optional(z.string()),
+    type: OrderTypeEnum$outboundSchema,
+  })
+);
 
 export function placeOrdRequest1ToJSON(
   placeOrdRequest1: PlaceOrdRequest1,
@@ -263,10 +256,12 @@ export type PlaceOrdRequestUnion$Outbound =
 export const PlaceOrdRequestUnion$outboundSchema: z.ZodMiniType<
   PlaceOrdRequestUnion$Outbound,
   PlaceOrdRequestUnion
-> = smartUnion([
-  z.lazy(() => PlaceOrdRequest1$outboundSchema),
-  z.lazy(() => PlaceOrdRequest2$outboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => PlaceOrdRequest1$outboundSchema),
+    z.lazy(() => PlaceOrdRequest2$outboundSchema),
+  ])
+);
 
 export function placeOrdRequestUnionToJSON(
   placeOrdRequestUnion: PlaceOrdRequestUnion,

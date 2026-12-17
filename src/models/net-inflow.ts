@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -36,14 +36,16 @@ export type NetInflow = {
 };
 
 /** @internal */
-export const NetInflow$inboundSchema: z.ZodMiniType<NetInflow, unknown> = z
-  .object({
-    nasdaqNetInflow: types.optional(types.number()),
-    nasdaqTradeCount: types.optional(types.number()),
-    nyseNetInflow: types.optional(types.number()),
-    nyseTradeCount: types.optional(types.number()),
-    timestamp: types.optional(types.string()),
-  });
+export const NetInflow$inboundSchema: z.ZodMiniType<NetInflow, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      nasdaqNetInflow: types.optional(types.number()),
+      nasdaqTradeCount: types.optional(types.number()),
+      nyseNetInflow: types.optional(types.number()),
+      nyseTradeCount: types.optional(types.number()),
+      timestamp: types.optional(types.string()),
+    })
+  );
 
 export function netInflowFromJSON(
   jsonString: string,

@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -40,11 +40,13 @@ export type ListIndicesRequest$Outbound = {
 export const ListIndicesRequest$outboundSchema: z.ZodMiniType<
   ListIndicesRequest$Outbound,
   ListIndicesRequest
-> = z.object({
-  indexGroup: z.string(),
-  pageSize: z.optional(z.int()),
-  nextPage: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    indexGroup: z.string(),
+    pageSize: z.optional(z.int()),
+    nextPage: z.optional(z.string()),
+  })
+);
 
 export function listIndicesRequestToJSON(
   listIndicesRequest: ListIndicesRequest,
@@ -58,15 +60,17 @@ export function listIndicesRequestToJSON(
 export const ListIndicesResponse$inboundSchema: z.ZodMiniType<
   ListIndicesResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.IndexListResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.IndexListResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function listIndicesResponseFromJSON(

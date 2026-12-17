@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -29,16 +29,18 @@ export type WatchlistResponse = {
 export const WatchlistResponse$inboundSchema: z.ZodMiniType<
   WatchlistResponse,
   unknown
-> = z.pipe(
-  z.object({
-    user_id: types.optional(types.number()),
-    watchlist: types.optional(z.array(Watchlist$inboundSchema)),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "user_id": "userId",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      user_id: types.optional(types.number()),
+      watchlist: types.optional(z.array(Watchlist$inboundSchema)),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "user_id": "userId",
+      });
+    }),
+  )
 );
 
 export function watchlistResponseFromJSON(

@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -77,7 +77,9 @@ export type GetAnalystInsightsResponse = {
 export const GetAnalystInsightsSearchKeysType$outboundSchema: z.ZodMiniType<
   string,
   GetAnalystInsightsSearchKeysType
-> = openEnums.outboundSchema(GetAnalystInsightsSearchKeysType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(GetAnalystInsightsSearchKeysType)
+);
 
 /** @internal */
 export type GetAnalystInsightsRequest$Outbound = {
@@ -94,15 +96,17 @@ export type GetAnalystInsightsRequest$Outbound = {
 export const GetAnalystInsightsRequest$outboundSchema: z.ZodMiniType<
   GetAnalystInsightsRequest$Outbound,
   GetAnalystInsightsRequest
-> = z.object({
-  page: z.optional(z.int()),
-  pageSize: z.optional(z.int()),
-  symbols: z.optional(z.string()),
-  analyst: z.optional(z.string()),
-  ratingId: z.optional(z.string()),
-  searchKeysType: z.optional(GetAnalystInsightsSearchKeysType$outboundSchema),
-  searchKeys: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    page: z.optional(z.int()),
+    pageSize: z.optional(z.int()),
+    symbols: z.optional(z.string()),
+    analyst: z.optional(z.string()),
+    ratingId: z.optional(z.string()),
+    searchKeysType: z.optional(GetAnalystInsightsSearchKeysType$outboundSchema),
+    searchKeys: z.optional(z.string()),
+  })
+);
 
 export function getAnalystInsightsRequestToJSON(
   getAnalystInsightsRequest: GetAnalystInsightsRequest,
@@ -116,15 +120,17 @@ export function getAnalystInsightsRequestToJSON(
 export const GetAnalystInsightsResponse$inboundSchema: z.ZodMiniType<
   GetAnalystInsightsResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.AnalystInsightsResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.AnalystInsightsResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getAnalystInsightsResponseFromJSON(

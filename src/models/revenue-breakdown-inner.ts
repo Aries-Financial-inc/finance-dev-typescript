@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -47,14 +47,18 @@ export type RevenueBreakdownInner = {
 export const RevenueBreakdownInner$inboundSchema: z.ZodMiniType<
   RevenueBreakdownInner,
   unknown
-> = z.object({
-  concept: types.optional(types.string()),
-  endDate: types.optional(types.string()),
-  revenueBreakdown: types.optional(z.array(RevenueBreakdownAxis$inboundSchema)),
-  startDate: types.optional(types.string()),
-  unit: types.optional(types.string()),
-  value: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    concept: types.optional(types.string()),
+    endDate: types.optional(types.string()),
+    revenueBreakdown: types.optional(
+      z.array(RevenueBreakdownAxis$inboundSchema),
+    ),
+    startDate: types.optional(types.string()),
+    unit: types.optional(types.string()),
+    value: types.optional(types.number()),
+  })
+);
 
 export function revenueBreakdownInnerFromJSON(
   jsonString: string,

@@ -62,6 +62,7 @@ test("Accounts Get Account Balance", async () => {
     accountId: "TEST-ACCOUNT-001",
     amountAvailableToWithdraw: "100000",
     balance: "248874.14377781",
+    cashBalance: "105000",
     costOfPositions: "180000",
     credit: "0",
     creditRemaining: "0",
@@ -70,12 +71,11 @@ test("Accounts Get Account Balance", async () => {
     dayTotalPnl: "549.64",
     dayTradeBuyingPower: "50000",
     dayTradeOvernightRegTBuyingPower: "48000",
-    freestockFrozenCash: "0",
+    fundsAvailableForWithdrawal: "98500",
     grossMargin: "120000",
     heldBackFunds: "0",
     intradayMarginBalance: "7000",
     maintReq: "75000",
-    marketValue: "180836.64377781",
     netBuyingPower: "125000.5",
     openPnl: "836.64377781",
     optionBuyingPower: "25000",
@@ -100,6 +100,26 @@ test("Accounts Get Account Balance", async () => {
     unsettledFunds: "5000",
     valueBought: "45000",
     valueSold: "12000",
+  });
+});
+
+test("Accounts Get User Accounts", async () => {
+  const testHttpClient = createTestHTTPClient("getUserAccounts");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.accounts.get();
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    accounts: [],
   });
 });
 
@@ -133,11 +153,9 @@ test("Accounts Get Account Balance Cash Account", async () => {
     dayTotalPnl: "-1.0061",
     dayTradeBuyingPower: "1063.7",
     dayTradeOvernightRegTBuyingPower: "265.9",
-    freestockFrozenCash: "0",
     grossMargin: "0",
     heldBackFunds: "0",
     maintReq: "0",
-    marketValue: "32.537",
     netBuyingPower: "267",
     openPnl: "-5.348",
     optionBuyingPower: "265.9",
@@ -196,12 +214,10 @@ test("Accounts Get Account Balance Margin Account", async () => {
     dayTotalPnl: "549.64",
     dayTradeBuyingPower: "50000",
     dayTradeOvernightRegTBuyingPower: "48000",
-    freestockFrozenCash: "0",
     grossMargin: "120000",
     heldBackFunds: "0",
     intradayMarginBalance: "7000",
     maintReq: "75000",
-    marketValue: "180836.64377781",
     netBuyingPower: "125000.5",
     openPnl: "836.64377781",
     optionBuyingPower: "25000",

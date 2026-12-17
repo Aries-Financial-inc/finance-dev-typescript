@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -94,25 +94,27 @@ export type MergersAndAcquisitionsResponse = {
 export const MergersAcquisition$inboundSchema: z.ZodMiniType<
   MergersAcquisition,
   unknown
-> = z.object({
-  acquirerExchange: types.optional(types.string()),
-  acquirerName: types.optional(types.string()),
-  acquirerTicker: types.optional(types.string()),
-  currency: types.optional(types.string()),
-  date: types.optional(types.date()),
-  dateExpected: types.optional(types.string()),
-  dealPaymentType: types.optional(types.string()),
-  dealSize: types.optional(types.string()),
-  dealStatus: types.optional(types.string()),
-  dealType: types.optional(types.string()),
-  id: types.optional(types.string()),
-  importance: types.optional(types.number()),
-  notes: types.optional(types.string()),
-  targetExchange: types.optional(types.string()),
-  targetName: types.optional(types.string()),
-  targetTicker: types.optional(types.string()),
-  updated: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    acquirerExchange: types.optional(types.string()),
+    acquirerName: types.optional(types.string()),
+    acquirerTicker: types.optional(types.string()),
+    currency: types.optional(types.string()),
+    date: types.optional(types.date()),
+    dateExpected: types.optional(types.string()),
+    dealPaymentType: types.optional(types.string()),
+    dealSize: types.optional(types.string()),
+    dealStatus: types.optional(types.string()),
+    dealType: types.optional(types.string()),
+    id: types.optional(types.string()),
+    importance: types.optional(types.number()),
+    notes: types.optional(types.string()),
+    targetExchange: types.optional(types.string()),
+    targetName: types.optional(types.string()),
+    targetTicker: types.optional(types.string()),
+    updated: types.optional(types.number()),
+  })
+);
 
 export function mergersAcquisitionFromJSON(
   jsonString: string,
@@ -128,11 +130,13 @@ export function mergersAcquisitionFromJSON(
 export const MergersAndAcquisitionsResponse$inboundSchema: z.ZodMiniType<
   MergersAndAcquisitionsResponse,
   unknown
-> = z.object({
-  mergersAcquisitions: types.optional(
-    z.array(z.lazy(() => MergersAcquisition$inboundSchema)),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    mergersAcquisitions: types.optional(
+      z.array(z.lazy(() => MergersAcquisition$inboundSchema)),
+    ),
+  })
+);
 
 export function mergersAndAcquisitionsResponseFromJSON(
   jsonString: string,

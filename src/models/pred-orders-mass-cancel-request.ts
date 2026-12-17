@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -43,7 +44,9 @@ export type PredOrdersMassCancelRequest = {
 export const PredOrdersMassCancelRequestOutcome$outboundSchema: z.ZodMiniType<
   string,
   PredOrdersMassCancelRequestOutcome
-> = openEnums.outboundSchema(PredOrdersMassCancelRequestOutcome);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(PredOrdersMassCancelRequestOutcome)
+);
 
 /** @internal */
 export type PredOrdersMassCancelRequest$Outbound = {
@@ -56,11 +59,13 @@ export type PredOrdersMassCancelRequest$Outbound = {
 export const PredOrdersMassCancelRequest$outboundSchema: z.ZodMiniType<
   PredOrdersMassCancelRequest$Outbound,
   PredOrdersMassCancelRequest
-> = z.object({
-  accountId: z.string(),
-  outcome: z.optional(PredOrdersMassCancelRequestOutcome$outboundSchema),
-  symbol: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.string(),
+    outcome: z.optional(PredOrdersMassCancelRequestOutcome$outboundSchema),
+    symbol: z.optional(z.string()),
+  })
+);
 
 export function predOrdersMassCancelRequestToJSON(
   predOrdersMassCancelRequest: PredOrdersMassCancelRequest,

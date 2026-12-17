@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -31,9 +32,13 @@ export type ReportingFrequency = OpenEnum<typeof ReportingFrequency>;
 export const ReportingFrequency$inboundSchema: z.ZodMiniType<
   ReportingFrequency,
   unknown
-> = openEnums.inboundSchema(ReportingFrequency);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ReportingFrequency)
+);
 /** @internal */
 export const ReportingFrequency$outboundSchema: z.ZodMiniType<
   string,
   ReportingFrequency
-> = openEnums.outboundSchema(ReportingFrequency);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(ReportingFrequency)
+);

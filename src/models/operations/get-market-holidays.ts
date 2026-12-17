@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as models from "../index.js";
 
 export type GetMarketHolidaysRequest = {
@@ -22,9 +23,11 @@ export type GetMarketHolidaysRequest$Outbound = {
 export const GetMarketHolidaysRequest$outboundSchema: z.ZodMiniType<
   GetMarketHolidaysRequest$Outbound,
   GetMarketHolidaysRequest
-> = z.object({
-  exchange: z._default(models.ExchangeCode$outboundSchema, "US"),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    exchange: z._default(models.ExchangeCode$outboundSchema, "US"),
+  })
+);
 
 export function getMarketHolidaysRequestToJSON(
   getMarketHolidaysRequest: GetMarketHolidaysRequest,

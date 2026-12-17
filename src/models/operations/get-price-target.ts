@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type GetPriceTargetRequest = {
   /**
@@ -21,9 +22,11 @@ export type GetPriceTargetRequest$Outbound = {
 export const GetPriceTargetRequest$outboundSchema: z.ZodMiniType<
   GetPriceTargetRequest$Outbound,
   GetPriceTargetRequest
-> = z.object({
-  symbol: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    symbol: z.string(),
+  })
+);
 
 export function getPriceTargetRequestToJSON(
   getPriceTargetRequest: GetPriceTargetRequest,

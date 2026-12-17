@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -147,52 +147,56 @@ export type CashFlowStatement = {
 export const CashFlowStatement$inboundSchema: z.ZodMiniType<
   CashFlowStatement,
   unknown
-> = z.object({
-  cashFromOperatingActivitiesContinuingOperations: types.optional(
-    types.number(),
-  ),
-  changeInCashAndEquivalents: types.optional(types.number()),
-  changeInOtherOperatingAssetsAndLiabilitiesNet: types.optional(types.number()),
-  cik: types.optional(types.string()),
-  depreciationDepletionAndAmortization: types.optional(types.number()),
-  dividends: types.optional(types.number()),
-  effectOfCurrencyExchangeRate: types.optional(types.number()),
-  filingDate: types.optional(types.string()),
-  fiscalQuarter: types.optional(types.number()),
-  fiscalYear: types.optional(types.number()),
-  incomeLossFromDiscontinuedOperations: types.optional(types.number()),
-  longTermDebtIssuancesRepayments: types.optional(types.number()),
-  netCashFromFinancingActivities: types.optional(types.number()),
-  netCashFromFinancingActivitiesContinuingOperations: types.optional(
-    types.number(),
-  ),
-  netCashFromFinancingActivitiesDiscontinuedOperations: types.optional(
-    types.number(),
-  ),
-  netCashFromInvestingActivities: types.optional(types.number()),
-  netCashFromInvestingActivitiesContinuingOperations: types.optional(
-    types.number(),
-  ),
-  netCashFromInvestingActivitiesDiscontinuedOperations: types.optional(
-    types.number(),
-  ),
-  netCashFromOperatingActivities: types.optional(types.number()),
-  netCashFromOperatingActivitiesDiscontinuedOperations: types.optional(
-    types.number(),
-  ),
-  netIncome: types.optional(types.number()),
-  noncontrollingInterests: types.optional(types.number()),
-  otherCashAdjustments: types.optional(types.number()),
-  otherFinancingActivities: types.optional(types.number()),
-  otherInvestingActivities: types.optional(types.number()),
-  otherOperatingActivities: types.optional(types.number()),
-  periodEnd: types.optional(types.string()),
-  purchaseOfPropertyPlantAndEquipment: types.optional(types.number()),
-  saleOfPropertyPlantAndEquipment: types.optional(types.number()),
-  shortTermDebtIssuancesRepayments: types.optional(types.number()),
-  tickers: types.optional(z.array(types.string())),
-  timeframe: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cashFromOperatingActivitiesContinuingOperations: types.optional(
+      types.number(),
+    ),
+    changeInCashAndEquivalents: types.optional(types.number()),
+    changeInOtherOperatingAssetsAndLiabilitiesNet: types.optional(
+      types.number(),
+    ),
+    cik: types.optional(types.string()),
+    depreciationDepletionAndAmortization: types.optional(types.number()),
+    dividends: types.optional(types.number()),
+    effectOfCurrencyExchangeRate: types.optional(types.number()),
+    filingDate: types.optional(types.string()),
+    fiscalQuarter: types.optional(types.number()),
+    fiscalYear: types.optional(types.number()),
+    incomeLossFromDiscontinuedOperations: types.optional(types.number()),
+    longTermDebtIssuancesRepayments: types.optional(types.number()),
+    netCashFromFinancingActivities: types.optional(types.number()),
+    netCashFromFinancingActivitiesContinuingOperations: types.optional(
+      types.number(),
+    ),
+    netCashFromFinancingActivitiesDiscontinuedOperations: types.optional(
+      types.number(),
+    ),
+    netCashFromInvestingActivities: types.optional(types.number()),
+    netCashFromInvestingActivitiesContinuingOperations: types.optional(
+      types.number(),
+    ),
+    netCashFromInvestingActivitiesDiscontinuedOperations: types.optional(
+      types.number(),
+    ),
+    netCashFromOperatingActivities: types.optional(types.number()),
+    netCashFromOperatingActivitiesDiscontinuedOperations: types.optional(
+      types.number(),
+    ),
+    netIncome: types.optional(types.number()),
+    noncontrollingInterests: types.optional(types.number()),
+    otherCashAdjustments: types.optional(types.number()),
+    otherFinancingActivities: types.optional(types.number()),
+    otherInvestingActivities: types.optional(types.number()),
+    otherOperatingActivities: types.optional(types.number()),
+    periodEnd: types.optional(types.string()),
+    purchaseOfPropertyPlantAndEquipment: types.optional(types.number()),
+    saleOfPropertyPlantAndEquipment: types.optional(types.number()),
+    shortTermDebtIssuancesRepayments: types.optional(types.number()),
+    tickers: types.optional(z.array(types.string())),
+    timeframe: types.optional(types.string()),
+  })
+);
 
 export function cashFlowStatementFromJSON(
   jsonString: string,

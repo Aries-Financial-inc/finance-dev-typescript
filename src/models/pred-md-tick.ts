@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Decimal as Decimal$ } from "../types/decimal.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
@@ -24,13 +24,15 @@ export type PredMdTick = {
 };
 
 /** @internal */
-export const PredMdTick$inboundSchema: z.ZodMiniType<PredMdTick, unknown> = z
-  .object({
-    noPrice: z.pipe(z.string(), z.transform(v => new Decimal$(v))),
-    quantity: types.number(),
-    timestamp: types.date(),
-    yesPrice: z.pipe(z.string(), z.transform(v => new Decimal$(v))),
-  });
+export const PredMdTick$inboundSchema: z.ZodMiniType<PredMdTick, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      noPrice: z.pipe(z.string(), z.transform(v => new Decimal$(v))),
+      quantity: types.number(),
+      timestamp: types.date(),
+      yesPrice: z.pipe(z.string(), z.transform(v => new Decimal$(v))),
+    })
+  );
 
 export function predMdTickFromJSON(
   jsonString: string,

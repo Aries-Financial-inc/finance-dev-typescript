@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -80,11 +80,14 @@ export type AggregateTechnicalIndicatorsResponse = {
 };
 
 /** @internal */
-export const Count$inboundSchema: z.ZodMiniType<Count, unknown> = z.object({
-  buy: types.optional(types.number()),
-  neutral: types.optional(types.number()),
-  sell: types.optional(types.number()),
-});
+export const Count$inboundSchema: z.ZodMiniType<Count, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      buy: types.optional(types.number()),
+      neutral: types.optional(types.number()),
+      sell: types.optional(types.number()),
+    })
+  );
 
 export function countFromJSON(
   jsonString: string,
@@ -100,10 +103,12 @@ export function countFromJSON(
 export const TechnicalAnalysis$inboundSchema: z.ZodMiniType<
   TechnicalAnalysis,
   unknown
-> = z.object({
-  count: types.optional(z.lazy(() => Count$inboundSchema)),
-  signal: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    count: types.optional(z.lazy(() => Count$inboundSchema)),
+    signal: types.optional(types.string()),
+  })
+);
 
 export function technicalAnalysisFromJSON(
   jsonString: string,
@@ -116,10 +121,13 @@ export function technicalAnalysisFromJSON(
 }
 
 /** @internal */
-export const Trend$inboundSchema: z.ZodMiniType<Trend, unknown> = z.object({
-  adx: types.optional(types.number()),
-  trending: types.optional(types.boolean()),
-});
+export const Trend$inboundSchema: z.ZodMiniType<Trend, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      adx: types.optional(types.number()),
+      trending: types.optional(types.boolean()),
+    })
+  );
 
 export function trendFromJSON(
   jsonString: string,
@@ -133,12 +141,15 @@ export function trendFromJSON(
 
 /** @internal */
 export const AggregateTechnicalIndicatorsResponseData$inboundSchema:
-  z.ZodMiniType<AggregateTechnicalIndicatorsResponseData, unknown> = z.object({
-    technicalAnalysis: types.optional(
-      z.lazy(() => TechnicalAnalysis$inboundSchema),
-    ),
-    trend: types.optional(z.lazy(() => Trend$inboundSchema)),
-  });
+  z.ZodMiniType<AggregateTechnicalIndicatorsResponseData, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        technicalAnalysis: types.optional(
+          z.lazy(() => TechnicalAnalysis$inboundSchema),
+        ),
+        trend: types.optional(z.lazy(() => Trend$inboundSchema)),
+      })
+    );
 
 export function aggregateTechnicalIndicatorsResponseDataFromJSON(
   jsonString: string,
@@ -160,11 +171,13 @@ export function aggregateTechnicalIndicatorsResponseDataFromJSON(
 export const AggregateTechnicalIndicatorsResponse$inboundSchema: z.ZodMiniType<
   AggregateTechnicalIndicatorsResponse,
   unknown
-> = z.object({
-  data: types.optional(
-    z.lazy(() => AggregateTechnicalIndicatorsResponseData$inboundSchema),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.lazy(() => AggregateTechnicalIndicatorsResponseData$inboundSchema),
+    ),
+  })
+);
 
 export function aggregateTechnicalIndicatorsResponseFromJSON(
   jsonString: string,

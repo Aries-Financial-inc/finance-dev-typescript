@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -122,7 +122,9 @@ export type GetDividendsResponse = {
 export const DistributionType$outboundSchema: z.ZodMiniType<
   string,
   DistributionType
-> = openEnums.outboundSchema(DistributionType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(DistributionType)
+);
 
 /** @internal */
 export type GetDividendsRequest$Outbound = {
@@ -153,54 +155,46 @@ export type GetDividendsRequest$Outbound = {
 export const GetDividendsRequest$outboundSchema: z.ZodMiniType<
   GetDividendsRequest$Outbound,
   GetDividendsRequest
-> = z.object({
-  ticker: z.optional(z.string()),
-  tickersAnyOf: z.optional(z.string()),
-  tickerFrom: z.optional(z.string()),
-  tickerAfter: z.optional(z.string()),
-  tickerTo: z.optional(z.string()),
-  tickerBefore: z.optional(z.string()),
-  exDividendDate: z.optional(
-    z.pipe(
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ticker: z.optional(z.string()),
+    tickersAnyOf: z.optional(z.string()),
+    tickerFrom: z.optional(z.string()),
+    tickerAfter: z.optional(z.string()),
+    tickerTo: z.optional(z.string()),
+    tickerBefore: z.optional(z.string()),
+    exDividendDate: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  exDividendDateFrom: z.optional(
-    z.pipe(
+    )),
+    exDividendDateFrom: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  exDividendDateAfter: z.optional(
-    z.pipe(
+    )),
+    exDividendDateAfter: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  exDividendDateTo: z.optional(
-    z.pipe(
+    )),
+    exDividendDateTo: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  exDividendDateBefore: z.optional(
-    z.pipe(
+    )),
+    exDividendDateBefore: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-  ),
-  frequency: z.optional(z.int()),
-  frequencyMin: z.optional(z.int()),
-  frequencyAbove: z.optional(z.int()),
-  frequencyMax: z.optional(z.int()),
-  frequencyBelow: z.optional(z.int()),
-  distributionType: z.optional(DistributionType$outboundSchema),
-  distributionTypes: z.optional(z.string()),
-  limit: z.optional(z.int()),
-  sort: z.optional(z.string()),
-  next: z.optional(z.string()),
-});
+    )),
+    frequency: z.optional(z.int()),
+    frequencyMin: z.optional(z.int()),
+    frequencyAbove: z.optional(z.int()),
+    frequencyMax: z.optional(z.int()),
+    frequencyBelow: z.optional(z.int()),
+    distributionType: z.optional(DistributionType$outboundSchema),
+    distributionTypes: z.optional(z.string()),
+    limit: z.optional(z.int()),
+    sort: z.optional(z.string()),
+    next: z.optional(z.string()),
+  })
+);
 
 export function getDividendsRequestToJSON(
   getDividendsRequest: GetDividendsRequest,
@@ -214,15 +208,17 @@ export function getDividendsRequestToJSON(
 export const GetDividendsResponse$inboundSchema: z.ZodMiniType<
   GetDividendsResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.DividendsResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.DividendsResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function getDividendsResponseFromJSON(

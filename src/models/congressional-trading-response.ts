@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -70,18 +70,20 @@ export type CongressionalTradingResponse = {
 export const CongressionalTradingResponseData$inboundSchema: z.ZodMiniType<
   CongressionalTradingResponseData,
   unknown
-> = z.object({
-  amountFrom: types.optional(types.number()),
-  amountTo: types.optional(types.number()),
-  assetName: types.optional(types.string()),
-  filingDate: types.optional(types.string()),
-  name: types.optional(types.string()),
-  ownerType: types.optional(types.string()),
-  position: types.optional(types.string()),
-  symbol: types.optional(types.string()),
-  transactionDate: types.optional(types.string()),
-  transactionType: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    amountFrom: types.optional(types.number()),
+    amountTo: types.optional(types.number()),
+    assetName: types.optional(types.string()),
+    filingDate: types.optional(types.string()),
+    name: types.optional(types.string()),
+    ownerType: types.optional(types.string()),
+    position: types.optional(types.string()),
+    symbol: types.optional(types.string()),
+    transactionDate: types.optional(types.string()),
+    transactionType: types.optional(types.string()),
+  })
+);
 
 export function congressionalTradingResponseDataFromJSON(
   jsonString: string,
@@ -97,12 +99,14 @@ export function congressionalTradingResponseDataFromJSON(
 export const CongressionalTradingResponse$inboundSchema: z.ZodMiniType<
   CongressionalTradingResponse,
   unknown
-> = z.object({
-  data: types.optional(
-    z.array(z.lazy(() => CongressionalTradingResponseData$inboundSchema)),
-  ),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.array(z.lazy(() => CongressionalTradingResponseData$inboundSchema)),
+    ),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function congressionalTradingResponseFromJSON(
   jsonString: string,

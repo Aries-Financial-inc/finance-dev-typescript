@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -48,10 +48,12 @@ export type EtfSectorAllocationResponse = {
 export const SectorExposure$inboundSchema: z.ZodMiniType<
   SectorExposure,
   unknown
-> = z.object({
-  exposure: types.optional(types.number()),
-  industry: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    exposure: types.optional(types.number()),
+    industry: types.optional(types.string()),
+  })
+);
 
 export function sectorExposureFromJSON(
   jsonString: string,
@@ -67,12 +69,14 @@ export function sectorExposureFromJSON(
 export const EtfSectorAllocationResponseData$inboundSchema: z.ZodMiniType<
   EtfSectorAllocationResponseData,
   unknown
-> = z.object({
-  sectorExposure: types.optional(
-    z.array(z.lazy(() => SectorExposure$inboundSchema)),
-  ),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sectorExposure: types.optional(
+      z.array(z.lazy(() => SectorExposure$inboundSchema)),
+    ),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function etfSectorAllocationResponseDataFromJSON(
   jsonString: string,
@@ -88,11 +92,13 @@ export function etfSectorAllocationResponseDataFromJSON(
 export const EtfSectorAllocationResponse$inboundSchema: z.ZodMiniType<
   EtfSectorAllocationResponse,
   unknown
-> = z.object({
-  data: types.optional(
-    z.lazy(() => EtfSectorAllocationResponseData$inboundSchema),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.lazy(() => EtfSectorAllocationResponseData$inboundSchema),
+    ),
+  })
+);
 
 export function etfSectorAllocationResponseFromJSON(
   jsonString: string,

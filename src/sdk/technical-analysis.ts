@@ -3,10 +3,10 @@
  * @generated-id: 4effbf4715b6
  */
 
+import { technicalAnalysisGetAggregateIndicators } from "../funcs/technical-analysis-get-aggregate-indicators.js";
 import { technicalAnalysisGetIndicator } from "../funcs/technical-analysis-get-indicator.js";
-import { technicalAnalysisGetPattern } from "../funcs/technical-analysis-get-pattern.js";
+import { technicalAnalysisGetPatterns } from "../funcs/technical-analysis-get-patterns.js";
 import { technicalAnalysisGetSupportResistance } from "../funcs/technical-analysis-get-support-resistance.js";
-import { technicalAnalysisGetTechnicalIndicator } from "../funcs/technical-analysis-get-technical-indicator.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -38,11 +38,11 @@ export class TechnicalAnalysis extends ClientSDK {
    * @remarks
    * Retrieve identified technical chart patterns including head and shoulders, double tops/bottoms, triangles, and other price formation signals.
    */
-  async getPattern(
+  async getPatterns(
     request: operations.GetTechnicalPatternsRequest,
     options?: RequestOptions,
   ): Promise<models.TechnicalPatternsResponse> {
-    return unwrapAsync(technicalAnalysisGetPattern(
+    return unwrapAsync(technicalAnalysisGetPatterns(
       this,
       request,
       options,
@@ -72,11 +72,11 @@ export class TechnicalAnalysis extends ClientSDK {
    * @remarks
    * Retrieve aggregate technical indicator signals combining moving averages, oscillators, and momentum indicators for overall buy/sell recommendations.
    */
-  async getTechnicalIndicator(
+  async getAggregateIndicators(
     request: operations.GetAggregateTechnicalIndicatorsRequest,
     options?: RequestOptions,
   ): Promise<models.AggregateTechnicalIndicatorsResponse> {
-    return unwrapAsync(technicalAnalysisGetTechnicalIndicator(
+    return unwrapAsync(technicalAnalysisGetAggregateIndicators(
       this,
       request,
       options,

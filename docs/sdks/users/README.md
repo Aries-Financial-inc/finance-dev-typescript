@@ -2,13 +2,11 @@
 
 ## Overview
 
-Basic information about the authenticated user.
-
 ### Available Operations
 
-* [getUserInfo](#getuserinfo) - Get User Info
+* [getInfo](#getinfo) - Get User Info
 
-## getUserInfo
+## getInfo
 
 Return only the authenticated user's numeric ID and current email address from the user record. Accepts the same Bearer access tokens as GET /v1/users/me and does not load application or onboarding data. Responses are not cached.
 
@@ -26,7 +24,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.users.getUserInfo();
+  const result = await financeDev.users.getInfo();
 
   console.log(result);
 }
@@ -40,7 +38,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { usersGetUserInfo } from "@ariesdotcom/finance-dev/funcs/users-get-user-info.js";
+import { usersGetInfo } from "@ariesdotcom/finance-dev/funcs/users-get-info.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -52,12 +50,12 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await usersGetUserInfo(financeDev);
+  const res = await usersGetInfo(financeDev);
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("usersGetUserInfo failed:", res.error);
+    console.log("usersGetInfo failed:", res.error);
   }
 }
 

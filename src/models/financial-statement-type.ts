@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
@@ -24,4 +25,6 @@ export type FinancialStatementType = OpenEnum<typeof FinancialStatementType>;
 export const FinancialStatementType$outboundSchema: z.ZodMiniType<
   string,
   FinancialStatementType
-> = openEnums.outboundSchema(FinancialStatementType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(FinancialStatementType)
+);

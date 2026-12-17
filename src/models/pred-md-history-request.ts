@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 
 /**
  * Single query within a batch historical-data request.
@@ -36,12 +37,14 @@ export type PredMdHistoryRequest$Outbound = {
 export const PredMdHistoryRequest$outboundSchema: z.ZodMiniType<
   PredMdHistoryRequest$Outbound,
   PredMdHistoryRequest
-> = z.object({
-  from: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-  limit: z.optional(z.int()),
-  symbol: z.string(),
-  to: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    from: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+    limit: z.optional(z.int()),
+    symbol: z.string(),
+    to: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+  })
+);
 
 export function predMdHistoryRequestToJSON(
   predMdHistoryRequest: PredMdHistoryRequest,

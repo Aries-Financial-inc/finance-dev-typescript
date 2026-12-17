@@ -156,7 +156,7 @@ test("Corporateactions Get Stock Splits Default", async () => {
     },
   });
 
-  const result = await financeDev.corporateActions.getStockSplit({
+  const result = await financeDev.corporateActions.getSplits({
     ticker: "AAPL",
     tickersAnyOf: "AAPL,TSLA,NVDA",
     tickerFrom: "A",

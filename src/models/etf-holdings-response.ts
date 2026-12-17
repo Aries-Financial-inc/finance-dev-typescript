@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -73,16 +73,19 @@ export type EtfHoldingsResponse = {
 };
 
 /** @internal */
-export const Holding$inboundSchema: z.ZodMiniType<Holding, unknown> = z.object({
-  assetType: types.optional(types.string()),
-  cusip: types.optional(types.string()),
-  isin: types.optional(types.string()),
-  name: types.optional(types.string()),
-  percent: types.optional(types.number()),
-  share: types.optional(types.number()),
-  symbol: types.optional(types.string()),
-  value: types.optional(types.number()),
-});
+export const Holding$inboundSchema: z.ZodMiniType<Holding, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      assetType: types.optional(types.string()),
+      cusip: types.optional(types.string()),
+      isin: types.optional(types.string()),
+      name: types.optional(types.string()),
+      percent: types.optional(types.number()),
+      share: types.optional(types.number()),
+      symbol: types.optional(types.string()),
+      value: types.optional(types.number()),
+    })
+  );
 
 export function holdingFromJSON(
   jsonString: string,
@@ -98,11 +101,13 @@ export function holdingFromJSON(
 export const EtfHoldingsResponseData$inboundSchema: z.ZodMiniType<
   EtfHoldingsResponseData,
   unknown
-> = z.object({
-  holdings: types.optional(z.array(z.lazy(() => Holding$inboundSchema))),
-  numberOfHoldings: types.optional(types.number()),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    holdings: types.optional(z.array(z.lazy(() => Holding$inboundSchema))),
+    numberOfHoldings: types.optional(types.number()),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function etfHoldingsResponseDataFromJSON(
   jsonString: string,
@@ -118,9 +123,11 @@ export function etfHoldingsResponseDataFromJSON(
 export const EtfHoldingsResponse$inboundSchema: z.ZodMiniType<
   EtfHoldingsResponse,
   unknown
-> = z.object({
-  data: types.optional(z.lazy(() => EtfHoldingsResponseData$inboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(z.lazy(() => EtfHoldingsResponseData$inboundSchema)),
+  })
+);
 
 export function etfHoldingsResponseFromJSON(
   jsonString: string,

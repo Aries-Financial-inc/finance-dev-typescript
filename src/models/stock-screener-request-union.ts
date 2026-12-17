@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { smartUnion } from "../types/smart-union.js";
@@ -89,7 +90,9 @@ export type StockScreenerRequestUnion =
 export const StockScreenerRequestOperator2$outboundSchema: z.ZodMiniType<
   string,
   StockScreenerRequestOperator2
-> = openEnums.outboundSchema(StockScreenerRequestOperator2);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(StockScreenerRequestOperator2)
+);
 
 /** @internal */
 export type StockScreenerRequest2$Outbound = {
@@ -102,11 +105,13 @@ export type StockScreenerRequest2$Outbound = {
 export const StockScreenerRequest2$outboundSchema: z.ZodMiniType<
   StockScreenerRequest2$Outbound,
   StockScreenerRequest2
-> = z.object({
-  groups: z.array(ScreenGroup$outboundSchema),
-  clauses: z.optional(z.array(ScreenClause$outboundSchema)),
-  operator: StockScreenerRequestOperator2$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    groups: z.array(ScreenGroup$outboundSchema),
+    clauses: z.optional(z.array(ScreenClause$outboundSchema)),
+    operator: StockScreenerRequestOperator2$outboundSchema,
+  })
+);
 
 export function stockScreenerRequest2ToJSON(
   stockScreenerRequest2: StockScreenerRequest2,
@@ -120,7 +125,9 @@ export function stockScreenerRequest2ToJSON(
 export const StockScreenerRequestOperator1$outboundSchema: z.ZodMiniType<
   string,
   StockScreenerRequestOperator1
-> = openEnums.outboundSchema(StockScreenerRequestOperator1);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(StockScreenerRequestOperator1)
+);
 
 /** @internal */
 export type StockScreenerRequest1$Outbound = {
@@ -133,11 +140,13 @@ export type StockScreenerRequest1$Outbound = {
 export const StockScreenerRequest1$outboundSchema: z.ZodMiniType<
   StockScreenerRequest1$Outbound,
   StockScreenerRequest1
-> = z.object({
-  clauses: z.array(ScreenClause$outboundSchema),
-  groups: z.optional(z.array(ScreenGroup$outboundSchema)),
-  operator: StockScreenerRequestOperator1$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clauses: z.array(ScreenClause$outboundSchema),
+    groups: z.optional(z.array(ScreenGroup$outboundSchema)),
+    operator: StockScreenerRequestOperator1$outboundSchema,
+  })
+);
 
 export function stockScreenerRequest1ToJSON(
   stockScreenerRequest1: StockScreenerRequest1,
@@ -156,10 +165,12 @@ export type StockScreenerRequestUnion$Outbound =
 export const StockScreenerRequestUnion$outboundSchema: z.ZodMiniType<
   StockScreenerRequestUnion$Outbound,
   StockScreenerRequestUnion
-> = smartUnion([
-  z.lazy(() => StockScreenerRequest1$outboundSchema),
-  z.lazy(() => StockScreenerRequest2$outboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => StockScreenerRequest1$outboundSchema),
+    z.lazy(() => StockScreenerRequest2$outboundSchema),
+  ])
+);
 
 export function stockScreenerRequestUnionToJSON(
   stockScreenerRequestUnion: StockScreenerRequestUnion,

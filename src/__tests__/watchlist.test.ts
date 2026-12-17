@@ -7,6 +7,480 @@ import { expect, test } from "vitest";
 import { FinanceDev } from "../index.js";
 import { createTestHTTPClient } from "./test-client.js";
 
+test("Watchlist Get Config Watchlists Watchlists", async () => {
+  const testHttpClient = createTestHTTPClient("getConfigWatchlists-watchlists");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.list();
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    userId: 98765,
+    watchlist: [
+      {
+        id: 12345,
+        name: "Tech Stocks",
+        symbols: [
+          "AAPL",
+          "GOOGL",
+          "MSFT",
+        ],
+      },
+      {
+        id: 12346,
+        name: "Finance",
+        symbols: [
+          "JPM",
+          "BAC",
+          "GS",
+        ],
+      },
+    ],
+  });
+});
+
+test("Watchlist Create Config Watchlist Create Watchlist", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "createConfigWatchlist-createWatchlist",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.create({
+    name: "Tech Stocks",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+      "MSFT",
+    ],
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({});
+});
+
+test("Watchlist Create Config Watchlist Created", async () => {
+  const testHttpClient = createTestHTTPClient("createConfigWatchlist-created");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.create({
+    name: "<value>",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+      "MSFT",
+    ],
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    id: 12345,
+    name: "Tech Stocks",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+      "MSFT",
+    ],
+  });
+});
+
+test("Watchlist Create Config Watchlist Created With Invalid Symbols", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "createConfigWatchlist-createdWithInvalidSymbols",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.create({
+    name: "<value>",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+      "MSFT",
+    ],
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    id: 12346,
+    invalidSymbols: [
+      "NOTASYMBOL",
+    ],
+    name: "Tech Stocks",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+    ],
+  });
+});
+
+test("Watchlist Replace Config Watchlists Replace All", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "replaceConfigWatchlists-replaceAll",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.replaceAll([
+    {
+      name: "Tech Stocks",
+      symbols: [
+        "AAPL",
+        "GOOGL",
+        "MSFT",
+      ],
+    },
+    {
+      name: "Finance",
+      symbols: [
+        "JPM",
+        "BAC",
+        "GS",
+      ],
+    },
+  ]);
+  expect(result).toBeDefined();
+  expect(result).toEqual({});
+});
+
+test("Watchlist Replace Config Watchlists Reset All", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "replaceConfigWatchlists-resetAll",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.replaceAll([]);
+  expect(result).toBeDefined();
+  expect(result).toEqual({});
+});
+
+test("Watchlist Replace Config Watchlists Replaced", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "replaceConfigWatchlists-replaced",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.replaceAll([
+    {
+      name: "<value>",
+      symbols: [
+        "AAPL",
+        "GOOGL",
+        "MSFT",
+      ],
+    },
+  ]);
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    userId: 98765,
+    watchlist: [
+      {
+        id: 12345,
+        name: "Tech Stocks",
+        symbols: [
+          "AAPL",
+          "GOOGL",
+          "MSFT",
+        ],
+      },
+      {
+        id: 12347,
+        name: "Finance",
+        symbols: [
+          "JPM",
+          "BAC",
+          "GS",
+        ],
+      },
+    ],
+  });
+});
+
+test("Watchlist Get Config Watchlist By Id Found", async () => {
+  const testHttpClient = createTestHTTPClient("getConfigWatchlistById-found");
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.get({
+    watchlistId: 12345,
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    id: 12345,
+    name: "Tech Stocks",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+      "MSFT",
+    ],
+  });
+});
+
+test("Watchlist Update Config Watchlist By Id Add And Remove Symbols", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "updateConfigWatchlistById-addAndRemoveSymbols",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.updateWatchlist({
+    watchlistId: 12345,
+    body: {
+      addSymbols: [
+        "TSLA",
+      ],
+      removeSymbols: [
+        "MSFT",
+      ],
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({});
+});
+
+test("Watchlist Update Config Watchlist By Id Rename Watchlist", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "updateConfigWatchlistById-renameWatchlist",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.updateWatchlist({
+    watchlistId: 12345,
+    body: {
+      name: "Growth Stocks",
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({});
+});
+
+test("Watchlist Update Config Watchlist By Id Renamed", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "updateConfigWatchlistById-renamed",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.updateWatchlist({
+    watchlistId: 12345,
+    body: {
+      addSymbols: [
+        "TSLA",
+      ],
+      removeSymbols: [
+        "MSFT",
+      ],
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    id: 12345,
+    name: "Growth Stocks",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+      "MSFT",
+    ],
+  });
+});
+
+test("Watchlist Update Config Watchlist By Id Symbols Updated", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "updateConfigWatchlistById-symbolsUpdated",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.updateWatchlist({
+    watchlistId: 12345,
+    body: {
+      addSymbols: [
+        "TSLA",
+      ],
+      removeSymbols: [
+        "MSFT",
+      ],
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    id: 12345,
+    name: "Growth Stocks",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+      "TSLA",
+    ],
+  });
+});
+
+test("Watchlist Update Config Watchlist By Id Symbols Updated With Invalid", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "updateConfigWatchlistById-symbolsUpdatedWithInvalid",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.updateWatchlist({
+    watchlistId: 12345,
+    body: {
+      addSymbols: [
+        "TSLA",
+      ],
+      removeSymbols: [
+        "MSFT",
+      ],
+    },
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    id: 12345,
+    invalidSymbols: [
+      "NOTASYMBOL",
+    ],
+    name: "Growth Stocks",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+    ],
+  });
+});
+
+test("Watchlist Delete Config Watchlist By Id Deleted", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "deleteConfigWatchlistById-deleted",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.watchlist.delete({
+    watchlistId: 12345,
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    id: 12345,
+    name: "Tech Stocks",
+    symbols: [
+      "AAPL",
+      "GOOGL",
+      "MSFT",
+    ],
+  });
+});
+
 test("Watchlist Delete Config Watchlist By Id Reset To Default", async () => {
   const testHttpClient = createTestHTTPClient(
     "deleteConfigWatchlistById-resetToDefault",
@@ -22,7 +496,7 @@ test("Watchlist Delete Config Watchlist By Id Reset To Default", async () => {
     },
   });
 
-  const result = await financeDev.watchlists.delete({
+  const result = await financeDev.watchlist.delete({
     watchlistId: 12345,
   });
   expect(result).toBeDefined();

@@ -7,18 +7,16 @@ import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
-import { smartUnion } from "../types/smart-union.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 import {
   MetricSeriesPoint,
   MetricSeriesPoint$inboundSchema,
 } from "./metric-series-point.js";
-
-export type MetricUnion = number | string;
 
 /**
  * Current financial metrics and ratios (dynamic object with various metric keys)
@@ -48,11 +46,7 @@ export type Metric = {
    * Stock's beta coefficient measuring volatility relative to the market
    */
   beta?: number | undefined;
-  /**
-   * Date when the 52-week high was reached
-   */
-  fiftyTwoWeekHighDate?: string | undefined;
-  additionalProperties?: { [k: string]: number | string | null } | undefined;
+  additionalProperties?: { [k: string]: number } | undefined;
 };
 
 /**
@@ -106,48 +100,35 @@ export type BasicFinancials = {
 };
 
 /** @internal */
-export const MetricUnion$inboundSchema: z.ZodMiniType<MetricUnion, unknown> =
-  smartUnion([types.number(), types.string()]);
-
-export function metricUnionFromJSON(
-  jsonString: string,
-): SafeParseResult<MetricUnion, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => MetricUnion$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'MetricUnion' from JSON`,
-  );
-}
-
-/** @internal */
-export const Metric$inboundSchema: z.ZodMiniType<Metric, unknown> = z.pipe(
-  collectExtraKeys$(
-    z.catchall(
-      z.object({
-        "10DayAverageTradingVolume": types.optional(types.number()),
-        "52WeekHigh": types.optional(types.number()),
-        "52WeekLow": types.optional(types.number()),
-        "52WeekLowDate": types.optional(types.string()),
-        "52WeekPriceReturnDaily": types.optional(types.number()),
-        beta: types.optional(types.number()),
-        "52WeekHighDate": types.optional(types.string()),
+export const Metric$inboundSchema: z.ZodMiniType<Metric, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.pipe(
+      collectExtraKeys$(
+        z.catchall(
+          z.object({
+            "10DayAverageTradingVolume": types.optional(types.number()),
+            "52WeekHigh": types.optional(types.number()),
+            "52WeekLow": types.optional(types.number()),
+            "52WeekLowDate": types.optional(types.string()),
+            "52WeekPriceReturnDaily": types.optional(types.number()),
+            beta: types.optional(types.number()),
+          }),
+          types.number(),
+        ),
+        "additionalProperties",
+        true,
+      ),
+      z.transform((v) => {
+        return remap$(v, {
+          "10DayAverageTradingVolume": "tenDayAverageTradingVolume",
+          "52WeekHigh": "fiftyTwoWeekHigh",
+          "52WeekLow": "fiftyTwoWeekLow",
+          "52WeekLowDate": "fiftyTwoWeekLowDate",
+          "52WeekPriceReturnDaily": "fiftyTwoWeekPriceReturnDaily",
+        });
       }),
-      smartUnion([types.number(), types.string()]),
-    ),
-    "additionalProperties",
-    true,
-  ),
-  z.transform((v) => {
-    return remap$(v, {
-      "10DayAverageTradingVolume": "tenDayAverageTradingVolume",
-      "52WeekHigh": "fiftyTwoWeekHigh",
-      "52WeekLow": "fiftyTwoWeekLow",
-      "52WeekLowDate": "fiftyTwoWeekLowDate",
-      "52WeekPriceReturnDaily": "fiftyTwoWeekPriceReturnDaily",
-      "52WeekHighDate": "fiftyTwoWeekHighDate",
-    });
-  }),
-);
+    )
+  );
 
 export function metricFromJSON(
   jsonString: string,
@@ -160,11 +141,14 @@ export function metricFromJSON(
 }
 
 /** @internal */
-export const Annual$inboundSchema: z.ZodMiniType<Annual, unknown> = z.object({
-  currentRatio: types.optional(z.array(MetricSeriesPoint$inboundSchema)),
-  netMargin: types.optional(z.array(MetricSeriesPoint$inboundSchema)),
-  salesPerShare: types.optional(z.array(MetricSeriesPoint$inboundSchema)),
-});
+export const Annual$inboundSchema: z.ZodMiniType<Annual, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      currentRatio: types.optional(z.array(MetricSeriesPoint$inboundSchema)),
+      netMargin: types.optional(z.array(MetricSeriesPoint$inboundSchema)),
+      salesPerShare: types.optional(z.array(MetricSeriesPoint$inboundSchema)),
+    })
+  );
 
 export function annualFromJSON(
   jsonString: string,
@@ -177,9 +161,12 @@ export function annualFromJSON(
 }
 
 /** @internal */
-export const Series$inboundSchema: z.ZodMiniType<Series, unknown> = z.object({
-  annual: types.optional(z.lazy(() => Annual$inboundSchema)),
-});
+export const Series$inboundSchema: z.ZodMiniType<Series, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      annual: types.optional(z.lazy(() => Annual$inboundSchema)),
+    })
+  );
 
 export function seriesFromJSON(
   jsonString: string,
@@ -195,12 +182,14 @@ export function seriesFromJSON(
 export const BasicFinancials$inboundSchema: z.ZodMiniType<
   BasicFinancials,
   unknown
-> = z.object({
-  metric: types.optional(z.lazy(() => Metric$inboundSchema)),
-  metricType: types.optional(types.string()),
-  series: types.optional(z.lazy(() => Series$inboundSchema)),
-  symbol: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    metric: types.optional(z.lazy(() => Metric$inboundSchema)),
+    metricType: types.optional(types.string()),
+    series: types.optional(z.lazy(() => Series$inboundSchema)),
+    symbol: types.optional(types.string()),
+  })
+);
 
 export function basicFinancialsFromJSON(
   jsonString: string,

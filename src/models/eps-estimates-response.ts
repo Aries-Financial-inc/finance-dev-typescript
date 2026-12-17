@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -80,15 +80,17 @@ export type EpsEstimatesResponse = {
 export const EpsEstimatesResponseData$inboundSchema: z.ZodMiniType<
   EpsEstimatesResponseData,
   unknown
-> = z.object({
-  epsAvg: types.optional(types.number()),
-  epsHigh: types.optional(types.number()),
-  epsLow: types.optional(types.number()),
-  numberAnalysts: types.optional(types.number()),
-  period: types.optional(types.string()),
-  quarter: types.optional(types.number()),
-  year: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    epsAvg: types.optional(types.number()),
+    epsHigh: types.optional(types.number()),
+    epsLow: types.optional(types.number()),
+    numberAnalysts: types.optional(types.number()),
+    period: types.optional(types.string()),
+    quarter: types.optional(types.number()),
+    year: types.optional(types.number()),
+  })
+);
 
 export function epsEstimatesResponseDataFromJSON(
   jsonString: string,
@@ -102,13 +104,15 @@ export function epsEstimatesResponseDataFromJSON(
 
 /** @internal */
 export const EpsEstimates$inboundSchema: z.ZodMiniType<EpsEstimates, unknown> =
-  z.object({
-    data: types.optional(
-      z.array(z.lazy(() => EpsEstimatesResponseData$inboundSchema)),
-    ),
-    freq: types.optional(ReportingFrequency$inboundSchema),
-    symbol: types.optional(types.string()),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      data: types.optional(
+        z.array(z.lazy(() => EpsEstimatesResponseData$inboundSchema)),
+      ),
+      freq: types.optional(ReportingFrequency$inboundSchema),
+      symbol: types.optional(types.string()),
+    })
+  );
 
 export function epsEstimatesFromJSON(
   jsonString: string,
@@ -124,9 +128,11 @@ export function epsEstimatesFromJSON(
 export const EpsEstimatesResponse$inboundSchema: z.ZodMiniType<
   EpsEstimatesResponse,
   unknown
-> = z.object({
-  epsEstimates: types.optional(z.lazy(() => EpsEstimates$inboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    epsEstimates: types.optional(z.lazy(() => EpsEstimates$inboundSchema)),
+  })
+);
 
 export function epsEstimatesResponseFromJSON(
   jsonString: string,

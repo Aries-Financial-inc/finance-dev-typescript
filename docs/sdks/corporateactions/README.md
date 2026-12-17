@@ -8,7 +8,7 @@
 * [getIpoCalendar](#getipocalendar) - Get IPO Calendar
 * [getSpinoffs](#getspinoffs) - Get Corporate Spinoffs
 * [getTenderOffers](#gettenderoffers) - Get Tender Offers
-* [getStockSplit](#getstocksplit) - Get Stock Split History
+* [getSplits](#getsplits) - Get Stock Split History
 
 ## getDividends
 
@@ -420,7 +420,7 @@ run();
 | errors.AuthenticationErrorEnvelope | 500                                | application/json                   |
 | errors.PetstoreDefaultError        | 4XX, 5XX                           | \*/\*                              |
 
-## getStockSplit
+## getSplits
 
 Retrieve historical stock split events including split ratios, execution dates, and pre/post-split price adjustments.
 
@@ -438,7 +438,7 @@ const financeDev = new FinanceDev({
 });
 
 async function run() {
-  const result = await financeDev.corporateActions.getStockSplit({
+  const result = await financeDev.corporateActions.getSplits({
     ticker: "AAPL",
     tickersAnyOf: "AAPL,TSLA,NVDA",
     tickerFrom: "A",
@@ -469,7 +469,7 @@ The standalone function version of this method:
 
 ```typescript
 import { FinanceDevCore } from "@ariesdotcom/finance-dev/core.js";
-import { corporateActionsGetStockSplit } from "@ariesdotcom/finance-dev/funcs/corporate-actions-get-stock-split.js";
+import { corporateActionsGetSplits } from "@ariesdotcom/finance-dev/funcs/corporate-actions-get-splits.js";
 
 // Use `FinanceDevCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -481,7 +481,7 @@ const financeDev = new FinanceDevCore({
 });
 
 async function run() {
-  const res = await corporateActionsGetStockSplit(financeDev, {
+  const res = await corporateActionsGetSplits(financeDev, {
     ticker: "AAPL",
     tickersAnyOf: "AAPL,TSLA,NVDA",
     tickerFrom: "A",
@@ -503,7 +503,7 @@ async function run() {
     console.log(page);
   }
   } else {
-    console.log("corporateActionsGetStockSplit failed:", res.error);
+    console.log("corporateActionsGetSplits failed:", res.error);
   }
 }
 

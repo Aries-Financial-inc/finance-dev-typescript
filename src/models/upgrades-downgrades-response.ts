@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -50,14 +50,16 @@ export type UpgradesDowngradesResponse = {
 export const UpgradesDowngradesResponseData$inboundSchema: z.ZodMiniType<
   UpgradesDowngradesResponseData,
   unknown
-> = z.object({
-  action: types.optional(types.string()),
-  company: types.optional(types.string()),
-  fromGrade: types.optional(types.string()),
-  gradeTime: types.optional(types.number()),
-  symbol: types.optional(types.string()),
-  toGrade: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: types.optional(types.string()),
+    company: types.optional(types.string()),
+    fromGrade: types.optional(types.string()),
+    gradeTime: types.optional(types.number()),
+    symbol: types.optional(types.string()),
+    toGrade: types.optional(types.string()),
+  })
+);
 
 export function upgradesDowngradesResponseDataFromJSON(
   jsonString: string,
@@ -73,11 +75,13 @@ export function upgradesDowngradesResponseDataFromJSON(
 export const UpgradesDowngradesResponse$inboundSchema: z.ZodMiniType<
   UpgradesDowngradesResponse,
   unknown
-> = z.object({
-  data: types.optional(
-    z.array(z.lazy(() => UpgradesDowngradesResponseData$inboundSchema)),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: types.optional(
+      z.array(z.lazy(() => UpgradesDowngradesResponseData$inboundSchema)),
+    ),
+  })
+);
 
 export function upgradesDowngradesResponseFromJSON(
   jsonString: string,

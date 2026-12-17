@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -58,13 +58,15 @@ export type ShortInterestResponse = {
 export const ShortInterestResponseResult$inboundSchema: z.ZodMiniType<
   ShortInterestResponseResult,
   unknown
-> = z.object({
-  avgDailyVolume: types.optional(types.number()),
-  daysToCover: types.optional(types.number()),
-  settlementDate: types.optional(types.string()),
-  shortInterest: types.optional(types.number()),
-  ticker: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avgDailyVolume: types.optional(types.number()),
+    daysToCover: types.optional(types.number()),
+    settlementDate: types.optional(types.string()),
+    shortInterest: types.optional(types.number()),
+    ticker: types.optional(types.string()),
+  })
+);
 
 export function shortInterestResponseResultFromJSON(
   jsonString: string,
@@ -80,14 +82,16 @@ export function shortInterestResponseResultFromJSON(
 export const ShortInterestResponse$inboundSchema: z.ZodMiniType<
   ShortInterestResponse,
   unknown
-> = z.object({
-  nextUrl: types.optional(types.string()),
-  requestId: types.optional(types.string()),
-  results: types.optional(
-    z.array(z.lazy(() => ShortInterestResponseResult$inboundSchema)),
-  ),
-  status: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    nextUrl: types.optional(types.string()),
+    requestId: types.optional(types.string()),
+    results: types.optional(
+      z.array(z.lazy(() => ShortInterestResponseResult$inboundSchema)),
+    ),
+    status: types.optional(types.string()),
+  })
+);
 
 export function shortInterestResponseFromJSON(
   jsonString: string,

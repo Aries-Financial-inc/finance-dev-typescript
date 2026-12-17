@@ -4,8 +4,12 @@
  */
 
 import * as z from "zod/v4-mini";
+import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
 
 /**
@@ -65,9 +69,13 @@ export type GetStockAggregatesRequest = {
   next?: string | undefined;
 };
 
+export type GetStockAggregatesResponse = {
+  result: models.StockAggregatesResponse;
+};
+
 /** @internal */
 export const Timespan$outboundSchema: z.ZodMiniType<string, Timespan> =
-  openEnums.outboundSchema(Timespan);
+  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Timespan));
 
 /** @internal */
 export type GetStockAggregatesRequest$Outbound = {
@@ -86,22 +94,51 @@ export type GetStockAggregatesRequest$Outbound = {
 export const GetStockAggregatesRequest$outboundSchema: z.ZodMiniType<
   GetStockAggregatesRequest$Outbound,
   GetStockAggregatesRequest
-> = z.object({
-  ticker: z.string(),
-  multiplier: z.int(),
-  timespan: Timespan$outboundSchema,
-  from: z.string(),
-  to: z.string(),
-  adjusted: z.optional(z.boolean()),
-  sort: z.optional(models.SortOrderEnum$outboundSchema),
-  limit: z.optional(z.int()),
-  next: z.optional(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ticker: z.string(),
+    multiplier: z.int(),
+    timespan: Timespan$outboundSchema,
+    from: z.string(),
+    to: z.string(),
+    adjusted: z.optional(z.boolean()),
+    sort: z.optional(models.SortOrderEnum$outboundSchema),
+    limit: z.optional(z.int()),
+    next: z.optional(z.string()),
+  })
+);
 
 export function getStockAggregatesRequestToJSON(
   getStockAggregatesRequest: GetStockAggregatesRequest,
 ): string {
   return JSON.stringify(
     GetStockAggregatesRequest$outboundSchema.parse(getStockAggregatesRequest),
+  );
+}
+
+/** @internal */
+export const GetStockAggregatesResponse$inboundSchema: z.ZodMiniType<
+  GetStockAggregatesResponse,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.StockAggregatesResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
+);
+
+export function getStockAggregatesResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<GetStockAggregatesResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetStockAggregatesResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetStockAggregatesResponse' from JSON`,
   );
 }

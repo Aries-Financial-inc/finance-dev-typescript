@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { smartUnion } from "../types/smart-union.js";
 import { OrdLeg, OrdLeg$Outbound, OrdLeg$outboundSchema } from "./ord-leg.js";
 import {
@@ -24,10 +25,6 @@ export type ReplaceOrdRequest2 = {
    * Account identifier; provide accountId or tradingAccountId. Both may be supplied.
    */
   accountId?: string | undefined;
-  /**
-   * Optional new client identifier from your app for the replacement order. Use this when you need to track replacement attempts separately.
-   */
-  clientId?: string | undefined;
   /**
    * Three-letter currency code for the replacement order. Use USD for U.S. dollar orders unless your integration supports another currency.
    */
@@ -100,10 +97,6 @@ export type ReplaceOrdRequest1 = {
    * Account identifier; provide accountId or tradingAccountId. Both may be supplied.
    */
   accountId: string;
-  /**
-   * Optional new client identifier from your app for the replacement order. Use this when you need to track replacement attempts separately.
-   */
-  clientId?: string | undefined;
   /**
    * Three-letter currency code for the replacement order. Use USD for U.S. dollar orders unless your integration supports another currency.
    */
@@ -179,7 +172,6 @@ export type ReplaceOrdRequestUnion = ReplaceOrdRequest1 | ReplaceOrdRequest2;
 /** @internal */
 export type ReplaceOrdRequest2$Outbound = {
   accountId?: string | undefined;
-  clientId?: string | undefined;
   currency?: string | undefined;
   legs?: Array<OrdLeg$Outbound> | undefined;
   origClOrdId: string;
@@ -197,21 +189,22 @@ export type ReplaceOrdRequest2$Outbound = {
 export const ReplaceOrdRequest2$outboundSchema: z.ZodMiniType<
   ReplaceOrdRequest2$Outbound,
   ReplaceOrdRequest2
-> = z.object({
-  accountId: z.optional(z.string()),
-  clientId: z.optional(z.string()),
-  currency: z.optional(z.string()),
-  legs: z.optional(z.array(OrdLeg$outboundSchema)),
-  origClOrdId: z.string(),
-  price: z.optional(z.string()),
-  qty: z.optional(z.string()),
-  side: z.optional(OrderSideEnum$outboundSchema),
-  stopPrice: z.optional(z.string()),
-  symbol: z.string(),
-  timeInForce: z.optional(OrderRequestTimeInForceEnum$outboundSchema),
-  tradingAccountId: z.string(),
-  type: z.optional(OrderTypeEnum$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.optional(z.string()),
+    currency: z.optional(z.string()),
+    legs: z.optional(z.array(OrdLeg$outboundSchema)),
+    origClOrdId: z.string(),
+    price: z.optional(z.string()),
+    qty: z.optional(z.string()),
+    side: z.optional(OrderSideEnum$outboundSchema),
+    stopPrice: z.optional(z.string()),
+    symbol: z.string(),
+    timeInForce: z.optional(OrderRequestTimeInForceEnum$outboundSchema),
+    tradingAccountId: z.string(),
+    type: z.optional(OrderTypeEnum$outboundSchema),
+  })
+);
 
 export function replaceOrdRequest2ToJSON(
   replaceOrdRequest2: ReplaceOrdRequest2,
@@ -224,7 +217,6 @@ export function replaceOrdRequest2ToJSON(
 /** @internal */
 export type ReplaceOrdRequest1$Outbound = {
   accountId: string;
-  clientId?: string | undefined;
   currency?: string | undefined;
   legs?: Array<OrdLeg$Outbound> | undefined;
   origClOrdId: string;
@@ -242,21 +234,22 @@ export type ReplaceOrdRequest1$Outbound = {
 export const ReplaceOrdRequest1$outboundSchema: z.ZodMiniType<
   ReplaceOrdRequest1$Outbound,
   ReplaceOrdRequest1
-> = z.object({
-  accountId: z.string(),
-  clientId: z.optional(z.string()),
-  currency: z.optional(z.string()),
-  legs: z.optional(z.array(OrdLeg$outboundSchema)),
-  origClOrdId: z.string(),
-  price: z.optional(z.string()),
-  qty: z.optional(z.string()),
-  side: z.optional(OrderSideEnum$outboundSchema),
-  stopPrice: z.optional(z.string()),
-  symbol: z.string(),
-  timeInForce: z.optional(OrderRequestTimeInForceEnum$outboundSchema),
-  tradingAccountId: z.optional(z.string()),
-  type: z.optional(OrderTypeEnum$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.string(),
+    currency: z.optional(z.string()),
+    legs: z.optional(z.array(OrdLeg$outboundSchema)),
+    origClOrdId: z.string(),
+    price: z.optional(z.string()),
+    qty: z.optional(z.string()),
+    side: z.optional(OrderSideEnum$outboundSchema),
+    stopPrice: z.optional(z.string()),
+    symbol: z.string(),
+    timeInForce: z.optional(OrderRequestTimeInForceEnum$outboundSchema),
+    tradingAccountId: z.optional(z.string()),
+    type: z.optional(OrderTypeEnum$outboundSchema),
+  })
+);
 
 export function replaceOrdRequest1ToJSON(
   replaceOrdRequest1: ReplaceOrdRequest1,
@@ -275,10 +268,12 @@ export type ReplaceOrdRequestUnion$Outbound =
 export const ReplaceOrdRequestUnion$outboundSchema: z.ZodMiniType<
   ReplaceOrdRequestUnion$Outbound,
   ReplaceOrdRequestUnion
-> = smartUnion([
-  z.lazy(() => ReplaceOrdRequest1$outboundSchema),
-  z.lazy(() => ReplaceOrdRequest2$outboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.lazy(() => ReplaceOrdRequest1$outboundSchema),
+    z.lazy(() => ReplaceOrdRequest2$outboundSchema),
+  ])
+);
 
 export function replaceOrdRequestUnionToJSON(
   replaceOrdRequestUnion: ReplaceOrdRequestUnion,

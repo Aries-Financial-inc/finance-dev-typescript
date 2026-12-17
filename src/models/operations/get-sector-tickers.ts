@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -83,8 +84,8 @@ export type GetSectorTickersRequest = {
 };
 
 /** @internal */
-export const Sector$outboundSchema: z.ZodMiniType<string, Sector> = openEnums
-  .outboundSchema(Sector);
+export const Sector$outboundSchema: z.ZodMiniType<string, Sector> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Sector));
 
 /** @internal */
 export type GetSectorTickersRequest$Outbound = {
@@ -95,9 +96,11 @@ export type GetSectorTickersRequest$Outbound = {
 export const GetSectorTickersRequest$outboundSchema: z.ZodMiniType<
   GetSectorTickersRequest$Outbound,
   GetSectorTickersRequest
-> = z.object({
-  sector: Sector$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sector: Sector$outboundSchema,
+  })
+);
 
 export function getSectorTickersRequestToJSON(
   getSectorTickersRequest: GetSectorTickersRequest,

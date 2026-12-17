@@ -7,6 +7,46 @@ import { expect, test } from "vitest";
 import { FinanceDev } from "../index.js";
 import { createTestHTTPClient } from "./test-client.js";
 
+test("Etf Get Etf Country Allocation Default", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "getEtfCountryAllocation-default",
+  );
+
+  const financeDev = new FinanceDev({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    security: {
+      clientID: "<YOUR_CLIENT_ID_HERE>",
+      clientSecret: "<YOUR_CLIENT_SECRET_HERE>",
+      tokenURL: "/_mockserver/oauth2/token",
+    },
+  });
+
+  const result = await financeDev.etf.getCountryAllocation({
+    symbol: "<value>",
+  });
+  expect(result).toBeDefined();
+  expect(result).toEqual({
+    data: {
+      countryExposure: [
+        {
+          country: "United States",
+          exposure: 99.40734100341797,
+        },
+        {
+          country: "Switzerland",
+          exposure: 0.2782300114631653,
+        },
+        {
+          country: "Netherlands",
+          exposure: 0.12555000185966492,
+        },
+      ],
+      symbol: "SPY",
+    },
+  });
+});
+
 test("Etf Get Etf Holdings Default", async () => {
   const testHttpClient = createTestHTTPClient("getEtfHoldings-default");
 
@@ -125,7 +165,7 @@ test("Etf Get Etf Sector Allocation Default", async () => {
     },
   });
 
-  const result = await financeDev.etf.getSector({
+  const result = await financeDev.etf.getSectorAllocation({
     symbol: "<value>",
   });
   expect(result).toBeDefined();

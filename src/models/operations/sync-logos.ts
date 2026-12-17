@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
@@ -68,15 +68,17 @@ export type SyncLogosRequest$Outbound = {
 export const SyncLogosRequest$outboundSchema: z.ZodMiniType<
   SyncLogosRequest$Outbound,
   SyncLogosRequest
-> = z.object({
-  fields: z.string(),
-  updatedSince: z.optional(z.int()),
-  compositeAuto: z._default(z.boolean(), false),
-  compositeRadius: z.optional(z.int()),
-  scale: z.optional(z.string()),
-  page: z.optional(z.int()),
-  pageSize: z.optional(z.int()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    fields: z.string(),
+    updatedSince: z.optional(z.int()),
+    compositeAuto: z._default(z.boolean(), false),
+    compositeRadius: z.optional(z.int()),
+    scale: z.optional(z.string()),
+    page: z.optional(z.int()),
+    pageSize: z.optional(z.int()),
+  })
+);
 
 export function syncLogosRequestToJSON(
   syncLogosRequest: SyncLogosRequest,
@@ -90,15 +92,17 @@ export function syncLogosRequestToJSON(
 export const SyncLogosResponse$inboundSchema: z.ZodMiniType<
   SyncLogosResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Result: models.LogoSyncResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Result: models.LogoSyncResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function syncLogosResponseFromJSON(

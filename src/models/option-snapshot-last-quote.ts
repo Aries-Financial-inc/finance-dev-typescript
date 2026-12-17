@@ -4,7 +4,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
@@ -55,17 +55,19 @@ export type OptionSnapshotLastQuote = {
 export const OptionSnapshotLastQuote$inboundSchema: z.ZodMiniType<
   OptionSnapshotLastQuote,
   unknown
-> = z.object({
-  ask: types.optional(types.number()),
-  askExchange: z.optional(z.nullable(types.number())),
-  askSize: types.optional(types.number()),
-  bid: types.optional(types.number()),
-  bidExchange: z.optional(z.nullable(types.number())),
-  bidSize: types.optional(types.number()),
-  lastUpdated: types.optional(types.number()),
-  midpoint: types.optional(types.number()),
-  timeframe: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ask: types.optional(types.number()),
+    askExchange: z.optional(z.nullable(types.number())),
+    askSize: types.optional(types.number()),
+    bid: types.optional(types.number()),
+    bidExchange: z.optional(z.nullable(types.number())),
+    bidSize: types.optional(types.number()),
+    lastUpdated: types.optional(types.number()),
+    midpoint: types.optional(types.number()),
+    timeframe: types.optional(types.string()),
+  })
+);
 
 export function optionSnapshotLastQuoteFromJSON(
   jsonString: string,

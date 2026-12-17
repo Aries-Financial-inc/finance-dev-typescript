@@ -24,10 +24,16 @@ import {
 import * as errors from "../models/errors/index.js";
 import { ResponseValidationError } from "../models/errors/response-validation-error.js";
 import { SDKValidationError } from "../models/errors/sdk-validation-error.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
+import {
+  createPageIterator,
+  haltIterator,
+  PageIterator,
+  Paginator,
+  URL_OVERRIDE,
+} from "../types/operations.js";
 
 /**
  * Get Aggregate Bars
@@ -40,40 +46,11 @@ import { Result } from "../types/fp.js";
 export function stocksGetAggregates(
   client: FinanceDevCore,
   request: operations.GetStockAggregatesRequest,
-  options?: RequestOptions,
+  options?: RequestOptions & { [URL_OVERRIDE]?: URL },
 ): APIPromise<
-  Result<
-    models.StockAggregatesResponse,
-    | errors.BadRequest
-    | errors.Unauthorized
-    | errors.Forbidden
-    | errors.NotFound
-    | errors.InternalServerError
-    | FinanceDevAPIError
-    | ResponseValidationError
-    | ConnectionError
-    | RequestAbortedError
-    | RequestTimeoutError
-    | InvalidRequestError
-    | UnexpectedClientError
-    | SDKValidationError
-  >
-> {
-  return new APIPromise($do(
-    client,
-    request,
-    options,
-  ));
-}
-
-async function $do(
-  client: FinanceDevCore,
-  request: operations.GetStockAggregatesRequest,
-  options?: RequestOptions,
-): Promise<
-  [
+  PageIterator<
     Result<
-      models.StockAggregatesResponse,
+      operations.GetStockAggregatesResponse,
       | errors.BadRequest
       | errors.Unauthorized
       | errors.Forbidden
@@ -88,6 +65,41 @@ async function $do(
       | UnexpectedClientError
       | SDKValidationError
     >,
+    { url: string }
+  >
+> {
+  return new APIPromise($do(
+    client,
+    request,
+    options,
+  ));
+}
+
+async function $do(
+  client: FinanceDevCore,
+  request: operations.GetStockAggregatesRequest,
+  options?: RequestOptions & { [URL_OVERRIDE]?: URL },
+): Promise<
+  [
+    PageIterator<
+      Result<
+        operations.GetStockAggregatesResponse,
+        | errors.BadRequest
+        | errors.Unauthorized
+        | errors.Forbidden
+        | errors.NotFound
+        | errors.InternalServerError
+        | FinanceDevAPIError
+        | ResponseValidationError
+        | ConnectionError
+        | RequestAbortedError
+        | RequestTimeoutError
+        | InvalidRequestError
+        | UnexpectedClientError
+        | SDKValidationError
+      >,
+      { url: string }
+    >,
     APICall,
   ]
 > {
@@ -98,24 +110,28 @@ async function $do(
     "Input validation failed",
   );
   if (!parsed.ok) {
-    return [parsed, { status: "invalid" }];
+    return [haltIterator(parsed), { status: "invalid" }];
   }
   const payload = parsed.value;
   const body = null;
 
-  const path = pathToFunc("/v1/stocks/aggs")();
+  const path = options?.[URL_OVERRIDE]
+    ? ""
+    : pathToFunc("/v1/stocks/aggs")();
 
-  const query = encodeFormQuery({
-    "adjusted": payload.adjusted,
-    "from": payload.from,
-    "limit": payload.limit,
-    "multiplier": payload.multiplier,
-    "next": payload.next,
-    "sort": payload.sort,
-    "ticker": payload.ticker,
-    "timespan": payload.timespan,
-    "to": payload.to,
-  });
+  const query = options?.[URL_OVERRIDE]
+    ? options[URL_OVERRIDE].search.substring(1)
+    : encodeFormQuery({
+      "adjusted": payload.adjusted,
+      "from": payload.from,
+      "limit": payload.limit,
+      "multiplier": payload.multiplier,
+      "next": payload.next,
+      "sort": payload.sort,
+      "ticker": payload.ticker,
+      "timespan": payload.timespan,
+      "to": payload.to,
+    });
 
   const headers = new Headers(compactMap({
     Accept: "application/json",
@@ -152,7 +168,7 @@ async function $do(
   const requestRes = client._createRequest(context, {
     security: requestSecurity,
     method: "GET",
-    baseURL: options?.serverURL,
+    baseURL: options?.[URL_OVERRIDE]?.href || options?.serverURL,
     path: path,
     headers: headers,
     query: query,
@@ -161,7 +177,7 @@ async function $do(
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || 30000,
   }, options);
   if (!requestRes.ok) {
-    return [requestRes, { status: "invalid" }];
+    return [haltIterator(requestRes), { status: "invalid" }];
   }
   const req = requestRes.value;
 
@@ -173,7 +189,7 @@ async function $do(
     retryCodes: context.retryCodes,
   });
   if (!doResult.ok) {
-    return [doResult, { status: "request-error", request: req }];
+    return [haltIterator(doResult), { status: "request-error", request: req }];
   }
   const response = doResult.value;
 
@@ -181,8 +197,8 @@ async function $do(
     HttpMeta: { Response: response, Request: req },
   };
 
-  const [result] = await M.match<
-    models.StockAggregatesResponse,
+  const [result, raw] = await M.match<
+    operations.GetStockAggregatesResponse,
     | errors.BadRequest
     | errors.Unauthorized
     | errors.Forbidden
@@ -197,7 +213,9 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.StockAggregatesResponse$inboundSchema),
+    M.json(200, operations.GetStockAggregatesResponse$inboundSchema, {
+      key: "Result",
+    }),
     M.jsonErr(400, errors.BadRequest$inboundSchema),
     M.jsonErr(401, errors.Unauthorized$inboundSchema),
     M.jsonErr(403, errors.Forbidden$inboundSchema),
@@ -207,8 +225,67 @@ async function $do(
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {
-    return [result, { status: "complete", request: req, response }];
+    return [haltIterator(result), {
+      status: "complete",
+      request: req,
+      response,
+    }];
   }
 
-  return [result, { status: "complete", request: req, response }];
+  const nextFunc = (
+    responseData: unknown,
+  ): {
+    next: Paginator<
+      Result<
+        operations.GetStockAggregatesResponse,
+        | errors.BadRequest
+        | errors.Unauthorized
+        | errors.Forbidden
+        | errors.NotFound
+        | errors.InternalServerError
+        | FinanceDevAPIError
+        | ResponseValidationError
+        | ConnectionError
+        | RequestAbortedError
+        | RequestTimeoutError
+        | InvalidRequestError
+        | UnexpectedClientError
+        | SDKValidationError
+      >
+    >;
+    "~next"?: { url: string };
+  } => {
+    const nextURLValue = (responseData as { nextUrl?: unknown }).nextUrl;
+    if (typeof nextURLValue !== "string") {
+      return { next: () => null };
+    }
+    let nextURL = nextURLValue;
+
+    try {
+      if (nextURL.startsWith("/")) {
+        nextURL = new URL(nextURL, client._baseURL ?? "").href;
+      }
+      new URL(nextURL);
+    } catch (_error) {
+      return { next: () => null };
+    }
+
+    const nextVal = () =>
+      stocksGetAggregates(
+        client,
+        {
+          ...request,
+        },
+        { ...options, [URL_OVERRIDE]: new URL(nextURL) },
+      );
+
+    return { next: nextVal, "~next": { url: nextURL } };
+  };
+
+  const page = { ...result, ...nextFunc(raw) };
+  return [{ ...page, ...createPageIterator(page, (v) => !v.ok) }, {
+    status: "complete",
+    request: req,
+    response,
+  }];
 }

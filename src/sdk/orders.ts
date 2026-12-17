@@ -4,8 +4,10 @@
  */
 
 import { ordersCancel } from "../funcs/orders-cancel.js";
-import { ordersCreate } from "../funcs/orders-create.js";
-import { ordersGetHistory } from "../funcs/orders-get-history.js";
+import { ordersListActive } from "../funcs/orders-list-active.js";
+import { ordersListHistory } from "../funcs/orders-list-history.js";
+import { ordersPlaceAdvancedOrder } from "../funcs/orders-place-advanced-order.js";
+import { ordersPlace } from "../funcs/orders-place.js";
 import { ordersPreview } from "../funcs/orders-preview.js";
 import { ordersReplace } from "../funcs/orders-replace.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -34,11 +36,11 @@ export class Orders extends ClientSDK {
    * - `STOP_LIMIT` validates both
    * - Decimal inputs support up to 5 digits after the decimal point.
    */
-  async create(
+  async place(
     request: models.PlaceOrdRequestUnion,
     options?: RequestOptions,
   ): Promise<models.OrdResponse> {
-    return unwrapAsync(ordersCreate(
+    return unwrapAsync(ordersPlace(
       this,
       request,
       options,
@@ -109,6 +111,27 @@ export class Orders extends ClientSDK {
   }
 
   /**
+   * List active orders (v2)
+   *
+   * @remarks
+   * Returns active orders (open orders plus today's terminal activity) from the orders v2 cache only. There is no database fallback.
+   *
+   * Pagination uses an opaque int64 cursor: omit cursor or send 0 for the first page, then send nextCursor while it is present. The final page omits nextCursor. Each order uses the same domain shape as WebSocket account updates.
+   */
+  async listActive(
+    request: operations.ListActiveOrdersRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<operations.ListActiveOrdersResponse, { cursor: number }>
+  > {
+    return unwrapResultIterator(ordersListActive(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List order history (v2)
    *
    * @remarks
@@ -120,13 +143,39 @@ export class Orders extends ClientSDK {
    *
    * **Pagination:** Same opaque `int64` cursor contract as active orders when reading from DB — `cursor=0` first, then `nextCursor` while it is present. The final page omits `nextCursor`.
    */
-  async getHistory(
+  async listHistory(
     request: operations.ListOrderHistoryRequest,
     options?: RequestOptions,
   ): Promise<
     PageIterator<operations.ListOrderHistoryResponse, { cursor: number }>
   > {
-    return unwrapResultIterator(ordersGetHistory(
+    return unwrapResultIterator(ordersListHistory(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Place an advanced order
+   *
+   * @remarks
+   * Place an OCO, OTO, OTOCO or bracket order in one request. `type` selects the shape of `payload`.
+   *
+   * - `OCO`: two sibling orders; the first fill on either cancels the other.
+   * - `OTO`: a parent and one child; the child is released when the parent fills completely.
+   * - `OTOCO`: a parent and two or three children, released together as an OCO group when the parent fills.
+   * - `BRACKET`: an entry with a profit target and a stop loss, released when the entry fills; a fill on either cancels the other.
+   *
+   * Every order is specified in full. Relationships between orders (opposite sides, matching symbols, child quantities against the parent's) are **not** validated: you are responsible for making the children close the position the parent opens.
+   *
+   * Option orders accept only `DAY` and `GTC` for `timeInForce`.
+   */
+  async placeAdvancedOrder(
+    request: models.PlaceAdvancedOrdRequest,
+    options?: RequestOptions,
+  ): Promise<models.PlaceAdvancedOrdResponse> {
+    return unwrapAsync(ordersPlaceAdvancedOrder(
       this,
       request,
       options,
